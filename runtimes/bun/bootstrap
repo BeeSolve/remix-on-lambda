@@ -1,0 +1,3 @@
+#!/bin/sh
+cd "$LAMBDA_TASK_ROOT"
+exec /usr/local/bin/bun /var/runtime/runtime.js

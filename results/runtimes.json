@@ -1,0 +1,133 @@
+{
+  "region": "eu-central-1",
+  "remixVersion": "3.5.0",
+  "bunVersion": "1.4.5",
+  "runtimes": {
+    "remix-node26": {
+      "runtimeArn": "arn:aws:lambda:eu-central-1:488952773846:runtime/remix-node26",
+      "runtimeState": "ACTIVE",
+      "version": "3.5.0",
+      "versionState": "ACTIVE",
+      "versionDetail": {
+        "Name": "3.5.0",
+        "Arn": "arn:aws:lambda:eu-central-1:488952773846:runtime/remix-node26/version/3.5.0",
+        "ResolvedUri": "488952773846.dkr.ecr.eu-central-1.amazonaws.com/remix-node26-runtime@sha256:0e819f42d2ca13107f633ffbe89f84944db022784753156c24721036443b5937",
+        "State": "ACTIVE",
+        "ReleaseNotes": "Remix 3.5.0, Node 26.15.1",
+        "Platforms": [
+          {
+            "Architecture": "amd64",
+            "Os": "linux",
+            "Digest": "sha256:0e819f42d2ca13107f633ffbe89f84944db022784753156c24721036443b5937"
+          }
+        ],
+        "Compatibility": {
+          "IntegrationModels": [
+            "RuntimeAPI"
+          ],
+          "Architectures": [
+            "x86_64"
+          ],
+          "ManagedInstances": "Supported"
+        },
+        "Created": "2026-12-27T16:19:16.073Z",
+        "LastModified": "2026-12-27T16:19:23.042Z"
+      },
+      "aliasDetail": {
+        "Name": "latest",
+        "Arn": "arn:aws:lambda:eu-central-1:488952773846:runtime/remix-node26/alias/latest",
+        "RuntimeVersion": "3.5.0",
+        "RuntimeVersionArn": "arn:aws:lambda:eu-central-1:488952773846:runtime/remix-node26/version/3.5.0",
+        "State": "ACTIVE",
+        "Description": "",
+        "Compatibility": {
+          "IntegrationModels": [
+            "RuntimeAPI"
+          ],
+          "Architectures": [
+            "x86_64"
+          ],
+          "ManagedInstances": "Supported"
+        },
+        "Created": "2026-12-27T16:19:25.703Z",
+        "LastModified": "2026-12-27T16:20:08.471Z"
+      },
+      "aliases": [
+        "latest",
+        "3.5"
+      ],
+      "image": {
+        "imageUri": "488952773846.dkr.ecr.eu-central-1.amazonaws.com/remix-node26-runtime:3.5.0-53177746",
+        "imageDigest": "sha256:0e819f42d2ca13107f633ffbe89f84944db022784753156c24721036443b5937",
+        "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+        "layers": 7,
+        "compressedTotalBytes": 174531439,
+        "compressedAddedLayerBytes": 23216677,
+        "uncompressedAddedLayerBytes": 67983360
+      }
+    },
+    "remix-bun": {
+      "runtimeArn": "arn:aws:lambda:eu-central-1:488952773846:runtime/remix-bun",
+      "runtimeState": "ACTIVE",
+      "version": "3.5.0",
+      "versionState": "ACTIVE",
+      "versionDetail": {
+        "Name": "3.5.0",
+        "Arn": "arn:aws:lambda:eu-central-1:488952773846:runtime/remix-bun/version/3.5.0",
+        "ResolvedUri": "488952773846.dkr.ecr.eu-central-1.amazonaws.com/remix-bun-runtime@sha256:d8b2a65d102291cf3afdbb07603324e1ca7a3ece8bd3c212dfd1dc39f286c0f8",
+        "State": "ACTIVE",
+        "ReleaseNotes": "Remix 3.5.0, Bun 1.4.5",
+        "Platforms": [
+          {
+            "Architecture": "amd64",
+            "Os": "linux",
+            "Digest": "sha256:d8b2a65d102291cf3afdbb07603324e1ca7a3ece8bd3c212dfd1dc39f286c0f8"
+          }
+        ],
+        "Compatibility": {
+          "IntegrationModels": [
+            "RuntimeAPI"
+          ],
+          "Architectures": [
+            "x86_64"
+          ],
+          "ManagedInstances": "Supported"
+        },
+        "Created": "2026-12-27T16:19:33.179Z",
+        "LastModified": "2026-12-27T16:19:38.050Z"
+      },
+      "aliasDetail": {
+        "Name": "latest",
+        "Arn": "arn:aws:lambda:eu-central-1:488952773846:runtime/remix-bun/alias/latest",
+        "RuntimeVersion": "3.5.0",
+        "RuntimeVersionArn": "arn:aws:lambda:eu-central-1:488952773846:runtime/remix-bun/version/3.5.0",
+        "State": "ACTIVE",
+        "Description": "",
+        "Compatibility": {
+          "IntegrationModels": [
+            "RuntimeAPI"
+          ],
+          "Architectures": [
+            "x86_64"
+          ],
+          "ManagedInstances": "Supported"
+        },
+        "Created": "2026-12-27T16:19:40.627Z",
+        "LastModified": "2026-12-27T16:20:16.659Z"
+      },
+      "aliases": [
+        "latest",
+        "3.5"
+      ],
+      "image": {
+        "imageUri": "488952773846.dkr.ecr.eu-central-1.amazonaws.com/remix-bun-runtime:3.5.0-759033f3",
+        "imageDigest": "sha256:d8b2a65d102291cf3afdbb07603324e1ca7a3ece8bd3c212dfd1dc39f286c0f8",
+        "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+        "layers": 5,
+        "compressedTotalBytes": 123705294,
+        "compressedAddedLayerBytes": 80347748,
+        "uncompressedAddedLayerBytes": 175390720
+      }
+    }
+  }
+}

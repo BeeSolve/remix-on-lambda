@@ -1,0 +1,92 @@
+{
+  "region": "eu-central-1",
+  "account": "488952773846",
+  "functions": [
+    {
+      "name": "remix-cmr-node26",
+      "arn": "arn:aws:lambda:eu-central-1:488952773846:function:remix-cmr-node26",
+      "state": "Active",
+      "packageType": "Zip",
+      "runtime": "custom",
+      "runtimeConfig": {
+        "RuntimeArn": "arn:aws:lambda:eu-central-1:488952773846:runtime/remix-node26",
+        "RuntimeAlias": "latest"
+      },
+      "handler": "lambda.handler",
+      "architectures": [
+        "x86_64"
+      ],
+      "memorySize": 1024,
+      "timeout": 30,
+      "codeSizeBytes": 2963,
+      "runtimeArn": "arn:aws:lambda:eu-central-1:488952773846:runtime/remix-node26",
+      "runtimeAlias": "latest",
+      "zipSizeBytes": 2963,
+      "contents": "app user code only"
+    },
+    {
+      "name": "remix-cmr-bun",
+      "arn": "arn:aws:lambda:eu-central-1:488952773846:function:remix-cmr-bun",
+      "state": "Active",
+      "packageType": "Zip",
+      "runtime": "custom",
+      "runtimeConfig": {
+        "RuntimeArn": "arn:aws:lambda:eu-central-1:488952773846:runtime/remix-bun",
+        "RuntimeAlias": "latest"
+      },
+      "handler": "src/lambda.handler",
+      "architectures": [
+        "x86_64"
+      ],
+      "memorySize": 1024,
+      "timeout": 30,
+      "codeSizeBytes": 2963,
+      "runtimeArn": "arn:aws:lambda:eu-central-1:488952773846:runtime/remix-bun",
+      "runtimeAlias": "latest",
+      "zipSizeBytes": 2963,
+      "contents": "app user code only"
+    },
+    {
+      "name": "remix-docker-node26",
+      "arn": "arn:aws:lambda:eu-central-1:488952773846:function:remix-docker-node26",
+      "state": "Active",
+      "packageType": "Image",
+      "runtimeConfig": null,
+      "handler": null,
+      "architectures": [
+        "x86_64"
+      ],
+      "memorySize": 1024,
+      "timeout": 30,
+      "codeSizeBytes": 0,
+      "imageUri": "488952773846.dkr.ecr.eu-central-1.amazonaws.com/remix-docker-baseline@sha256:b4ce4880d742898074c48f950754a357e51d22467ab52514bf4c4f315037dec1",
+      "contents": "public.ecr.aws/lambda/nodejs:26 + app + node_modules in /var/task",
+      "imageTag": "3.5.0-02ebd87f",
+      "imageSizeBytes": 174552239
+    },
+    {
+      "name": "remix-zip-node26",
+      "arn": "arn:aws:lambda:eu-central-1:488952773846:function:remix-zip-node26",
+      "state": "Active",
+      "packageType": "Zip",
+      "runtime": "nodejs26.x",
+      "runtimeConfig": null,
+      "handler": "lambda.handler",
+      "architectures": [
+        "x86_64"
+      ],
+      "memorySize": 1024,
+      "timeout": 30,
+      "codeSizeBytes": 40520126,
+      "zipSizeBytes": 40520126,
+      "unzippedSizeBytes": 111289554,
+      "contents": "app + node_modules, managed nodejs26.x"
+    }
+  ],
+  "nodeCmrHandler": "lambda.handler",
+  "staleDockerBaselineTags": [
+    "3.5.0-bc51cd55",
+    "tmp-bc51cd55",
+    "tmp-02ebd87f"
+  ]
+}

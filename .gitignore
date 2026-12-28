@@ -1,0 +1,6 @@
+.tools/
+.work/
+.ref/
+node_modules/
+build/
+*.tar

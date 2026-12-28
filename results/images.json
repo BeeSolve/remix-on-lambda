@@ -1,0 +1,22 @@
+{
+  "remixVersion": "3.5.0",
+  "bunVersion": "1.4.5",
+  "remix-node26": {
+    "imageUri": "488952773846.dkr.ecr.eu-central-1.amazonaws.com/remix-node26-runtime:3.5.0-53177746",
+    "imageDigest": "sha256:0e819f42d2ca13107f633ffbe89f84944db022784753156c24721036443b5937",
+    "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+    "layers": 7,
+    "compressedTotalBytes": 174531439,
+    "compressedAddedLayerBytes": 23216677,
+    "uncompressedAddedLayerBytes": 67983360
+  },
+  "remix-bun": {
+    "imageUri": "488952773846.dkr.ecr.eu-central-1.amazonaws.com/remix-bun-runtime:3.5.0-759033f3",
+    "imageDigest": "sha256:d8b2a65d102291cf3afdbb07603324e1ca7a3ece8bd3c212dfd1dc39f286c0f8",
+    "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+    "layers": 5,
+    "compressedTotalBytes": 123705294,
+    "compressedAddedLayerBytes": 80347748,
+    "uncompressedAddedLayerBytes": 175390720
+  }
+}

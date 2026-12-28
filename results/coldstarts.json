@@ -1,0 +1,2044 @@
+{
+  "region": "eu-central-1",
+  "memoryMb": 1024,
+  "architecture": "x86_64",
+  "iterations": 15,
+  "date": "2026-12-27T16:40:14.509Z",
+  "method": "update-function-configuration BENCH_NONCE, wait function-updated-v2, invoke cold, invoke warm; variants interleaved",
+  "summary": {
+    "remix-cmr-node26": {
+      "all": {
+        "init": {
+          "n": 15,
+          "min": 366.73,
+          "median": 443.77,
+          "p90": 966.6320000000001,
+          "max": 974.51
+        },
+        "coldDuration": {
+          "n": 15,
+          "min": 180.43,
+          "median": 193.45,
+          "p90": 213.744,
+          "max": 222.97
+        },
+        "coldTotal": {
+          "n": 15,
+          "min": 551.11,
+          "median": 626.85,
+          "p90": 1171.042,
+          "max": 1183.98
+        },
+        "coldBilled": {
+          "n": 15,
+          "min": 552,
+          "median": 627,
+          "p90": 1171.4,
+          "max": 1184
+        },
+        "wallCold": {
+          "n": 15,
+          "min": 1558.020172,
+          "median": 1686.680003,
+          "p90": 2202.8413398,
+          "max": 2220.224211
+        },
+        "warmDuration": {
+          "n": 15,
+          "min": 2.66,
+          "median": 2.92,
+          "p90": 3.07,
+          "max": 3.14
+        },
+        "warmBilled": {
+          "n": 15,
+          "min": 3,
+          "median": 3,
+          "p90": 4,
+          "max": 4
+        },
+        "maxMem": {
+          "n": 15,
+          "min": 112,
+          "median": 112,
+          "p90": 112,
+          "max": 112
+        }
+      },
+      "excludingIteration1": {
+        "init": {
+          "n": 14,
+          "min": 366.73,
+          "median": 468.655,
+          "p90": 967.969,
+          "max": 974.51
+        },
+        "coldTotal": {
+          "n": 14,
+          "min": 551.11,
+          "median": 664.575,
+          "p90": 1171.984,
+          "max": 1183.98
+        },
+        "wallCold": {
+          "n": 14,
+          "min": 1558.020172,
+          "median": 1708.130316,
+          "p90": 2204.8250331,
+          "max": 2220.224211
+        }
+      },
+      "iteration1": {
+        "init": 430.39,
+        "coldTotal": 626.85,
+        "wallMs": 1686.680003
+      }
+    },
+    "remix-cmr-bun": {
+      "all": {
+        "init": {
+          "n": 15,
+          "min": 190.29,
+          "median": 205.54,
+          "p90": 247.06799999999998,
+          "max": 274.37
+        },
+        "coldDuration": {
+          "n": 15,
+          "min": 14.74,
+          "median": 16.41,
+          "p90": 19.631999999999998,
+          "max": 26.57
+        },
+        "coldTotal": {
+          "n": 15,
+          "min": 205.03,
+          "median": 222.22,
+          "p90": 265.728,
+          "max": 300.94
+        },
+        "coldBilled": {
+          "n": 15,
+          "min": 206,
+          "median": 223,
+          "p90": 266.6,
+          "max": 301
+        },
+        "wallCold": {
+          "n": 15,
+          "min": 1213.101832,
+          "median": 1253.852363,
+          "p90": 1343.909893,
+          "max": 1448.911668
+        },
+        "warmDuration": {
+          "n": 15,
+          "min": 1.92,
+          "median": 3.93,
+          "p90": 4.552,
+          "max": 5.24
+        },
+        "warmBilled": {
+          "n": 15,
+          "min": 2,
+          "median": 4,
+          "p90": 5,
+          "max": 6
+        },
+        "maxMem": {
+          "n": 15,
+          "min": 59,
+          "median": 61,
+          "p90": 62,
+          "max": 62
+        }
+      },
+      "excludingIteration1": {
+        "init": {
+          "n": 14,
+          "min": 190.29,
+          "median": 207.655,
+          "p90": 248.101,
+          "max": 274.37
+        },
+        "coldTotal": {
+          "n": 14,
+          "min": 205.03,
+          "median": 224.03500000000003,
+          "p90": 266.341,
+          "max": 300.94
+        },
+        "wallCold": {
+          "n": 14,
+          "min": 1213.101832,
+          "median": 1260.0107174999998,
+          "p90": 1350.295212,
+          "max": 1448.911668
+        }
+      },
+      "iteration1": {
+        "init": 197.72,
+        "coldTotal": 213.06,
+        "wallMs": 1252.464826
+      }
+    },
+    "remix-docker-node26": {
+      "all": {
+        "init": {
+          "n": 15,
+          "min": 366.76,
+          "median": 455.86,
+          "p90": 576.536,
+          "max": 671.52
+        },
+        "coldDuration": {
+          "n": 15,
+          "min": 175.97,
+          "median": 192.25,
+          "p90": 205.79,
+          "max": 210.78
+        },
+        "coldTotal": {
+          "n": 15,
+          "min": 542.93,
+          "median": 664.05,
+          "p90": 767.6659999999999,
+          "max": 882.3
+        },
+        "coldBilled": {
+          "n": 15,
+          "min": 543,
+          "median": 665,
+          "p90": 768.2,
+          "max": 883
+        },
+        "wallCold": {
+          "n": 15,
+          "min": 1574.231718,
+          "median": 1691.10364,
+          "p90": 1798.1832414,
+          "max": 2004.138609
+        },
+        "warmDuration": {
+          "n": 15,
+          "min": 2.71,
+          "median": 2.87,
+          "p90": 3.052,
+          "max": 3.2
+        },
+        "warmBilled": {
+          "n": 15,
+          "min": 3,
+          "median": 3,
+          "p90": 4,
+          "max": 4
+        },
+        "maxMem": {
+          "n": 15,
+          "min": 112,
+          "median": 112,
+          "p90": 112,
+          "max": 112
+        }
+      },
+      "excludingIteration1": {
+        "init": {
+          "n": 14,
+          "min": 366.76,
+          "median": 432.015,
+          "p90": 578.097,
+          "max": 671.52
+        },
+        "coldTotal": {
+          "n": 14,
+          "min": 542.93,
+          "median": 634.36,
+          "p90": 768.639,
+          "max": 882.3
+        },
+        "wallCold": {
+          "n": 14,
+          "min": 1574.231718,
+          "median": 1686.2811235,
+          "p90": 1795.9624,
+          "max": 2004.138609
+        }
+      },
+      "iteration1": {
+        "init": 564.88,
+        "coldTotal": 757.13,
+        "wallMs": 1797.699219
+      }
+    },
+    "remix-zip-node26": {
+      "all": {
+        "init": {
+          "n": 15,
+          "min": 271.2,
+          "median": 314.65,
+          "p90": 326.624,
+          "max": 349.28
+        },
+        "coldDuration": {
+          "n": 15,
+          "min": 178.12,
+          "median": 188.74,
+          "p90": 192.136,
+          "max": 194.47
+        },
+        "coldTotal": {
+          "n": 15,
+          "min": 463.12,
+          "median": 496.04,
+          "p90": 516.466,
+          "max": 530.78
+        },
+        "coldBilled": {
+          "n": 15,
+          "min": 464,
+          "median": 497,
+          "p90": 516.8,
+          "max": 531
+        },
+        "wallCold": {
+          "n": 15,
+          "min": 1525.82241,
+          "median": 1634.806886,
+          "p90": 1696.0240258,
+          "max": 1729.519148
+        },
+        "warmDuration": {
+          "n": 15,
+          "min": 2.7,
+          "median": 2.9,
+          "p90": 3.006,
+          "max": 3.1
+        },
+        "warmBilled": {
+          "n": 15,
+          "min": 3,
+          "median": 3,
+          "p90": 3.5999999999999996,
+          "max": 4
+        },
+        "maxMem": {
+          "n": 15,
+          "min": 112,
+          "median": 112,
+          "p90": 112,
+          "max": 112
+        }
+      },
+      "excludingIteration1": {
+        "init": {
+          "n": 14,
+          "min": 271.2,
+          "median": 314.09,
+          "p90": 326.88800000000003,
+          "max": 349.28
+        },
+        "coldTotal": {
+          "n": 14,
+          "min": 463.12,
+          "median": 495.425,
+          "p90": 517.227,
+          "max": 530.78
+        },
+        "wallCold": {
+          "n": 14,
+          "min": 1525.82241,
+          "median": 1634.4524155,
+          "p90": 1686.6003682,
+          "max": 1701.933349
+        }
+      },
+      "iteration1": {
+        "init": 319.05,
+        "coldTotal": 501.85,
+        "wallMs": 1729.519148
+      }
+    }
+  },
+  "rows": [
+    {
+      "variant": "remix-cmr-node26",
+      "iteration": 1,
+      "nonce": "1798389215319-1",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1686.680003,
+        "duration": 196.46,
+        "billed": 627,
+        "init": 430.39,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: e34fa0ec-d141-41dd-b46b-450edd06e143\tDuration: 196.46 ms\tBilled Duration: 627 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 430.39 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 895.240619,
+        "duration": 3.09,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: d73dc982-21f2-43af-8c4f-f664a79736e8\tDuration: 3.09 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 626.85
+    },
+    {
+      "variant": "remix-cmr-bun",
+      "iteration": 1,
+      "nonce": "1798389221456-1",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1252.464826,
+        "duration": 15.34,
+        "billed": 214,
+        "init": 197.72,
+        "restore": null,
+        "maxMem": 62,
+        "report": "REPORT RequestId: fb2e7b4b-b642-4f88-aaaf-89f886de25bc\tDuration: 15.34 ms\tBilled Duration: 214 ms\tMemory Size: 1024 MB\tMax Memory Used: 62 MB\tInit Duration: 197.72 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 908.608307,
+        "duration": 4.19,
+        "billed": 5,
+        "init": null,
+        "restore": null,
+        "maxMem": 62,
+        "report": "REPORT RequestId: 5ed00c20-f1f2-461a-a973-439584935e34\tDuration: 4.19 ms\tBilled Duration: 5 ms\tMemory Size: 1024 MB\tMax Memory Used: 62 MB"
+      },
+      "coldTotalMs": 213.06
+    },
+    {
+      "variant": "remix-docker-node26",
+      "iteration": 1,
+      "nonce": "1798389226946-1",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1797.699219,
+        "duration": 192.25,
+        "billed": 758,
+        "init": 564.88,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 5acb4501-9077-4721-8703-8959ec7afc76\tDuration: 192.25 ms\tBilled Duration: 758 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 564.88 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 903.609777,
+        "duration": 2.79,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 16179a44-98b1-4400-80e6-83beb8a7f5e7\tDuration: 2.79 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 757.13
+    },
+    {
+      "variant": "remix-zip-node26",
+      "iteration": 1,
+      "nonce": "1798389236319-1",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1729.519148,
+        "duration": 182.8,
+        "billed": 502,
+        "init": 319.05,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 8e8b6e35-cb96-4716-9872-0f6a189f6a16\tDuration: 182.80 ms\tBilled Duration: 502 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 319.05 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 916.497003,
+        "duration": 3.1,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: d143fd2a-eb28-42a0-a6f2-e805c445448a\tDuration: 3.10 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 501.85
+    },
+    {
+      "variant": "remix-cmr-node26",
+      "iteration": 2,
+      "nonce": "1798389242247-2",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1846.554923,
+        "duration": 193.45,
+        "billed": 796,
+        "init": 601.96,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 357afb29-8f89-4ce4-bebe-3f129eb3489c\tDuration: 193.45 ms\tBilled Duration: 796 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 601.96 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 898.692984,
+        "duration": 2.93,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 613ac104-61f7-47f4-931d-1afdde265a9e\tDuration: 2.93 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 795.4100000000001
+    },
+    {
+      "variant": "remix-cmr-bun",
+      "iteration": 2,
+      "nonce": "1798389248407-2",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1267.008287,
+        "duration": 16.5,
+        "billed": 238,
+        "init": 221.37,
+        "restore": null,
+        "maxMem": 62,
+        "report": "REPORT RequestId: ead5ae0c-3808-47bb-be4d-07561607f101\tDuration: 16.50 ms\tBilled Duration: 238 ms\tMemory Size: 1024 MB\tMax Memory Used: 62 MB\tInit Duration: 221.37 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 887.585366,
+        "duration": 3.91,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 62,
+        "report": "REPORT RequestId: 22f6669e-f69c-4f07-ade5-5c8bc6111281\tDuration: 3.91 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 62 MB"
+      },
+      "coldTotalMs": 237.87
+    },
+    {
+      "variant": "remix-docker-node26",
+      "iteration": 2,
+      "nonce": "1798389253854-2",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1691.10364,
+        "duration": 202.19,
+        "billed": 670,
+        "init": 467.74,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 9bdde575-061e-4601-a5b0-5fe41515300a\tDuration: 202.19 ms\tBilled Duration: 670 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 467.74 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 888.763994,
+        "duration": 3.2,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 14af6f86-f9c7-4f52-9637-a894facec115\tDuration: 3.20 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 669.9300000000001
+    },
+    {
+      "variant": "remix-zip-node26",
+      "iteration": 2,
+      "nonce": "1798389263163-2",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1634.806886,
+        "duration": 179.07,
+        "billed": 493,
+        "init": 313.53,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 4e3671b9-11f8-49dd-aa3f-1ae458e5b7d0\tDuration: 179.07 ms\tBilled Duration: 493 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 313.53 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 897.087144,
+        "duration": 2.91,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: f2ee49b7-7184-4a62-aaa8-e4826277fbb9\tDuration: 2.91 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 492.59999999999997
+    },
+    {
+      "variant": "remix-cmr-node26",
+      "iteration": 3,
+      "nonce": "1798389268966-3",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1675.36156,
+        "duration": 181.78,
+        "billed": 626,
+        "init": 443.77,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: bf0aa9a1-e3cd-476e-a594-95c5626d3aa3\tDuration: 181.78 ms\tBilled Duration: 626 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 443.77 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 898.014144,
+        "duration": 2.91,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 4e828a83-25b6-4f7a-acac-0ae1a8c68377\tDuration: 2.91 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 625.55
+    },
+    {
+      "variant": "remix-cmr-bun",
+      "iteration": 3,
+      "nonce": "1798389274846-3",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1237.379863,
+        "duration": 15.54,
+        "billed": 207,
+        "init": 191.32,
+        "restore": null,
+        "maxMem": 61,
+        "report": "REPORT RequestId: 245e7acb-7015-47bf-bceb-ad3f2c3906aa\tDuration: 15.54 ms\tBilled Duration: 207 ms\tMemory Size: 1024 MB\tMax Memory Used: 61 MB\tInit Duration: 191.32 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 915.020167,
+        "duration": 5.24,
+        "billed": 6,
+        "init": null,
+        "restore": null,
+        "maxMem": 61,
+        "report": "REPORT RequestId: 31925f29-1775-4bf1-bc6e-5e2d741f0cf7\tDuration: 5.24 ms\tBilled Duration: 6 ms\tMemory Size: 1024 MB\tMax Memory Used: 61 MB"
+      },
+      "coldTotalMs": 206.85999999999999
+    },
+    {
+      "variant": "remix-docker-node26",
+      "iteration": 3,
+      "nonce": "1798389280283-3",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1603.461495,
+        "duration": 189.4,
+        "billed": 584,
+        "init": 393.85,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: ad0aef0f-245e-45e2-bfc3-29695f799135\tDuration: 189.40 ms\tBilled Duration: 584 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 393.85 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 893.396101,
+        "duration": 2.87,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 3134ea7b-3e91-4710-a8fe-75d026c7fc44\tDuration: 2.87 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 583.25
+    },
+    {
+      "variant": "remix-zip-node26",
+      "iteration": 3,
+      "nonce": "1798389289493-3",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1685.294465,
+        "duration": 194.47,
+        "billed": 520,
+        "init": 325.04,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: c2db634c-e262-4cce-b3df-11d48f21cc1a\tDuration: 194.47 ms\tBilled Duration: 520 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 325.04 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 897.532107,
+        "duration": 3,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 407791ae-7d38-4692-a8c1-dc4c78b1d8ad\tDuration: 3.00 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 519.51
+    },
+    {
+      "variant": "remix-cmr-node26",
+      "iteration": 4,
+      "nonce": "1798389295323-4",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1618.235483,
+        "duration": 191.27,
+        "billed": 582,
+        "init": 390,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: affa26f9-3966-4688-af04-f1d8683c2749\tDuration: 191.27 ms\tBilled Duration: 582 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 390.00 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 900.240677,
+        "duration": 3.04,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 3b7b6ccd-089a-4fc8-9b90-34b3e21f6295\tDuration: 3.04 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 581.27
+    },
+    {
+      "variant": "remix-cmr-bun",
+      "iteration": 4,
+      "nonce": "1798389301143-4",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1448.911668,
+        "duration": 15.56,
+        "billed": 218,
+        "init": 202.07,
+        "restore": null,
+        "maxMem": 62,
+        "report": "REPORT RequestId: 5668d181-9984-493d-8609-39a1ecc65eb3\tDuration: 15.56 ms\tBilled Duration: 218 ms\tMemory Size: 1024 MB\tMax Memory Used: 62 MB\tInit Duration: 202.07 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 896.586282,
+        "duration": 3.54,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 62,
+        "report": "REPORT RequestId: 33009992-f701-4203-ba14-b2134acefad7\tDuration: 3.54 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 62 MB"
+      },
+      "coldTotalMs": 217.63
+    },
+    {
+      "variant": "remix-docker-node26",
+      "iteration": 4,
+      "nonce": "1798389306837-4",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1626.055675,
+        "duration": 190.27,
+        "billed": 586,
+        "init": 395.6,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 54a95968-67de-464d-9991-8dd3c651b855\tDuration: 190.27 ms\tBilled Duration: 586 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 395.60 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 886.895107,
+        "duration": 2.96,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 7ec1bbc3-86d8-462d-b051-043ba8f2444e\tDuration: 2.96 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 585.87
+    },
+    {
+      "variant": "remix-zip-node26",
+      "iteration": 4,
+      "nonce": "1798389315997-4",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1639.444994,
+        "duration": 188.88,
+        "billed": 497,
+        "init": 307.16,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 8b7bf9d5-bd64-4aee-9eaf-126625df46e9\tDuration: 188.88 ms\tBilled Duration: 497 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 307.16 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 909.522947,
+        "duration": 2.71,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 4c519b36-18cf-4acd-afba-a43fa5036553\tDuration: 2.71 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 496.04
+    },
+    {
+      "variant": "remix-cmr-node26",
+      "iteration": 5,
+      "nonce": "1798389321821-5",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 2210.776113,
+        "duration": 216.2,
+        "billed": 1175,
+        "init": 958.61,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: cdaf87a3-1e16-47ac-8dfe-3cd942f40231\tDuration: 216.20 ms\tBilled Duration: 1175 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 958.61 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 901.025457,
+        "duration": 2.77,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 1d87e88c-fe3e-4f4b-a2f7-d79736f7b1ac\tDuration: 2.77 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 1174.81
+    },
+    {
+      "variant": "remix-cmr-bun",
+      "iteration": 5,
+      "nonce": "1798389328269-5",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1253.852363,
+        "duration": 16.08,
+        "billed": 226,
+        "init": 209.77,
+        "restore": null,
+        "maxMem": 61,
+        "report": "REPORT RequestId: aae15e6b-9b4a-4e75-b172-155787535e82\tDuration: 16.08 ms\tBilled Duration: 226 ms\tMemory Size: 1024 MB\tMax Memory Used: 61 MB\tInit Duration: 209.77 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 896.164699,
+        "duration": 3.86,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 62,
+        "report": "REPORT RequestId: 359173b6-ffdd-48e1-aa4a-9b4f01666d9a\tDuration: 3.86 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 62 MB"
+      },
+      "coldTotalMs": 225.85000000000002
+    },
+    {
+      "variant": "remix-docker-node26",
+      "iteration": 5,
+      "nonce": "1798389333733-5",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1714.682273,
+        "duration": 185.28,
+        "billed": 667,
+        "init": 481.02,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: c4eb4aac-da25-4a59-b449-bad3a8345dd4\tDuration: 185.28 ms\tBilled Duration: 667 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 481.02 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 891.794648,
+        "duration": 2.94,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 7608caa5-ba54-46af-b89c-d96956242b67\tDuration: 2.94 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 666.3
+    },
+    {
+      "variant": "remix-zip-node26",
+      "iteration": 5,
+      "nonce": "1798389343074-5",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1612.400083,
+        "duration": 192.04,
+        "billed": 507,
+        "init": 314.65,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: f3750cd9-489d-46aa-849b-7aaba603ed19\tDuration: 192.04 ms\tBilled Duration: 507 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 314.65 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 892.633062,
+        "duration": 2.7,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 8e3855b0-7f73-4c1f-b2d0-d951ed807189\tDuration: 2.70 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 506.68999999999994
+    },
+    {
+      "variant": "remix-cmr-node26",
+      "iteration": 6,
+      "nonce": "1798389348876-6",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1608.013354,
+        "duration": 180.43,
+        "billed": 562,
+        "init": 381.39,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: ea945324-7923-443f-bd55-785a57312f30\tDuration: 180.43 ms\tBilled Duration: 562 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 381.39 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 898.796219,
+        "duration": 2.9,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: b49f3c36-f47a-4e34-9945-706451e36b86\tDuration: 2.90 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 561.8199999999999
+    },
+    {
+      "variant": "remix-cmr-bun",
+      "iteration": 6,
+      "nonce": "1798389354721-6",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1369.451169,
+        "duration": 26.57,
+        "billed": 301,
+        "init": 274.37,
+        "restore": null,
+        "maxMem": 59,
+        "report": "REPORT RequestId: 00ed4eb5-68ab-427b-8e0f-3d092b865e59\tDuration: 26.57 ms\tBilled Duration: 301 ms\tMemory Size: 1024 MB\tMax Memory Used: 59 MB\tInit Duration: 274.37 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 899.791418,
+        "duration": 3.53,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 59,
+        "report": "REPORT RequestId: ce259e50-85d9-4181-9aad-c10f3a7031f1\tDuration: 3.53 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 59 MB"
+      },
+      "coldTotalMs": 300.94
+    },
+    {
+      "variant": "remix-docker-node26",
+      "iteration": 6,
+      "nonce": "1798389360380-6",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1574.231718,
+        "duration": 175.97,
+        "billed": 543,
+        "init": 366.96,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 48f21f5d-e789-4301-832a-a2a3bbab4b7e\tDuration: 175.97 ms\tBilled Duration: 543 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 366.96 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 905.200352,
+        "duration": 2.81,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 1b930d0d-68ad-4c7c-933d-090dda99048d\tDuration: 2.81 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 542.93
+    },
+    {
+      "variant": "remix-zip-node26",
+      "iteration": 6,
+      "nonce": "1798389369558-6",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1687.160041,
+        "duration": 181.5,
+        "billed": 531,
+        "init": 349.28,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: dea2b130-7049-43a2-a556-d98695880f59\tDuration: 181.50 ms\tBilled Duration: 531 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 349.28 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 905.518592,
+        "duration": 3.01,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: fc047023-2bf2-4004-b348-962f05116f46\tDuration: 3.01 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 530.78
+    },
+    {
+      "variant": "remix-cmr-node26",
+      "iteration": 7,
+      "nonce": "1798389375383-7",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1558.020172,
+        "duration": 184.38,
+        "billed": 552,
+        "init": 366.73,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: eace9220-38ff-4dd8-a921-dd9699b092cd\tDuration: 184.38 ms\tBilled Duration: 552 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 366.73 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 889.650878,
+        "duration": 2.66,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 146b069f-975d-4cd7-bf48-682420af80d4\tDuration: 2.66 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 551.11
+    },
+    {
+      "variant": "remix-cmr-bun",
+      "iteration": 7,
+      "nonce": "1798389381168-7",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1243.85725,
+        "duration": 16.41,
+        "billed": 220,
+        "init": 202.94,
+        "restore": null,
+        "maxMem": 62,
+        "report": "REPORT RequestId: 6f1d9c81-0422-4e4c-a0df-71daa7fa0e8d\tDuration: 16.41 ms\tBilled Duration: 220 ms\tMemory Size: 1024 MB\tMax Memory Used: 62 MB\tInit Duration: 202.94 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 913.573433,
+        "duration": 4.72,
+        "billed": 5,
+        "init": null,
+        "restore": null,
+        "maxMem": 62,
+        "report": "REPORT RequestId: 31f106c8-783e-4808-9864-5e37bceee2ac\tDuration: 4.72 ms\tBilled Duration: 5 ms\tMemory Size: 1024 MB\tMax Memory Used: 62 MB"
+      },
+      "coldTotalMs": 219.35
+    },
+    {
+      "variant": "remix-docker-node26",
+      "iteration": 7,
+      "nonce": "1798389386608-7",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1790.027513,
+        "duration": 187.35,
+        "billed": 755,
+        "init": 567.17,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 56e18a5a-c68f-46a5-b198-729082d58c12\tDuration: 187.35 ms\tBilled Duration: 755 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 567.17 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 911.866993,
+        "duration": 3.04,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 780f5c52-39b0-4aba-94bd-fcda7de7a8c5\tDuration: 3.04 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 754.52
+    },
+    {
+      "variant": "remix-zip-node26",
+      "iteration": 7,
+      "nonce": "1798389396014-7",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1626.633273,
+        "duration": 189.19,
+        "billed": 492,
+        "init": 302.19,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 5fdf525f-ac7c-4130-b311-93115eb520a5\tDuration: 189.19 ms\tBilled Duration: 492 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 302.19 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 903.841764,
+        "duration": 2.78,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 74ffb81e-735b-4d3b-a1ab-5b72e8aac560\tDuration: 2.78 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 491.38
+    },
+    {
+      "variant": "remix-cmr-node26",
+      "iteration": 8,
+      "nonce": "1798389401822-8",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1590.657235,
+        "duration": 187.74,
+        "billed": 558,
+        "init": 369.9,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: d920d459-f154-4de6-9958-c2121d03993c\tDuration: 187.74 ms\tBilled Duration: 558 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 369.90 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 890.244808,
+        "duration": 2.75,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 5b387d83-874a-4c57-ace8-6e178125c3fa\tDuration: 2.75 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 557.64
+    },
+    {
+      "variant": "remix-cmr-bun",
+      "iteration": 8,
+      "nonce": "1798389407584-8",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1289.144658,
+        "duration": 17.31,
+        "billed": 251,
+        "init": 233.46,
+        "restore": null,
+        "maxMem": 61,
+        "report": "REPORT RequestId: 660a1629-ec07-402e-8c5d-dfdf244a808e\tDuration: 17.31 ms\tBilled Duration: 251 ms\tMemory Size: 1024 MB\tMax Memory Used: 61 MB\tInit Duration: 233.46 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 890.46091,
+        "duration": 4.3,
+        "billed": 5,
+        "init": null,
+        "restore": null,
+        "maxMem": 61,
+        "report": "REPORT RequestId: bce4c93a-5caf-425f-b090-cbdb31649c16\tDuration: 4.30 ms\tBilled Duration: 5 ms\tMemory Size: 1024 MB\tMax Memory Used: 61 MB"
+      },
+      "coldTotalMs": 250.77
+    },
+    {
+      "variant": "remix-docker-node26",
+      "iteration": 8,
+      "nonce": "1798389413053-8",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1577.794533,
+        "duration": 178.15,
+        "billed": 545,
+        "init": 366.76,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: ac11562f-b7cc-4f3b-8818-1a601a129c1e\tDuration: 178.15 ms\tBilled Duration: 545 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 366.76 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 931.722254,
+        "duration": 2.82,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 25a43038-5e93-4a6e-8890-bec22896151f\tDuration: 2.82 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 544.91
+    },
+    {
+      "variant": "remix-zip-node26",
+      "iteration": 8,
+      "nonce": "1798389422213-8",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1647.60111,
+        "duration": 184.22,
+        "billed": 512,
+        "init": 327.68,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 17c11952-5cdb-4046-a756-804bdf40abac\tDuration: 184.22 ms\tBilled Duration: 512 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 327.68 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 894.902715,
+        "duration": 2.92,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 101bb835-ef4f-4d29-ae01-7762c16c8009\tDuration: 2.92 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 511.9
+    },
+    {
+      "variant": "remix-cmr-node26",
+      "iteration": 9,
+      "nonce": "1798389427980-9",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 2220.224211,
+        "duration": 209.47,
+        "billed": 1184,
+        "init": 974.51,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: a58a5152-b7dd-4d23-bb66-2777841de482\tDuration: 209.47 ms\tBilled Duration: 1184 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 974.51 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 896.595994,
+        "duration": 2.96,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 00de28cb-db7b-44e2-834b-b29fe7fd8971\tDuration: 2.96 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 1183.98
+    },
+    {
+      "variant": "remix-cmr-bun",
+      "iteration": 9,
+      "nonce": "1798389434406-9",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1266.169072,
+        "duration": 16.33,
+        "billed": 241,
+        "init": 223.98,
+        "restore": null,
+        "maxMem": 61,
+        "report": "REPORT RequestId: 32f499e4-14ba-4a4c-b292-7bd0c2a1baef\tDuration: 16.33 ms\tBilled Duration: 241 ms\tMemory Size: 1024 MB\tMax Memory Used: 61 MB\tInit Duration: 223.98 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 899.164281,
+        "duration": 4.19,
+        "billed": 5,
+        "init": null,
+        "restore": null,
+        "maxMem": 61,
+        "report": "REPORT RequestId: 68a7028e-f1e7-40e7-bf99-0d6ed98d96a3\tDuration: 4.19 ms\tBilled Duration: 5 ms\tMemory Size: 1024 MB\tMax Memory Used: 61 MB"
+      },
+      "coldTotalMs": 240.31
+    },
+    {
+      "variant": "remix-docker-node26",
+      "iteration": 9,
+      "nonce": "1798389439895-9",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 2004.138609,
+        "duration": 210.78,
+        "billed": 883,
+        "init": 671.52,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 83aa997e-5689-43fd-9f07-29df38f13745\tDuration: 210.78 ms\tBilled Duration: 883 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 671.52 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 885.338288,
+        "duration": 2.75,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 5a420d71-c4e3-4526-b8d3-362269cb03c5\tDuration: 2.75 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 882.3
+    },
+    {
+      "variant": "remix-zip-node26",
+      "iteration": 9,
+      "nonce": "1798389449527-9",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1634.097945,
+        "duration": 192.2,
+        "billed": 494,
+        "init": 301.08,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: e17768f5-71f4-4295-9dcb-99a6ab98f117\tDuration: 192.20 ms\tBilled Duration: 494 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 301.08 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 888.647187,
+        "duration": 2.9,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: d798cdc4-1ef7-4f76-9e01-3099cba0a6de\tDuration: 2.90 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 493.28
+    },
+    {
+      "variant": "remix-cmr-node26",
+      "iteration": 10,
+      "nonce": "1798389455258-10",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 2190.93918,
+        "duration": 222.97,
+        "billed": 1163,
+        "init": 939.31,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: c2ac0960-14b9-43c7-90bb-f9b329c78b64\tDuration: 222.97 ms\tBilled Duration: 1163 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 939.31 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 895.309709,
+        "duration": 2.92,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: d54e9740-749a-4168-a12e-01d4d0c7804c\tDuration: 2.92 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 1162.28
+    },
+    {
+      "variant": "remix-cmr-bun",
+      "iteration": 10,
+      "nonce": "1798389461642-10",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1213.101832,
+        "duration": 14.74,
+        "billed": 206,
+        "init": 190.29,
+        "restore": null,
+        "maxMem": 62,
+        "report": "REPORT RequestId: 6a449c0b-07bc-495f-90ba-43e3a3bf4805\tDuration: 14.74 ms\tBilled Duration: 206 ms\tMemory Size: 1024 MB\tMax Memory Used: 62 MB\tInit Duration: 190.29 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 888.772881,
+        "duration": 1.92,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 62,
+        "report": "REPORT RequestId: 31db64f5-dad3-4523-9ff3-172a1264ac2b\tDuration: 1.92 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 62 MB"
+      },
+      "coldTotalMs": 205.03
+    },
+    {
+      "variant": "remix-docker-node26",
+      "iteration": 10,
+      "nonce": "1798389467039-10",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1681.458607,
+        "duration": 208.19,
+        "billed": 665,
+        "init": 455.86,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 83d50d32-6c0c-4ef5-810c-f8dd2cb8fa1b\tDuration: 208.19 ms\tBilled Duration: 665 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 455.86 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 900.252996,
+        "duration": 3.06,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 1024ba2d-bff8-4f77-922d-ac1554a16fc3\tDuration: 3.06 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 664.05
+    },
+    {
+      "variant": "remix-zip-node26",
+      "iteration": 10,
+      "nonce": "1798389476296-10",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1578.672446,
+        "duration": 186.33,
+        "billed": 480,
+        "init": 293.03,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 5d819ff4-fc4a-4e5c-bf45-7703af861a93\tDuration: 186.33 ms\tBilled Duration: 480 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 293.03 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 901.725311,
+        "duration": 2.73,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: f93dddee-5087-4906-bb42-df87f96969cc\tDuration: 2.73 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 479.36
+    },
+    {
+      "variant": "remix-cmr-node26",
+      "iteration": 11,
+      "nonce": "1798389482027-11",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1751.233686,
+        "duration": 200.02,
+        "billed": 721,
+        "init": 520.88,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: f000ddb0-4050-4029-af45-3f53cf38f68d\tDuration: 200.02 ms\tBilled Duration: 721 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 520.88 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 893.347734,
+        "duration": 2.88,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 13150262-6766-4054-bc5e-9c316f55e60a\tDuration: 2.88 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 720.9
+    },
+    {
+      "variant": "remix-cmr-bun",
+      "iteration": 11,
+      "nonce": "1798389487985-11",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1305.597979,
+        "duration": 21.18,
+        "billed": 263,
+        "init": 240.87,
+        "restore": null,
+        "maxMem": 62,
+        "report": "REPORT RequestId: 12732da3-a932-4b01-bbbb-71d1c2691e66\tDuration: 21.18 ms\tBilled Duration: 263 ms\tMemory Size: 1024 MB\tMax Memory Used: 62 MB\tInit Duration: 240.87 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 882.924534,
+        "duration": 3.93,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 62,
+        "report": "REPORT RequestId: 3a6cfd47-56a7-48ec-b4ec-b74a2436419f\tDuration: 3.93 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 62 MB"
+      },
+      "coldTotalMs": 262.05
+    },
+    {
+      "variant": "remix-docker-node26",
+      "iteration": 11,
+      "nonce": "1798389493445-11",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1798.505923,
+        "duration": 191.91,
+        "billed": 775,
+        "init": 582.78,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 7cabcc5c-71f5-4341-b5cf-a31483b51985\tDuration: 191.91 ms\tBilled Duration: 775 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 582.78 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 887.958761,
+        "duration": 2.9,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 143fbf14-17ee-40fd-8d85-94bcf3a21a9a\tDuration: 2.90 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 774.6899999999999
+    },
+    {
+      "variant": "remix-zip-node26",
+      "iteration": 11,
+      "nonce": "1798389502820-11",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1587.302064,
+        "duration": 178.12,
+        "billed": 495,
+        "init": 316.69,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 7464d574-a37d-4fbe-a458-87d66950824c\tDuration: 178.12 ms\tBilled Duration: 495 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 316.69 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 902.175972,
+        "duration": 2.9,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 3548e8e7-039f-4dea-9384-b7ef60598adc\tDuration: 2.90 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 494.81
+    },
+    {
+      "variant": "remix-cmr-node26",
+      "iteration": 12,
+      "nonce": "1798389508577-12",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1740.899072,
+        "duration": 210.06,
+        "billed": 704,
+        "init": 493.54,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 9a6ede8e-c537-40d3-8dd1-05717650db44\tDuration: 210.06 ms\tBilled Duration: 704 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 493.54 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 897.842507,
+        "duration": 2.87,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: b0f1c913-76d9-4131-82f4-ab1a07da6015\tDuration: 2.87 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 703.6
+    },
+    {
+      "variant": "remix-cmr-bun",
+      "iteration": 12,
+      "nonce": "1798389514564-12",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1223.779296,
+        "duration": 16.85,
+        "billed": 212,
+        "init": 194.52,
+        "restore": null,
+        "maxMem": 62,
+        "report": "REPORT RequestId: 56548d25-30c3-431a-bc22-4c6f158e7d5f\tDuration: 16.85 ms\tBilled Duration: 212 ms\tMemory Size: 1024 MB\tMax Memory Used: 62 MB\tInit Duration: 194.52 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 898.553889,
+        "duration": 3.76,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 62,
+        "report": "REPORT RequestId: d4899069-84c1-4a3d-8501-99b5134127da\tDuration: 3.76 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 62 MB"
+      },
+      "coldTotalMs": 211.37
+    },
+    {
+      "variant": "remix-docker-node26",
+      "iteration": 12,
+      "nonce": "1798389520003-12",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1645.018426,
+        "duration": 196.5,
+        "billed": 605,
+        "init": 408.17,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 8b3fac29-4674-424a-8cdf-1180765dd8d1\tDuration: 196.50 ms\tBilled Duration: 605 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 408.17 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 881.883565,
+        "duration": 3.04,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 48efe22f-b80f-4733-8cf7-ecc4a20159d7\tDuration: 3.04 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 604.6700000000001
+    },
+    {
+      "variant": "remix-zip-node26",
+      "iteration": 12,
+      "nonce": "1798389529236-12",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1701.933349,
+        "duration": 189.3,
+        "billed": 511,
+        "init": 321.09,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 76765d14-0231-4bb5-9a66-b055b47d114e\tDuration: 189.30 ms\tBilled Duration: 511 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 321.09 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 886.024624,
+        "duration": 2.91,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: ef8fb55b-348b-4dea-a46d-4689e8fa5a75\tDuration: 2.91 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 510.39
+    },
+    {
+      "variant": "remix-cmr-node26",
+      "iteration": 13,
+      "nonce": "1798389535121-13",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1640.095051,
+        "duration": 196.18,
+        "billed": 617,
+        "init": 420.75,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: fde0f40f-7ff7-46fc-8831-383af194917c\tDuration: 196.18 ms\tBilled Duration: 617 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 420.75 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 886.746098,
+        "duration": 2.94,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 9070056b-b459-49c7-9e1e-ad8c2cbc722b\tDuration: 2.94 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 616.9300000000001
+    },
+    {
+      "variant": "remix-cmr-bun",
+      "iteration": 13,
+      "nonce": "1798389540961-13",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1226.216545,
+        "duration": 14.86,
+        "billed": 208,
+        "init": 192.47,
+        "restore": null,
+        "maxMem": 61,
+        "report": "REPORT RequestId: b8d360f8-7a98-4cab-970c-1fe92007b5df\tDuration: 14.86 ms\tBilled Duration: 208 ms\tMemory Size: 1024 MB\tMax Memory Used: 61 MB\tInit Duration: 192.47 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 904.308783,
+        "duration": 3.24,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 61,
+        "report": "REPORT RequestId: 2633b7c4-f3e7-4381-a2d5-ec58a09568f7\tDuration: 3.24 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 61 MB"
+      },
+      "coldTotalMs": 207.32999999999998
+    },
+    {
+      "variant": "remix-docker-node26",
+      "iteration": 13,
+      "nonce": "1798389546410-13",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1625.806504,
+        "duration": 199.27,
+        "billed": 604,
+        "init": 404.07,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 48760bb1-4b7c-4c6c-a62e-f981d1a8de08\tDuration: 199.27 ms\tBilled Duration: 604 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 404.07 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 890.965978,
+        "duration": 2.85,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 5a6e4900-838c-48e5-9bd3-e197eb6de32e\tDuration: 2.85 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 603.34
+    },
+    {
+      "variant": "remix-zip-node26",
+      "iteration": 13,
+      "nonce": "1798389555594-13",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1652.176649,
+        "duration": 183.01,
+        "billed": 503,
+        "init": 319.23,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 63aca2cd-059a-4b19-b862-9b570b81c851\tDuration: 183.01 ms\tBilled Duration: 503 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 319.23 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 885.358602,
+        "duration": 2.9,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 0acbcad3-a438-4bac-8ea1-f5fd427b41ab\tDuration: 2.90 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 502.24
+    },
+    {
+      "variant": "remix-cmr-node26",
+      "iteration": 14,
+      "nonce": "1798389561355-14",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 2187.107158,
+        "duration": 193.41,
+        "billed": 1166,
+        "init": 971.98,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: e32bbb0f-7bf9-422a-96a6-f6c8e16e5be3\tDuration: 193.41 ms\tBilled Duration: 1166 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 971.98 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 892.361797,
+        "duration": 3.04,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 144eb872-2a87-474f-b28a-64dbf83c2abf\tDuration: 3.04 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 1165.39
+    },
+    {
+      "variant": "remix-cmr-bun",
+      "iteration": 14,
+      "nonce": "1798389567703-14",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1243.61007,
+        "duration": 16.68,
+        "billed": 223,
+        "init": 205.54,
+        "restore": null,
+        "maxMem": 61,
+        "report": "REPORT RequestId: 07073c1f-e241-4f39-8b13-bc9671cc9813\tDuration: 16.68 ms\tBilled Duration: 223 ms\tMemory Size: 1024 MB\tMax Memory Used: 61 MB\tInit Duration: 205.54 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 905.551492,
+        "duration": 3.98,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 61,
+        "report": "REPORT RequestId: 846c428f-5948-412c-9d98-1bafc2499d13\tDuration: 3.98 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 61 MB"
+      },
+      "coldTotalMs": 222.22
+    },
+    {
+      "variant": "remix-docker-node26",
+      "iteration": 14,
+      "nonce": "1798389573111-14",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1771.76576,
+        "duration": 192.52,
+        "billed": 725,
+        "init": 531.7,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: e431ab79-437f-4fe4-9cd8-dfa32f6542e8\tDuration: 192.52 ms\tBilled Duration: 725 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 531.70 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 895.386584,
+        "duration": 2.85,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: a4806145-5589-4af7-b8e9-fe9e020abaf2\tDuration: 2.85 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 724.22
+    },
+    {
+      "variant": "remix-zip-node26",
+      "iteration": 14,
+      "nonce": "1798389582470-14",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1580.918488,
+        "duration": 188.74,
+        "billed": 492,
+        "init": 302.6,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: d8afa5a7-ce74-4301-80cd-5f5d551b1961\tDuration: 188.74 ms\tBilled Duration: 492 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 302.60 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 890.434527,
+        "duration": 2.79,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 5b485ba1-5879-4215-a5f3-3221ad71fe04\tDuration: 2.79 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 491.34000000000003
+    },
+    {
+      "variant": "remix-cmr-node26",
+      "iteration": 15,
+      "nonce": "1798389588191-15",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1621.428306,
+        "duration": 189.23,
+        "billed": 599,
+        "init": 409.48,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: aa5cd92e-f383-4540-8820-f69811c124a3\tDuration: 189.23 ms\tBilled Duration: 599 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 409.48 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 887.490937,
+        "duration": 3.14,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 87130f39-8b45-4239-b810-63dc81c1fd0c\tDuration: 3.14 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 598.71
+    },
+    {
+      "variant": "remix-cmr-bun",
+      "iteration": 15,
+      "nonce": "1798389594025-15",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1289.831327,
+        "duration": 16.98,
+        "billed": 269,
+        "init": 251.2,
+        "restore": null,
+        "maxMem": 61,
+        "report": "REPORT RequestId: 8bfdafec-b785-4a8d-8ae1-76854a287af5\tDuration: 16.98 ms\tBilled Duration: 269 ms\tMemory Size: 1024 MB\tMax Memory Used: 61 MB\tInit Duration: 251.20 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 894.807308,
+        "duration": 3.98,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 61,
+        "report": "REPORT RequestId: 42b7bd45-9252-4044-b464-75d6de8ab681\tDuration: 3.98 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 61 MB"
+      },
+      "coldTotalMs": 268.18
+    },
+    {
+      "variant": "remix-docker-node26",
+      "iteration": 15,
+      "nonce": "1798389599510-15",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1732.289717,
+        "duration": 199.24,
+        "billed": 595,
+        "init": 395.13,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: c5ca2cde-c023-47f7-9074-306128bce990\tDuration: 199.24 ms\tBilled Duration: 595 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 395.13 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 888.682951,
+        "duration": 2.71,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: faeb0170-3d11-4c3a-a4c6-4b098dfc3af2\tDuration: 2.71 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 594.37
+    },
+    {
+      "variant": "remix-zip-node26",
+      "iteration": 15,
+      "nonce": "1798389608814-15",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1525.82241,
+        "duration": 191.92,
+        "billed": 464,
+        "init": 271.2,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 56b7f5cc-de6a-432a-93db-2a37037761f0\tDuration: 191.92 ms\tBilled Duration: 464 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 271.20 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 880.920963,
+        "duration": 2.75,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 66fc1b2b-d5f1-4944-9c09-34ec5ae60158\tDuration: 2.75 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 463.12
+    }
+  ]
+}

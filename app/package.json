@@ -1,0 +1,6 @@
+{
+  "name": "remix-lambda-sample",
+  "private": true,
+  "type": "module",
+  "description": "User code only. Remix itself comes from the customer-managed runtime (or from deps/ for the baselines)."
+}
