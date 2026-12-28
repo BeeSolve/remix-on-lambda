@@ -10,8 +10,8 @@ Accepted (initial)
 and a JavaScript runtime, so users only deploy their own code. Two runtimes are offered: Node.js 26 and Bun.
 Everything must run on arm64. This ADR records the arm64 measurements behind the runtime choice.
 
-The measurements come from the `research` branch of this repository (`results/arm64/`, scripts in
-`scripts/arm64/`). That branch is a spike and is never merged.
+The measurements come from the `research` branch of this repository (`results/arm64/` and `results/x86_64/`, scripts in
+`scripts/arm64/` and `scripts/x86_64/`). That branch is a spike and is never merged.
 
 ## Method
 
@@ -46,9 +46,26 @@ Findings:
   so the cost looks like image-based startup, not the runtime client.
 - The CMR replaces a deployment artifact of 17.5 MB (Node zip) or 94 MB (Bun zip) with a 3 KB zip, and a Remix
   upgrade becomes an alias move instead of a redeploy of every function.
-- An earlier x86_64 spike showed the same ordering (Bun CMR 222 ms, Node CMR 627 ms, Bun 1.4.5). It is not
-  directly comparable: a different Bun version, a single run and a different packaging of `node_modules`.
 - Limits of the data: one region, one memory size, forced cold starts (not first-after-publish), one small app.
+
+### x86_64 comparison
+
+The same six variants were measured on x86_64 with the same app, memory size and method. Only arm64 is supported.
+The numbers are here to show what the architecture choice is worth.
+
+| Variant        | x86_64 cold total | arm64 cold total | arm64 faster by |
+| -------------- | ----------------- | ---------------- | --------------- |
+| Bun CMR        | 177               | 165              | 7 percent       |
+| Bun container  | 172               | 164              | 5 percent       |
+| Bun zip        | 375               | 287              | 23 percent      |
+| Node zip       | 502               | 453              | 10 percent      |
+| Node container | 656               | 496              | 24 percent      |
+| Node CMR       | 639               | 550              | 14 percent      |
+
+- The ordering of the variants is the same on both architectures, so the runtime choice does not depend on the architecture.
+- Warm invocations and memory use are the same on both architectures (Node 3.0 ms and 112 MB, Bun 1.7 ms and 46 MB).
+- arm64 is also cheaper per GB-second on Lambda, so it wins on both cost and cold start.
+- Differences below about 10 percent are within the spread of 15 runs (p90 is often 20 to 50 percent above the median).
 
 ## Decision
 
