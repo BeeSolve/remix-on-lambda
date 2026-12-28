@@ -1,7 +1,7 @@
 import { resolve } from "node:path";
 
 import { App, Stack } from "aws-cdk-lib";
-import { RemixOnLambda } from "remix-on-lambda";
+import { Remix } from "remix-on-lambda";
 
 const app = new App();
 const stack = new Stack(app, "RemixOnLambdaBasic", {
@@ -10,7 +10,7 @@ const stack = new Stack(app, "RemixOnLambdaBasic", {
 
 const runtimeArn = process.env.REMIX_RUNTIME_ARN;
 
-new RemixOnLambda(stack, "Remix", {
+new Remix(stack, "Remix", {
   runtime: process.env.REMIX_RUNTIME === "bun" ? "bun" : "node",
   entry: `${resolve(import.meta.dirname, "../app/lambda")}.ts`,
   assetsDirectory: resolve(import.meta.dirname, "../public"),

@@ -23,7 +23,7 @@ export const handler = createHandler(router);
 
 ```ts
 // infra/app.ts
-new RemixOnLambda(stack, "Remix", {
+new Remix(stack, "Remix", {
   entry: `${resolve(import.meta.dirname, "../app/lambda")}.ts`,
   assetsDirectory: resolve(import.meta.dirname, "../public"),
 });

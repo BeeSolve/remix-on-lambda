@@ -3,6 +3,7 @@ import { dirname, join, resolve } from "node:path";
 
 import { StagedBucketDeployment } from "@beesolve/cdk-constructs";
 import { protectedFunctionUrlOrigin } from "@beesolve/lambda-function-url-protection";
+import { LambdaKeepActive } from "@beesolve/lambda-keep-active";
 import { CfnOutput, Duration, RemovalPolicy, Stack, Token } from "aws-cdk-lib";
 import type { DistributionProps, IResponseHeadersPolicy } from "aws-cdk-lib/aws-cloudfront";
 import {
@@ -47,7 +48,7 @@ export interface RemixRuntimeProps {
   readonly runtimeAlias?: string;
 }
 
-export interface RemixOnLambdaProps {
+export interface RemixProps {
   /**
    * Which customer-managed runtime runs the app.
    *
@@ -110,6 +111,13 @@ export interface RemixOnLambdaProps {
   readonly responseHeadersPolicy?: IResponseHeadersPolicy;
 
   /**
+   * Provide your own LambdaKeepActive instance for reuse across multiple constructs.
+   *
+   * @default A new LambdaKeepActive warmer is created internally.
+   */
+  readonly warmer?: LambdaKeepActive;
+
+  /**
    * Published runtimes to resolve from. Meant for tests.
    * @default the artifacts of this package version
    */
@@ -120,12 +128,12 @@ export interface RemixOnLambdaProps {
  * Remix 3 on AWS Lambda: the app runs on a customer-managed runtime behind a protected Function URL,
  * static files come from a private S3 bucket, and CloudFront serves both.
  */
-export class RemixOnLambda extends Construct {
+export class Remix extends Construct {
   readonly distribution: Distribution;
   readonly handler: Function;
   readonly assetsBucket: Bucket;
 
-  constructor(scope: Construct, id: string, props: RemixOnLambdaProps) {
+  constructor(scope: Construct, id: string, props: RemixProps) {
     super(scope, id);
 
     const kind = props.runtime ?? "node";
@@ -146,6 +154,9 @@ export class RemixOnLambda extends Construct {
       code: bundleEntry({ entry: props.entry, kind, buildArgs: props.buildArgs }),
     });
     this.handler.with(resolveRuntimeConfig({ scope: this, kind, props }));
+
+    const warmer = props.warmer ?? new LambdaKeepActive(this, "KeepActive");
+    warmer.keepActive(this.handler);
 
     const origin = props.origin ?? originFromDomainNames(props.distributionProps?.domainNames);
     if (origin != null) this.handler.addEnvironment("ORIGIN", origin);
@@ -194,7 +205,7 @@ export class RemixOnLambda extends Construct {
   private addAssets(props: {
     readonly directory: string;
     readonly s3Origin: ReturnType<typeof S3BucketOrigin.withOriginAccessControl>;
-    readonly props: RemixOnLambdaProps;
+    readonly props: RemixProps;
   }): void {
     if (!existsSync(props.directory) || !statSync(props.directory).isDirectory()) {
       throw new Error(`assetsDirectory "${props.directory}" is not a directory.`);
@@ -248,7 +259,7 @@ function bundleEntry(props: {
 function resolveRuntimeConfig(props: {
   readonly scope: Construct;
   readonly kind: "node" | "bun";
-  readonly props: RemixOnLambdaProps;
+  readonly props: RemixProps;
 }): mixins.FunctionRuntimeConfig {
   if (props.props.remixRuntime != null) {
     return new mixins.FunctionRuntimeConfig({
@@ -259,7 +270,7 @@ function resolveRuntimeConfig(props: {
   const region = Stack.of(props.scope).region;
   if (Token.isUnresolved(region)) {
     throw new Error(
-      "RemixOnLambda needs a concrete region to find the published runtime. " +
+      "Remix needs a concrete region to find the published runtime. " +
         "Set env.region on the stack, or set remixRuntime.",
     );
   }

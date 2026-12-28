@@ -4,8 +4,8 @@ import { resolve } from "node:path";
 import { App, Stack } from "aws-cdk-lib";
 import { Match, Template } from "aws-cdk-lib/assertions";
 
-import { RemixOnLambda } from "../src/index";
-import type { RemixOnLambdaProps } from "../src/index";
+import { Remix } from "../src/index";
+import type { RemixProps } from "../src/index";
 
 const entry = `${resolve(import.meta.dirname, "fixtures/lambda")}.ts` as const;
 const assetsDirectory = resolve(import.meta.dirname, "fixtures/public");
@@ -22,16 +22,16 @@ const artifacts = {
   },
 };
 
-function synth(props: Partial<RemixOnLambdaProps> = {}): Template {
+function synth(props: Partial<RemixProps> = {}): Template {
   const app = new App();
   const stack = new Stack(app, "Test", {
     env: { account: "123456789012", region: "eu-central-1" },
   });
-  new RemixOnLambda(stack, "Remix", { entry, artifacts, ...props });
+  new Remix(stack, "Remix", { entry, artifacts, ...props });
   return Template.fromStack(stack);
 }
 
-describe("RemixOnLambda", () => {
+describe("Remix", () => {
   it("runs the handler on the published Node runtime on arm64", () => {
     const template = synth();
     template.hasResourceProperties("AWS::Lambda::Function", {
@@ -88,6 +88,12 @@ describe("RemixOnLambda", () => {
           }),
         ]),
       },
+    });
+  });
+
+  it("registers the function with LambdaKeepActive", () => {
+    synth().hasResourceProperties("AWS::Lambda::Function", {
+      Tags: Match.arrayWith([{ Key: "keepActive", Value: "true" }]),
     });
   });
 

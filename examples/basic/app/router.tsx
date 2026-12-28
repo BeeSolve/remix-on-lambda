@@ -1,18 +1,18 @@
-import type { Handle } from "remix/component";
+import type { Handle, RemixNode } from "remix/component";
 import { render } from "remix/middleware/render";
 import { createController, createRouter } from "remix/router";
 import type { RouterContext } from "remix/router";
 
 import { routes } from "./routes.ts";
 
-function Document(handle: Handle<{ title: string; children?: unknown }>) {
+function Document(handle: Handle<{ title: string; children?: RemixNode }>) {
   return () => (
     <html lang="en">
       <head>
         <meta charset="utf-8" />
         <title>{handle.props.title}</title>
       </head>
-      <body>{handle.props.children as never}</body>
+      <body>{handle.props.children}</body>
     </html>
   );
 }
