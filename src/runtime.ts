@@ -1,4 +1,5 @@
 import { asHttpV2Handler, asResponseStreamHandler } from "@beesolve/lambda-fetch-api";
+import { protectFetch } from "@beesolve/lambda-function-url-protection/runtime";
 
 export {
   NotInHandlerContextError,
@@ -38,6 +39,11 @@ export type StreamingHandler = ReturnType<typeof asResponseStreamHandler>;
  * (payload format 2.0) events. Inside the router, `getAwsEvent()` and `getAwsContext()` return the
  * Lambda event and context of the current invocation.
  *
+ * Requests must carry the origin token that the `RemixOnLambda` construct sets on the CloudFront
+ * origin, so the Function URL cannot be called directly. This is fail-closed: without
+ * `ORIGIN_TOKEN` in the environment the handler throws at init. Set
+ * `REMIX_ON_LAMBDA_CUSTOM_ORIGIN=true` to skip the check when you protect the Function URL another way.
+ *
  * ```ts
  * export const handler = createHandler(router);
  * export const handler = createHandler(router, { streaming: true });
@@ -52,7 +58,12 @@ export function createHandler(
   router: Fetchable,
   options?: BufferedHandlerOptions | StreamingHandlerOptions,
 ): BufferedHandler | StreamingHandler {
-  const fetch = (request: Request): Promise<Response> => router.fetch(request);
+  const fetch = protect({ fetch: (request) => router.fetch(request) });
   if (options?.streaming === true) return asResponseStreamHandler(fetch);
   return asHttpV2Handler(fetch);
+}
+
+function protect(props: { readonly fetch: (request: Request) => Promise<Response> }) {
+  if (process.env.REMIX_ON_LAMBDA_CUSTOM_ORIGIN === "true") return props.fetch;
+  return protectFetch(props.fetch);
 }

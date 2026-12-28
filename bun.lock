@@ -6,6 +6,7 @@
       "name": "remix-on-lambda",
       "dependencies": {
         "@beesolve/lambda-fetch-api": "2.2.1",
+        "@beesolve/lambda-function-url-protection": "2.0.0",
         "@types/aws-lambda": "^8.10.166",
       },
       "devDependencies": {
@@ -29,6 +30,8 @@
     "@beesolve/helpers": ["@beesolve/helpers@1.0.1", "", { "dependencies": { "valibot": "^1.5.0" }, "peerDependencies": { "typescript": "^7.0.2" }, "optionalPeers": ["typescript"] }, "sha512-BQrBsowWBzxgz0FHkx7RtPSGjUxtw+g4tUVCvPq3G5X1o7YbHIDAAOj+ijVt+mPoY4mbLbkCa1yhDlr4tGK31g=="],
 
     "@beesolve/lambda-fetch-api": ["@beesolve/lambda-fetch-api@2.2.1", "", { "dependencies": { "@beesolve/helpers": "^1.0.1", "@types/aws-lambda": "^8.10.164" }, "peerDependencies": { "typescript": "^7.0.2" }, "optionalPeers": ["typescript"] }, "sha512-TTS1nAPRRqT9gyoRGodbCzEQIFSkrTacVfizyWK2SuAzmfr4T2CJlclrdrNjZAAIkrKIBtKj/yJt7JX2YPjyBQ=="],
+
+    "@beesolve/lambda-function-url-protection": ["@beesolve/lambda-function-url-protection@2.0.0", "", { "dependencies": { "@types/aws-lambda": "^8.10.164" }, "peerDependencies": { "aws-cdk-lib": "^2.278.0", "constructs": "^10.8.1", "typescript": "^7.0.2" }, "optionalPeers": ["typescript"] }, "sha512-QWVLmf0XR/6qO3CQH2ZfgDqnnRanX5i1JzjpYap9oj/VSKG3Wc4QukVTL1mJb/x3Qvh/gWtyUsYGfL/rttCCEQ=="],
 
     "@beesolve/lint-config": ["@beesolve/lint-config@1.0.3", "", { "dependencies": { "oxlint-plugin-eslint": "^1.96.0" }, "peerDependencies": { "oxlint": ">=1.87.0", "oxlint-tsgolint": ">=7.0.2004" }, "optionalPeers": ["oxlint", "oxlint-tsgolint"], "bin": { "beesolve-lint-setup": "scripts/setup.ts" } }, "sha512-rbyqyB3znLVc7p7Mc7O9zFl5pF8vfM2MMWYTCNwNHig4+alFloYfeuVIiFZJd+/z5+EyairfQp2hd69C7a/Hjw=="],
 

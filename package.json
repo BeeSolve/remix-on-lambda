@@ -49,6 +49,7 @@
   "packageManager": "bun@1.5.0",
   "dependencies": {
     "@beesolve/lambda-fetch-api": "2.2.1",
+    "@beesolve/lambda-function-url-protection": "2.0.0",
     "@types/aws-lambda": "^8.10.166"
   }
 }

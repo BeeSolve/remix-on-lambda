@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "bun:test";
+import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 import { Writable } from "node:stream";
 
 import type { APIGatewayProxyEventV2, Context } from "aws-lambda";
@@ -10,7 +10,7 @@ import {
   getAwsV2Event,
 } from "../src/runtime";
 
-const lambdaContext: Context = {
+const lambdaContext: Omit<Context, "done" | "succeed" | "fail"> = {
   callbackWaitsForEmptyEventLoop: false,
   functionName: "app",
   functionVersion: "$LATEST",
@@ -20,18 +20,22 @@ const lambdaContext: Context = {
   logGroupName: "/aws/lambda/app",
   logStreamName: "stream",
   getRemainingTimeInMillis: () => 30_000,
-  done: () => undefined,
-  fail: () => undefined,
-  succeed: () => undefined,
 };
 
-function functionUrlEvent(props: { readonly path: string; readonly method?: string }) {
+function functionUrlEvent(props: {
+  readonly path: string;
+  readonly method?: string;
+  readonly token?: false;
+}) {
   const event: APIGatewayProxyEventV2 = {
     version: "2.0",
     routeKey: "$default",
     rawPath: props.path,
     rawQueryString: "",
-    headers: { host: "abc.lambda-url.eu-central-1.on.aws" },
+    headers: {
+      host: "abc.lambda-url.eu-central-1.on.aws",
+      ...(props.token === false ? {} : { "x-origin-token": originToken }),
+    },
     requestContext: {
       accountId: "anonymous",
       apiId: "abc",
@@ -55,6 +59,8 @@ function functionUrlEvent(props: { readonly path: string; readonly method?: stri
   return event;
 }
 
+const originToken = "test-origin-token";
+
 const router = {
   async fetch(request: Request): Promise<Response> {
     const url = new URL(request.url);
@@ -69,6 +75,35 @@ const router = {
 };
 
 describe("createHandler", () => {
+  beforeEach(() => {
+    process.env.ORIGIN_TOKEN = originToken;
+    delete process.env.REMIX_ON_LAMBDA_CUSTOM_ORIGIN;
+  });
+
+  it("rejects requests without the origin token", async () => {
+    const handler = createHandler(router);
+    const result = await handler(
+      functionUrlEvent({ path: "/albums", token: false }),
+      lambdaContext,
+    );
+    expect(result.statusCode).toBe(403);
+  });
+
+  it("fails at init when ORIGIN_TOKEN is missing", () => {
+    delete process.env.ORIGIN_TOKEN;
+    expect(() => createHandler(router)).toThrow("ORIGIN_TOKEN");
+  });
+
+  it("skips the check for a custom origin", async () => {
+    delete process.env.ORIGIN_TOKEN;
+    process.env.REMIX_ON_LAMBDA_CUSTOM_ORIGIN = "true";
+    const handler = createHandler(router);
+    const result = await handler(
+      functionUrlEvent({ path: "/albums", token: false }),
+      lambdaContext,
+    );
+    expect(result.statusCode).toBe(200);
+  });
   it("returns a buffered Function URL response by default", async () => {
     const handler = createHandler(router);
     const result = await handler(functionUrlEvent({ path: "/albums" }), lambdaContext);
@@ -91,7 +126,17 @@ describe("createHandler", () => {
 });
 
 describe("createHandler with streaming", () => {
+  const noop = () => undefined;
+  const streamingContext: Context = Object.assign({}, lambdaContext, {
+    ["done"]: noop,
+    ["fail"]: noop,
+    ["succeed"]: noop,
+  });
   const original = (globalThis as { awslambda?: unknown }).awslambda;
+
+  beforeEach(() => {
+    process.env.ORIGIN_TOKEN = originToken;
+  });
 
   afterEach(() => {
     Object.assign(globalThis, { awslambda: original });
@@ -125,7 +170,7 @@ describe("createHandler with streaming", () => {
       { setContentType: (_type: string) => undefined },
     );
     const handler = createHandler(router, { streaming: true });
-    await handler(functionUrlEvent({ path: "/albums" }), stream, lambdaContext);
+    await handler(functionUrlEvent({ path: "/albums" }), stream, streamingContext);
     expect(metadata).toMatchObject({ statusCode: 200 });
     expect(chunks.join("")).toContain("<h1>/albums</h1>");
     expect(chunks.at(-1)).toBe("<end>");
