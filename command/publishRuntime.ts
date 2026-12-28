@@ -1,0 +1,434 @@
+#!/usr/bin/env bun
+/**
+ * Builds a runtime image and publishes it as a Lambda customer-managed runtime (CMR).
+ * Idempotent: an existing image tag, runtime version and alias are reused or updated.
+ *
+ * Usage:
+ *   bun command/publishRuntime.ts <node|bun> --region <region> --package-version <x.y.z>
+ *     [--build <n>] [--name <runtime>] [--public] [--out <result.json>]
+ *
+ * Aliases: `pkg-<package version>` is set once and never moves. `<x.y.z>`, `<x.y>`, `<x>` and
+ * `latest` (of the Remix version) move to the new version unless they already point to a newer one.
+ * --public lets every AWS account use the runtime.
+ *
+ * Needs Docker with buildx on an arm64 host (the image is run once to read the engine version),
+ * the AWS CLI with the lambda-core commands, and credentials with ECR, lambda-core and
+ * lambda:PutResourcePolicy permissions.
+ */
+
+import { writeFileSync } from "node:fs";
+
+import { buildRuntime, remixVersion } from "./buildRuntime";
+import {
+  compareVersionNames,
+  movingAliasesFor,
+  packageAliasFor,
+  runtimeNameFor,
+  versionNameFor,
+} from "./runtimeVersions";
+import type { RuntimeKind } from "./runtimeVersions";
+
+export interface PublishRuntimeResult {
+  readonly region: string;
+  readonly kind: RuntimeKind;
+  readonly runtimeArn: string;
+  readonly versionName: string;
+  readonly packageAlias: string;
+  readonly movingAliases: Array<string>;
+  readonly remixVersion: string;
+  readonly engineVersion: string;
+}
+
+export interface PublishRuntimeProps {
+  readonly kind: RuntimeKind;
+  readonly region: string;
+  readonly packageVersion: string;
+  readonly build: number;
+  readonly isPublic: boolean;
+  readonly runtimeName?: string;
+}
+
+export async function publishRuntime(props: PublishRuntimeProps): Promise<PublishRuntimeResult> {
+  const runtimeName = props.runtimeName ?? runtimeNameFor({ kind: props.kind });
+  const remix = remixVersion();
+  const localTag = `remix-on-lambda-${props.kind}:local`;
+  await buildRuntime({ kind: props.kind, tag: localTag, push: false });
+  const engineVersion = readEngineVersion({ kind: props.kind, tag: localTag });
+  const versionName = versionNameFor({
+    remixVersion: remix,
+    kind: props.kind,
+    engineVersion,
+    build: props.build,
+  });
+
+  const accountId = aws({
+    region: props.region,
+    args: ["sts", "get-caller-identity", "--query", "Account", "--output", "text"],
+  });
+  const registry = `${accountId}.dkr.ecr.${props.region}.amazonaws.com`;
+  const imageUri = `${registry}/${runtimeName}:${versionName}`;
+  ensureRepository({ region: props.region, repositoryName: runtimeName });
+  if (!imageExists({ region: props.region, repositoryName: runtimeName, tag: versionName })) {
+    dockerLogin({ region: props.region, registry });
+    await buildRuntime({ kind: props.kind, tag: imageUri, push: true });
+  }
+
+  const runtimeArn = ensureRuntime({ region: props.region, runtimeName });
+  ensureVersion({
+    region: props.region,
+    runtimeName,
+    versionName,
+    imageUri,
+    releaseNotes: `Remix ${remix}, ${props.kind === "bun" ? "Bun" : "Node.js"} ${engineVersion}`,
+  });
+
+  const packageAlias = packageAliasFor({ packageVersion: props.packageVersion });
+  setAlias({ region: props.region, runtimeName, alias: packageAlias, versionName });
+  const movingAliases = movingAliasesFor({ remixVersion: remix });
+  for (const alias of movingAliases) {
+    const current = aliasVersion({ region: props.region, runtimeName, alias });
+    if (current != null && compareVersionNames({ left: current, right: versionName }) > 0) continue;
+    setAlias({ region: props.region, runtimeName, alias, versionName });
+  }
+  if (props.isPublic) makePublic({ region: props.region, runtimeArn });
+
+  return {
+    region: props.region,
+    kind: props.kind,
+    runtimeArn,
+    versionName,
+    packageAlias,
+    movingAliases,
+    remixVersion: remix,
+    engineVersion,
+  };
+}
+
+if (import.meta.main) {
+  const [kind, ...rest] = process.argv.slice(2);
+  if (kind !== "node" && kind !== "bun") {
+    throw new Error(
+      "Usage: bun command/publishRuntime.ts <node|bun> --region <region> --package-version <x.y.z>",
+    );
+  }
+  const region = option({ args: rest, name: "region" }) ?? process.env.AWS_REGION;
+  const packageVersion = option({ args: rest, name: "package-version" });
+  if (region == null) throw new Error("Missing --region.");
+  if (packageVersion == null) throw new Error("Missing --package-version.");
+  const result = await publishRuntime({
+    kind,
+    region,
+    packageVersion,
+    build: Number(option({ args: rest, name: "build" }) ?? "0"),
+    isPublic: rest.includes("--public"),
+    runtimeName: option({ args: rest, name: "name" }),
+  });
+  const out = option({ args: rest, name: "out" });
+  if (out != null) writeFileSync(out, `${JSON.stringify(result, null, 2)}\n`);
+  console.log(`Published ${result.runtimeArn} version ${result.versionName} in ${region}`);
+}
+
+function option(props: {
+  readonly args: ReadonlyArray<string>;
+  readonly name: string;
+}): string | undefined {
+  const index = props.args.indexOf(`--${props.name}`);
+  if (index === -1) return undefined;
+  const value = props.args[index + 1];
+  if (value == null) throw new Error(`--${props.name} needs a value.`);
+  return value;
+}
+
+function readEngineVersion(props: { readonly kind: RuntimeKind; readonly tag: string }): string {
+  const entrypoint = props.kind === "bun" ? "/usr/local/bin/bun" : "/var/lang/bin/node";
+  const flag = props.kind === "bun" ? "--version" : "-v";
+  const output = run({
+    command: [
+      "docker",
+      "run",
+      "--rm",
+      "--platform",
+      "linux/arm64",
+      "--entrypoint",
+      entrypoint,
+      props.tag,
+      flag,
+    ],
+  });
+  const version = output.trim().replace(/^v/, "");
+  if (!/^\d+\.\d+\.\d+$/.test(version))
+    throw new Error(`Unexpected engine version output: ${output}`);
+  return version;
+}
+
+function ensureRepository(props: {
+  readonly region: string;
+  readonly repositoryName: string;
+}): void {
+  const found = awsTry({
+    region: props.region,
+    args: ["ecr", "describe-repositories", "--repository-names", props.repositoryName],
+  });
+  if (found != null) return;
+  aws({
+    region: props.region,
+    args: ["ecr", "create-repository", "--repository-name", props.repositoryName],
+  });
+  aws({
+    region: props.region,
+    args: [
+      "ecr",
+      "set-repository-policy",
+      "--repository-name",
+      props.repositoryName,
+      "--policy-text",
+      JSON.stringify({
+        Version: "2012-10-17",
+        Statement: [
+          {
+            Sid: "LambdaReadAccess",
+            Effect: "Allow",
+            Principal: { Service: "lambda.amazonaws.com" },
+            Action: ["ecr:BatchGetImage", "ecr:DescribeImages", "ecr:GetDownloadUrlForLayer"],
+          },
+        ],
+      }),
+    ],
+  });
+}
+
+function imageExists(props: {
+  readonly region: string;
+  readonly repositoryName: string;
+  readonly tag: string;
+}): boolean {
+  return (
+    awsTry({
+      region: props.region,
+      args: [
+        "ecr",
+        "describe-images",
+        "--repository-name",
+        props.repositoryName,
+        "--image-ids",
+        `imageTag=${props.tag}`,
+      ],
+    }) != null
+  );
+}
+
+function dockerLogin(props: { readonly region: string; readonly registry: string }): void {
+  const password = aws({ region: props.region, args: ["ecr", "get-login-password"] });
+  run({
+    command: ["docker", "login", "--username", "AWS", "--password-stdin", props.registry],
+    input: password,
+  });
+}
+
+function ensureRuntime(props: { readonly region: string; readonly runtimeName: string }): string {
+  const state = awsTry({
+    region: props.region,
+    args: [
+      "lambda-core",
+      "get-runtime",
+      "--runtime-name",
+      props.runtimeName,
+      "--query",
+      "State",
+      "--output",
+      "text",
+    ],
+  });
+  if (state === "PENDING_DELETION") {
+    throw new Error(`Runtime ${props.runtimeName} is PENDING_DELETION and its name is reserved.`);
+  }
+  if (state == null) {
+    aws({
+      region: props.region,
+      args: [
+        "lambda-core",
+        "create-runtime",
+        "--name",
+        props.runtimeName,
+        "--description",
+        "Remix 3 runtime for AWS Lambda",
+        "--license-info",
+        "MIT",
+      ],
+    });
+  }
+  return aws({
+    region: props.region,
+    args: [
+      "lambda-core",
+      "get-runtime",
+      "--runtime-name",
+      props.runtimeName,
+      "--query",
+      "Arn",
+      "--output",
+      "text",
+    ],
+  });
+}
+
+function ensureVersion(props: {
+  readonly region: string;
+  readonly runtimeName: string;
+  readonly versionName: string;
+  readonly imageUri: string;
+  readonly releaseNotes: string;
+}): void {
+  const existing = awsTry({
+    region: props.region,
+    args: [
+      "lambda-core",
+      "get-runtime-version",
+      "--runtime-name",
+      props.runtimeName,
+      "--name",
+      props.versionName,
+    ],
+  });
+  if (existing == null) {
+    aws({
+      region: props.region,
+      args: [
+        "lambda-core",
+        "create-runtime-version",
+        "--runtime-name",
+        props.runtimeName,
+        "--name",
+        props.versionName,
+        "--image-uri",
+        props.imageUri,
+        "--release-notes",
+        props.releaseNotes,
+      ],
+    });
+  }
+  aws({
+    region: props.region,
+    args: [
+      "lambda-core",
+      "wait",
+      "runtime-version-active",
+      "--runtime-name",
+      props.runtimeName,
+      "--name",
+      props.versionName,
+    ],
+  });
+}
+
+function aliasVersion(props: {
+  readonly region: string;
+  readonly runtimeName: string;
+  readonly alias: string;
+}): string | undefined {
+  return awsTry({
+    region: props.region,
+    args: [
+      "lambda-core",
+      "get-runtime-alias",
+      "--runtime-name",
+      props.runtimeName,
+      "--name",
+      props.alias,
+      "--query",
+      "RuntimeVersion",
+      "--output",
+      "text",
+    ],
+  });
+}
+
+function setAlias(props: {
+  readonly region: string;
+  readonly runtimeName: string;
+  readonly alias: string;
+  readonly versionName: string;
+}): void {
+  const exists = aliasVersion(props) != null;
+  aws({
+    region: props.region,
+    args: [
+      "lambda-core",
+      exists ? "update-runtime-alias" : "create-runtime-alias",
+      "--runtime-name",
+      props.runtimeName,
+      "--name",
+      props.alias,
+      "--runtime-version",
+      props.versionName,
+    ],
+  });
+  aws({
+    region: props.region,
+    args: [
+      "lambda-core",
+      "wait",
+      "runtime-alias-active",
+      "--runtime-name",
+      props.runtimeName,
+      "--name",
+      props.alias,
+    ],
+  });
+}
+
+// A policy on the runtime ARN is what works; policies on the alias or version ARN are rejected.
+function makePublic(props: { readonly region: string; readonly runtimeArn: string }): void {
+  const existing = awsTry({
+    region: props.region,
+    args: ["lambda", "get-resource-policy", "--resource-arn", props.runtimeArn],
+  });
+  if (existing?.includes("AssociateRuntimeAlias") === true) return;
+  aws({
+    region: props.region,
+    args: [
+      "lambda",
+      "put-resource-policy",
+      "--resource-arn",
+      props.runtimeArn,
+      "--policy",
+      JSON.stringify({
+        Version: "2012-10-17",
+        Statement: [
+          {
+            Sid: "public",
+            Effect: "Allow",
+            Principal: "*",
+            Action: "lambda:AssociateRuntimeAlias",
+            Resource: [props.runtimeArn, `${props.runtimeArn}/*`],
+          },
+        ],
+      }),
+    ],
+  });
+}
+
+function aws(props: { readonly region: string; readonly args: ReadonlyArray<string> }): string {
+  return run({ command: ["aws", ...props.args, "--region", props.region, "--no-cli-pager"] });
+}
+
+function awsTry(props: {
+  readonly region: string;
+  readonly args: ReadonlyArray<string>;
+}): string | undefined {
+  const result = Bun.spawnSync(["aws", ...props.args, "--region", props.region, "--no-cli-pager"], {
+    stdin: "ignore",
+  });
+  if (result.exitCode !== 0) return undefined;
+  return result.stdout.toString().trim();
+}
+
+function run(props: { readonly command: ReadonlyArray<string>; readonly input?: string }): string {
+  const result = Bun.spawnSync([...props.command], {
+    stdin: props.input == null ? "ignore" : new TextEncoder().encode(props.input),
+  });
+  if (result.exitCode === 0) return result.stdout.toString().trim();
+  throw new Error(
+    `Command failed (${result.exitCode}): ${props.command.slice(0, 4).join(" ")}\n${result.stderr.toString().trim()}`,
+  );
+}

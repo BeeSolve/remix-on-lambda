@@ -9,5 +9,5 @@
     "skipLibCheck": true,
     "types": ["bun", "node"]
   },
-  "include": ["command/**/*.ts"]
+  "include": ["command/**/*.ts", "tests/**/*.ts"]
 }

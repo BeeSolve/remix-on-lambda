@@ -14,9 +14,9 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-const root = resolve(import.meta.dirname, "..");
+import type { RuntimeKind } from "./runtimeVersions";
 
-export type RuntimeKind = "node" | "bun";
+const root = resolve(import.meta.dirname, "..");
 
 export interface BuildRuntimeResult {
   readonly kind: RuntimeKind;
@@ -28,6 +28,7 @@ export async function buildRuntime(props: {
   readonly tag: string;
   readonly push: boolean;
 }): Promise<BuildRuntimeResult> {
+  if (props.push) ensureBuilder();
   const stage = mkdtempSync(join(tmpdir(), `remix-runtime-${props.kind}-`));
   try {
     installNodeModules({ stage });
@@ -41,7 +42,8 @@ export async function buildRuntime(props: {
         "--platform",
         "linux/arm64",
         "--provenance=false",
-        props.push ? "--push" : "--load",
+        "--sbom=false",
+        ...(props.push ? ["--output", "type=image,oci-mediatypes=false,push=true"] : ["--load"]),
         "-t",
         props.tag,
         stage,
@@ -51,6 +53,24 @@ export async function buildRuntime(props: {
     rmSync(stage, { recursive: true, force: true });
   }
   return { kind: props.kind, tag: props.tag };
+}
+
+export function remixVersion(): string {
+  const deps: unknown = JSON.parse(
+    readFileSync(join(root, "runtimes", "deps", "package.json"), "utf8"),
+  );
+  if (typeof deps !== "object" || deps == null || !("dependencies" in deps)) {
+    throw new Error("runtimes/deps/package.json has no dependencies.");
+  }
+  const dependencies = deps.dependencies;
+  if (typeof dependencies !== "object" || dependencies == null || !("remix" in dependencies)) {
+    throw new Error("runtimes/deps/package.json does not list remix.");
+  }
+  const version = dependencies.remix;
+  if (typeof version !== "string" || !/^\d+\.\d+\.\d+$/.test(version)) {
+    throw new Error(`remix must be pinned to an exact version, got ${String(version)}.`);
+  }
+  return version;
 }
 
 export function bunVersion(): string {
@@ -67,6 +87,16 @@ if (import.meta.main) {
   if (tag == null) throw new Error("--tag needs a value.");
   await buildRuntime({ kind, tag, push: rest.includes("--push") });
   console.log(`Built ${tag}`);
+}
+
+function ensureBuilder(): void {
+  // Docker v2 Schema 2 images (oci-mediatypes=false) need the docker-container driver.
+  const created = Bun.spawnSync(
+    ["docker", "buildx", "create", "--name", "remix-runtime-builder", "--use"],
+    { stdout: "ignore", stderr: "ignore" },
+  );
+  if (created.exitCode !== 0)
+    run({ command: ["docker", "buildx", "use", "remix-runtime-builder"] });
 }
 
 function installNodeModules(props: { readonly stage: string }): void {
