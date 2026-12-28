@@ -1,0 +1,48 @@
+{
+    "n": "arm-cmr-node26",
+    "a": "arm64",
+    "r": "custom",
+    "p": "Zip",
+    "c": 2963,
+    "m": 1024
+}
+{
+    "n": "arm-cmr-bun",
+    "a": "arm64",
+    "r": "custom",
+    "p": "Zip",
+    "c": 2963,
+    "m": 1024
+}
+{
+    "n": "arm-docker-node26",
+    "a": "arm64",
+    "r": null,
+    "p": "Image",
+    "c": 0,
+    "m": 1024
+}
+{
+    "n": "arm-docker-bun",
+    "a": "arm64",
+    "r": null,
+    "p": "Image",
+    "c": 0,
+    "m": 1024
+}
+{
+    "n": "arm-zip-node26",
+    "a": "arm64",
+    "r": "nodejs26.x",
+    "p": "Zip",
+    "c": 17457797,
+    "m": 1024
+}
+{
+    "n": "arm-zip-bun",
+    "a": "arm64",
+    "r": "provided.al2023",
+    "p": "Zip",
+    "c": 93706800,
+    "m": 1024
+}

@@ -1,0 +1,4 @@
+{
+  "nodeRuntimeArn": "arn:aws:lambda:eu-central-1:<account>:runtime/remix-spike-arm-node26",
+  "bunRuntimeArn": "arn:aws:lambda:eu-central-1:<account>:runtime/remix-spike-arm-bun"
+}
