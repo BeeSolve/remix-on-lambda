@@ -23,6 +23,8 @@ const bundle = await Bun.build({
     "constructs",
     "@beesolve/cdk-constructs",
     "@beesolve/lambda-fetch-api",
+    "@beesolve/lambda-keep-active",
+    "@beesolve/lambda-keep-active/runtime",
     "@beesolve/lambda-function-url-protection",
     "@beesolve/lambda-function-url-protection/runtime",
   ],

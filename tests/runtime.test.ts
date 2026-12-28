@@ -1,8 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 import { Writable } from "node:stream";
 
-import type { APIGatewayProxyEventV2, Context } from "aws-lambda";
+import type {
+  APIGatewayProxyEventV2,
+  APIGatewayProxyStructuredResultV2,
+  Context,
+} from "aws-lambda";
 
+import type { BufferedHandler } from "../src/runtime";
 import {
   NotInHandlerContextError,
   createHandler,
@@ -74,6 +79,15 @@ const router = {
   },
 };
 
+async function respond(props: {
+  readonly handler: BufferedHandler;
+  readonly event: APIGatewayProxyEventV2;
+}): Promise<APIGatewayProxyStructuredResultV2> {
+  const result = await props.handler(props.event, lambdaContext);
+  if (result === undefined) throw new Error("The handler returned no response.");
+  return result;
+}
+
 describe("createHandler", () => {
   beforeEach(() => {
     process.env.ORIGIN_TOKEN = originToken;
@@ -82,10 +96,10 @@ describe("createHandler", () => {
 
   it("rejects requests without the origin token", async () => {
     const handler = createHandler(router);
-    const result = await handler(
-      functionUrlEvent({ path: "/albums", token: false }),
-      lambdaContext,
-    );
+    const result = await respond({
+      handler,
+      event: functionUrlEvent({ path: "/albums", token: false }),
+    });
     expect(result.statusCode).toBe(403);
   });
 
@@ -98,26 +112,39 @@ describe("createHandler", () => {
     delete process.env.ORIGIN_TOKEN;
     process.env.REMIX_ON_LAMBDA_CUSTOM_ORIGIN = "true";
     const handler = createHandler(router);
-    const result = await handler(
-      functionUrlEvent({ path: "/albums", token: false }),
-      lambdaContext,
-    );
+    const result = await respond({
+      handler,
+      event: functionUrlEvent({ path: "/albums", token: false }),
+    });
     expect(result.statusCode).toBe(200);
   });
   it("returns a buffered Function URL response by default", async () => {
     const handler = createHandler(router);
-    const result = await handler(functionUrlEvent({ path: "/albums" }), lambdaContext);
+    const result = await respond({ handler, event: functionUrlEvent({ path: "/albums" }) });
     expect(result.statusCode).toBe(200);
     expect(result.body).toBe("<h1>/albums</h1>");
   });
 
   it("exposes the Lambda event and context inside the router", async () => {
     const handler = createHandler(router, { streaming: false });
-    const result = await handler(functionUrlEvent({ path: "/context" }), lambdaContext);
+    const result = await respond({ handler, event: functionUrlEvent({ path: "/context" }) });
     expect(JSON.parse(result.body ?? "{}")).toEqual({
       requestId: "event-1",
       awsRequestId: "request-1",
     });
+  });
+
+  it("ignores keep-alive pings without calling the router", async () => {
+    const calls: Array<string> = [];
+    const handler = createHandler({
+      fetch: async (request) => {
+        calls.push(request.url);
+        return new Response("ok");
+      },
+    });
+    const ping = Object.assign(functionUrlEvent({ path: "/" }), { $$keepActivePing$$: true });
+    expect(await handler(ping, lambdaContext)).toBeUndefined();
+    expect(calls).toEqual([]);
   });
 
   it("throws outside of an invocation", () => {
