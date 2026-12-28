@@ -25,6 +25,17 @@
     "DOCS.md"
   ],
   "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime.d.ts",
+      "import": "./dist/runtime.js"
+    },
+    "./package.json": "./package.json"
+  },
   "publishConfig": {
     "access": "public",
     "provenance": true
@@ -35,7 +46,16 @@
     "fmt": "bun fmt",
     "fmt:check": "bun fmt --check",
     "check": "bun fmt --check && bun lint && bun check --no-script",
-    "version": "changeset version"
+    "version": "changeset version",
+    "build": "bun build.ts",
+    "prepublishOnly": "bun build.ts",
+    "release": "bun run prepublishOnly && changeset publish"
+  },
+  "dependencies": {
+    "@beesolve/cdk-constructs": "^3.1.0",
+    "@beesolve/lambda-fetch-api": "2.2.1",
+    "@beesolve/lambda-function-url-protection": "2.0.0",
+    "@types/aws-lambda": "^8.10.166"
   },
   "devDependencies": {
     "@beesolve/lint-config": "1.0.3",
@@ -46,10 +66,9 @@
     "constructs": "^10.8.1",
     "typescript": "^7.0.2"
   },
-  "packageManager": "bun@1.5.0",
-  "dependencies": {
-    "@beesolve/lambda-fetch-api": "2.2.1",
-    "@beesolve/lambda-function-url-protection": "2.0.0",
-    "@types/aws-lambda": "^8.10.166"
-  }
+  "peerDependencies": {
+    "aws-cdk-lib": "^2.278.0",
+    "constructs": "^10.8.1"
+  },
+  "packageManager": "bun@1.5.0"
 }

@@ -5,3 +5,5 @@ cdk.out
 .work
 .tools
 .claude
+
+.remix-on-lambda
