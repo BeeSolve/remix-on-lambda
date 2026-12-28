@@ -1,0 +1,9 @@
+import { get, route } from "remix/routes";
+
+export const routes = route({
+  home: get("/"),
+  health: get("/health"),
+  albums: {
+    show: get("/albums/:albumId"),
+  },
+});
