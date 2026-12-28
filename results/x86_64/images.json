@@ -1,0 +1,16 @@
+{
+  "architecture": "x86_64",
+  "remixVersion": "3.5.0",
+  "bunVersion": "1.5.0",
+  "images": {
+    "nodeCmr": "<account>.dkr.ecr.eu-central-1.amazonaws.com/remix-spike-x86-node26-runtime@sha256:263d500b34c656986f99d0a7c528c1e2fc6a01c3f001f308a04f8d2398e67d5f",
+    "bunCmr": "<account>.dkr.ecr.eu-central-1.amazonaws.com/remix-spike-x86-bun-runtime@sha256:ba0b93b308558923423b6d3c97eb5469f738b773dd0a9f0bb6dcec6d48f71144",
+    "dockerNode": "<account>.dkr.ecr.eu-central-1.amazonaws.com/remix-spike-x86-docker-node26@sha256:daf5b3128b6376c8df53daa19090c74487aa2f1d38a66cc932f3c4e59178a36a",
+    "dockerBun": "<account>.dkr.ecr.eu-central-1.amazonaws.com/remix-spike-x86-docker-bun@sha256:22a5669bcd8ae08a35764d43b7d06b731bc32f3290db93aac1b2c7618eb6acb8"
+  },
+  "zips": {
+    "zipNodeBytes": 18550216,
+    "zipBunBytes": 98364085,
+    "appOnlyBytes": 2963
+  }
+}

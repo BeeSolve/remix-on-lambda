@@ -1,0 +1,3060 @@
+{
+  "region": "eu-central-1",
+  "memoryMb": 1024,
+  "architecture": "x86_64",
+  "iterations": 15,
+  "date": "2026-12-28T21:03:21.608Z",
+  "method": "update-function-configuration BENCH_NONCE, wait function-updated-v2, invoke cold, invoke warm; variants interleaved",
+  "summary": {
+    "x86-cmr-node26": {
+      "all": {
+        "init": {
+          "n": 15,
+          "min": 310.26,
+          "median": 438.76,
+          "p90": 556.35,
+          "max": 1065.03
+        },
+        "coldDuration": {
+          "n": 15,
+          "min": 184.21,
+          "median": 195.84,
+          "p90": 212.31199999999998,
+          "max": 220.65
+        },
+        "coldTotal": {
+          "n": 15,
+          "min": 504.38,
+          "median": 638.56,
+          "p90": 749.05,
+          "max": 1278.29
+        },
+        "coldBilled": {
+          "n": 15,
+          "min": 505,
+          "median": 639,
+          "p90": 749.4,
+          "max": 1279
+        },
+        "wallCold": {
+          "n": 15,
+          "min": 995.411292,
+          "median": 1139.450167,
+          "p90": 1299.5637252,
+          "max": 1751.81625
+        },
+        "warmDuration": {
+          "n": 15,
+          "min": 2.5,
+          "median": 2.95,
+          "p90": 3.188,
+          "max": 4.21
+        },
+        "warmBilled": {
+          "n": 15,
+          "min": 3,
+          "median": 3,
+          "p90": 4,
+          "max": 5
+        },
+        "maxMem": {
+          "n": 15,
+          "min": 112,
+          "median": 112,
+          "p90": 112,
+          "max": 112
+        }
+      },
+      "excludingIteration1": {
+        "init": {
+          "n": 14,
+          "min": 310.26,
+          "median": 435.33500000000004,
+          "p90": 556.82,
+          "max": 1065.03
+        },
+        "coldTotal": {
+          "n": 14,
+          "min": 504.38,
+          "median": 632.16,
+          "p90": 749.415,
+          "max": 1278.29
+        },
+        "wallCold": {
+          "n": 14,
+          "min": 995.411292,
+          "median": 1133.6206045,
+          "p90": 1313.2414294000002,
+          "max": 1751.81625
+        }
+      },
+      "iteration1": {
+        "init": 525.92,
+        "coldTotal": 710.13,
+        "wallMs": 1175.131625
+      }
+    },
+    "x86-cmr-bun": {
+      "all": {
+        "init": {
+          "n": 15,
+          "min": 142.24,
+          "median": 164.21,
+          "p90": 229.166,
+          "max": 410.67
+        },
+        "coldDuration": {
+          "n": 15,
+          "min": 11.5,
+          "median": 13.01,
+          "p90": 13.618,
+          "max": 31.41
+        },
+        "coldTotal": {
+          "n": 15,
+          "min": 154.05,
+          "median": 177.44,
+          "p90": 242.16,
+          "max": 442.08000000000004
+        },
+        "coldBilled": {
+          "n": 15,
+          "min": 155,
+          "median": 178,
+          "p90": 242.8,
+          "max": 443
+        },
+        "wallCold": {
+          "n": 15,
+          "min": 613.685125,
+          "median": 662.010542,
+          "p90": 710.3022159999999,
+          "max": 930.095208
+        },
+        "warmDuration": {
+          "n": 15,
+          "min": 1.38,
+          "median": 1.66,
+          "p90": 1.83,
+          "max": 1.93
+        },
+        "warmBilled": {
+          "n": 15,
+          "min": 2,
+          "median": 2,
+          "p90": 2,
+          "max": 2
+        },
+        "maxMem": {
+          "n": 15,
+          "min": 45,
+          "median": 46,
+          "p90": 46,
+          "max": 46
+        }
+      },
+      "excludingIteration1": {
+        "init": {
+          "n": 14,
+          "min": 142.24,
+          "median": 163.07999999999998,
+          "p90": 229.517,
+          "max": 410.67
+        },
+        "coldTotal": {
+          "n": 14,
+          "min": 154.05,
+          "median": 175.99,
+          "p90": 242.44,
+          "max": 442.08000000000004
+        },
+        "wallCold": {
+          "n": 14,
+          "min": 613.685125,
+          "median": 659.3263545,
+          "p90": 712.2214534999999,
+          "max": 930.095208
+        }
+      },
+      "iteration1": {
+        "init": 173.72,
+        "coldTotal": 186.97,
+        "wallMs": 695.01325
+      }
+    },
+    "x86-docker-node26": {
+      "all": {
+        "init": {
+          "n": 15,
+          "min": 389.49,
+          "median": 465.81,
+          "p90": 1013.174,
+          "max": 1061.52
+        },
+        "coldDuration": {
+          "n": 15,
+          "min": 189.82,
+          "median": 198.21,
+          "p90": 209.87800000000001,
+          "max": 217.37
+        },
+        "coldTotal": {
+          "n": 15,
+          "min": 588.36,
+          "median": 656.46,
+          "p90": 1222.036,
+          "max": 1278.8899999999999
+        },
+        "coldBilled": {
+          "n": 15,
+          "min": 589,
+          "median": 657,
+          "p90": 1222.6,
+          "max": 1279
+        },
+        "wallCold": {
+          "n": 15,
+          "min": 1047.591125,
+          "median": 1275.708292,
+          "p90": 1750.2514748,
+          "max": 1825.129
+        },
+        "warmDuration": {
+          "n": 15,
+          "min": 2.78,
+          "median": 2.95,
+          "p90": 3.188,
+          "max": 3.62
+        },
+        "warmBilled": {
+          "n": 15,
+          "min": 3,
+          "median": 3,
+          "p90": 4,
+          "max": 4
+        },
+        "maxMem": {
+          "n": 15,
+          "min": 112,
+          "median": 112,
+          "p90": 112,
+          "max": 112
+        }
+      },
+      "excludingIteration1": {
+        "init": {
+          "n": 14,
+          "min": 389.49,
+          "median": 467.68,
+          "p90": 1017.513,
+          "max": 1061.52
+        },
+        "coldTotal": {
+          "n": 14,
+          "min": 588.36,
+          "median": 659.915,
+          "p90": 1226.682,
+          "max": 1278.8899999999999
+        },
+        "wallCold": {
+          "n": 14,
+          "min": 1047.591125,
+          "median": 1277.699521,
+          "p90": 1750.2669081000001,
+          "max": 1825.129
+        }
+      },
+      "iteration1": {
+        "init": 411.72,
+        "coldTotal": 615.32,
+        "wallMs": 1148.015833
+      }
+    },
+    "x86-docker-bun": {
+      "all": {
+        "init": {
+          "n": 15,
+          "min": 148.59,
+          "median": 159.94,
+          "p90": 172.66,
+          "max": 177.6
+        },
+        "coldDuration": {
+          "n": 15,
+          "min": 11.85,
+          "median": 13.81,
+          "p90": 16.102,
+          "max": 22.55
+        },
+        "coldTotal": {
+          "n": 15,
+          "min": 165.85999999999999,
+          "median": 172.12,
+          "p90": 186.83599999999998,
+          "max": 191.60999999999999
+        },
+        "coldBilled": {
+          "n": 15,
+          "min": 166,
+          "median": 173,
+          "p90": 187.2,
+          "max": 192
+        },
+        "wallCold": {
+          "n": 15,
+          "min": 630.287542,
+          "median": 660.679416,
+          "p90": 735.4835751999999,
+          "max": 811.841833
+        },
+        "warmDuration": {
+          "n": 15,
+          "min": 1.47,
+          "median": 1.67,
+          "p90": 1.924,
+          "max": 2.05
+        },
+        "warmBilled": {
+          "n": 15,
+          "min": 2,
+          "median": 2,
+          "p90": 2,
+          "max": 3
+        },
+        "maxMem": {
+          "n": 15,
+          "min": 46,
+          "median": 46,
+          "p90": 46.6,
+          "max": 47
+        }
+      },
+      "excludingIteration1": {
+        "init": {
+          "n": 14,
+          "min": 148.59,
+          "median": 159.15,
+          "p90": 172.785,
+          "max": 177.6
+        },
+        "coldTotal": {
+          "n": 14,
+          "min": 165.85999999999999,
+          "median": 171.63,
+          "p90": 187.022,
+          "max": 191.60999999999999
+        },
+        "wallCold": {
+          "n": 14,
+          "min": 630.287542,
+          "median": 660.1611875,
+          "p90": 738.9287544,
+          "max": 811.841833
+        }
+      },
+      "iteration1": {
+        "init": 159.98,
+        "coldTotal": 173.2,
+        "wallMs": 685.812166
+      }
+    },
+    "x86-zip-node26": {
+      "all": {
+        "init": {
+          "n": 15,
+          "min": 248.26,
+          "median": 318.91,
+          "p90": 331.964,
+          "max": 340.67
+        },
+        "coldDuration": {
+          "n": 15,
+          "min": 180.57,
+          "median": 189.22,
+          "p90": 198.54999999999998,
+          "max": 212.89
+        },
+        "coldTotal": {
+          "n": 15,
+          "min": 452.95000000000005,
+          "median": 502.24,
+          "p90": 516.152,
+          "max": 534.72
+        },
+        "coldBilled": {
+          "n": 15,
+          "min": 453,
+          "median": 503,
+          "p90": 516.8,
+          "max": 535
+        },
+        "wallCold": {
+          "n": 15,
+          "min": 1011.537667,
+          "median": 1051.482625,
+          "p90": 1082.6527999999998,
+          "max": 1091.31125
+        },
+        "warmDuration": {
+          "n": 15,
+          "min": 2.48,
+          "median": 2.93,
+          "p90": 3.136,
+          "max": 3.25
+        },
+        "warmBilled": {
+          "n": 15,
+          "min": 3,
+          "median": 3,
+          "p90": 4,
+          "max": 4
+        },
+        "maxMem": {
+          "n": 15,
+          "min": 111,
+          "median": 112,
+          "p90": 112,
+          "max": 112
+        }
+      },
+      "excludingIteration1": {
+        "init": {
+          "n": 14,
+          "min": 248.26,
+          "median": 319.095,
+          "p90": 331.988,
+          "max": 340.67
+        },
+        "coldTotal": {
+          "n": 14,
+          "min": 452.95000000000005,
+          "median": 503.34000000000003,
+          "p90": 516.424,
+          "max": 534.72
+        },
+        "wallCold": {
+          "n": 14,
+          "min": 1016.497334,
+          "median": 1054.0546250000002,
+          "p90": 1083.148225,
+          "max": 1091.31125
+        }
+      },
+      "iteration1": {
+        "init": 254.98,
+        "coldTotal": 454.71,
+        "wallMs": 1011.537667
+      }
+    },
+    "x86-zip-bun": {
+      "all": {
+        "init": {
+          "n": 15,
+          "min": 298.71,
+          "median": 358.09,
+          "p90": 382.368,
+          "max": 390.15
+        },
+        "coldDuration": {
+          "n": 15,
+          "min": 13.19,
+          "median": 16.27,
+          "p90": 24.837999999999997,
+          "max": 28.57
+        },
+        "coldTotal": {
+          "n": 15,
+          "min": 311.9,
+          "median": 374.53000000000003,
+          "p90": 397.89,
+          "max": 406.41999999999996
+        },
+        "coldBilled": {
+          "n": 15,
+          "min": 312,
+          "median": 375,
+          "p90": 398.6,
+          "max": 407
+        },
+        "wallCold": {
+          "n": 15,
+          "min": 1259.372584,
+          "median": 1458.275792,
+          "p90": 1511.6210998,
+          "max": 1589.703625
+        },
+        "warmDuration": {
+          "n": 15,
+          "min": 1.32,
+          "median": 1.7,
+          "p90": 2.006,
+          "max": 2.27
+        },
+        "warmBilled": {
+          "n": 15,
+          "min": 2,
+          "median": 2,
+          "p90": 2.5999999999999996,
+          "max": 3
+        },
+        "maxMem": {
+          "n": 15,
+          "min": 50,
+          "median": 50,
+          "p90": 50,
+          "max": 50
+        }
+      },
+      "excludingIteration1": {
+        "init": {
+          "n": 14,
+          "min": 330.96,
+          "median": 358.095,
+          "p90": 383.261,
+          "max": 390.15
+        },
+        "coldTotal": {
+          "n": 14,
+          "min": 356.32,
+          "median": 375.57000000000005,
+          "p90": 398.92,
+          "max": 406.41999999999996
+        },
+        "wallCold": {
+          "n": 14,
+          "min": 1259.372584,
+          "median": 1459.4206255,
+          "p90": 1512.8330956,
+          "max": 1589.703625
+        }
+      },
+      "iteration1": {
+        "init": 298.71,
+        "coldTotal": 311.9,
+        "wallMs": 1330.196
+      }
+    }
+  },
+  "rows": [
+    {
+      "variant": "x86-cmr-node26",
+      "iteration": 1,
+      "nonce": "1798491357674-1",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1175.131625,
+        "duration": 184.21,
+        "billed": 711,
+        "init": 525.92,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 1e06a792-a6f5-4544-93b6-77c983139025\tDuration: 184.21 ms\tBilled Duration: 711 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 525.92 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 313.267208,
+        "duration": 2.86,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 3234a7e1-eb69-47e8-b89b-d355181ae28a\tDuration: 2.86 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 710.13
+    },
+    {
+      "variant": "x86-cmr-bun",
+      "iteration": 1,
+      "nonce": "1798491361300-1",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 695.01325,
+        "duration": 13.25,
+        "billed": 187,
+        "init": 173.72,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 11893975-e0c3-475c-89ac-d24a2641b4e3\tDuration: 13.25 ms\tBilled Duration: 187 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB\tInit Duration: 173.72 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 319.147917,
+        "duration": 1.54,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 4562db2e-8a7f-4835-af1e-ed2712522ea3\tDuration: 1.54 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB"
+      },
+      "coldTotalMs": 186.97
+    },
+    {
+      "variant": "x86-docker-node26",
+      "iteration": 1,
+      "nonce": "1798491364549-1",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1148.015833,
+        "duration": 203.6,
+        "billed": 616,
+        "init": 411.72,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 12de4e97-a080-4e9c-9960-9d0a7854000a\tDuration: 203.60 ms\tBilled Duration: 616 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 411.72 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 329.389542,
+        "duration": 2.98,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 3f90aa48-317e-4f25-8aa1-d31b9269fa52\tDuration: 2.98 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 615.32
+    },
+    {
+      "variant": "x86-docker-bun",
+      "iteration": 1,
+      "nonce": "1798491372621-1",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 685.812166,
+        "duration": 13.22,
+        "billed": 174,
+        "init": 159.98,
+        "restore": null,
+        "maxMem": 47,
+        "report": "REPORT RequestId: 96ab7939-1fc4-49a7-9ec1-0291139a323f\tDuration: 13.22 ms\tBilled Duration: 174 ms\tMemory Size: 1024 MB\tMax Memory Used: 47 MB\tInit Duration: 159.98 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 321.280333,
+        "duration": 1.67,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 47,
+        "report": "REPORT RequestId: 9273b45a-5264-44c8-9431-d5ac6441687c\tDuration: 1.67 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 47 MB"
+      },
+      "coldTotalMs": 173.2
+    },
+    {
+      "variant": "x86-zip-node26",
+      "iteration": 1,
+      "nonce": "1798491380064-1",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1011.537667,
+        "duration": 199.73,
+        "billed": 455,
+        "init": 254.98,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 993acd7c-262f-4fa6-ba54-0b47d9f004bc\tDuration: 199.73 ms\tBilled Duration: 455 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 254.98 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 304.480542,
+        "duration": 2.66,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: da59298d-40a3-499c-9f7f-9999014135cb\tDuration: 2.66 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 454.71
+    },
+    {
+      "variant": "x86-zip-bun",
+      "iteration": 1,
+      "nonce": "1798491383463-1",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1330.196,
+        "duration": 13.19,
+        "billed": 312,
+        "init": 298.71,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: 4f1ee772-e049-487c-937a-f6ee189534eb\tDuration: 13.19 ms\tBilled Duration: 312 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB\tInit Duration: 298.71 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 309.3065,
+        "duration": 1.32,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: aa5f7044-f324-4e4d-a232-0e7109a05ab4\tDuration: 1.32 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB"
+      },
+      "coldTotalMs": 311.9
+    },
+    {
+      "variant": "x86-cmr-node26",
+      "iteration": 2,
+      "nonce": "1798491387226-2",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1217.4975,
+        "duration": 196.98,
+        "billed": 751,
+        "init": 553.53,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 02c64fdb-6365-42a1-a069-fd4f97314700\tDuration: 196.98 ms\tBilled Duration: 751 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 553.53 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 313.496,
+        "duration": 3.02,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 66022e09-a021-42b8-ae1d-7189b51c241f\tDuration: 3.02 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 750.51
+    },
+    {
+      "variant": "x86-cmr-bun",
+      "iteration": 2,
+      "nonce": "1798491390860-2",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 624.96975,
+        "duration": 11.81,
+        "billed": 155,
+        "init": 142.24,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 2c37b199-7728-49c9-903a-1a29ed9db84f\tDuration: 11.81 ms\tBilled Duration: 155 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB\tInit Duration: 142.24 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 315.046209,
+        "duration": 1.53,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: b79a52fc-f77f-4382-b83c-3311eb189079\tDuration: 1.53 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB"
+      },
+      "coldTotalMs": 154.05
+    },
+    {
+      "variant": "x86-docker-node26",
+      "iteration": 2,
+      "nonce": "1798491393954-2",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1668.002459,
+        "duration": 207.02,
+        "billed": 1195,
+        "init": 987.14,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: d6585e76-b2e6-4b7a-976c-6a12e78c5093\tDuration: 207.02 ms\tBilled Duration: 1195 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 987.14 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 321.099875,
+        "duration": 3.02,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 8959a54e-08e9-4391-a7cc-a4abaf1f6633\tDuration: 3.02 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 1194.16
+    },
+    {
+      "variant": "x86-docker-bun",
+      "iteration": 2,
+      "nonce": "1798491402384-2",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 714.8125,
+        "duration": 13.81,
+        "billed": 186,
+        "init": 171.91,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 7516cc3e-64bc-42a3-9f13-c91842916d8a\tDuration: 13.81 ms\tBilled Duration: 186 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB\tInit Duration: 171.91 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 305.669375,
+        "duration": 1.83,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: c8236088-56fe-4e2a-ae51-03c59c4ce321\tDuration: 1.83 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB"
+      },
+      "coldTotalMs": 185.72
+    },
+    {
+      "variant": "x86-zip-node26",
+      "iteration": 2,
+      "nonce": "1798491409872-2",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1016.497334,
+        "duration": 212.89,
+        "billed": 462,
+        "init": 248.26,
+        "restore": null,
+        "maxMem": 111,
+        "report": "REPORT RequestId: bf175f37-60c3-4322-a909-9c47580169f1\tDuration: 212.89 ms\tBilled Duration: 462 ms\tMemory Size: 1024 MB\tMax Memory Used: 111 MB\tInit Duration: 248.26 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 315.342584,
+        "duration": 2.48,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 7abb4c0f-8d83-4800-a996-83990a7eb627\tDuration: 2.48 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 461.15
+    },
+    {
+      "variant": "x86-zip-bun",
+      "iteration": 2,
+      "nonce": "1798491413298-2",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1516.469083,
+        "duration": 16.07,
+        "billed": 403,
+        "init": 385.94,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: 5b0cd104-3179-4e6b-b59b-6d0d7261b69d\tDuration: 16.07 ms\tBilled Duration: 403 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB\tInit Duration: 385.94 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 306.847417,
+        "duration": 2.27,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: d6a80324-b652-4123-bb9a-97d7968f0acd\tDuration: 2.27 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB"
+      },
+      "coldTotalMs": 402.01
+    },
+    {
+      "variant": "x86-cmr-node26",
+      "iteration": 3,
+      "nonce": "1798491417256-3",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1091.9235,
+        "duration": 220.65,
+        "billed": 570,
+        "init": 348.73,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 477bc363-5186-4f8e-a28a-201ad88ba46e\tDuration: 220.65 ms\tBilled Duration: 570 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 348.73 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 314.309125,
+        "duration": 2.74,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 0b830376-cafd-45a7-aee7-fafdd253e331\tDuration: 2.74 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 569.38
+    },
+    {
+      "variant": "x86-cmr-bun",
+      "iteration": 3,
+      "nonce": "1798491420810-3",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 613.685125,
+        "duration": 12.4,
+        "billed": 160,
+        "init": 147.1,
+        "restore": null,
+        "maxMem": 45,
+        "report": "REPORT RequestId: 76056075-a8b1-43ea-bc4c-f80f38360cb6\tDuration: 12.40 ms\tBilled Duration: 160 ms\tMemory Size: 1024 MB\tMax Memory Used: 45 MB\tInit Duration: 147.10 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 305.222083,
+        "duration": 1.67,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 45,
+        "report": "REPORT RequestId: e8fc6c75-291c-45a1-9dba-c9aa09badcc7\tDuration: 1.67 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 45 MB"
+      },
+      "coldTotalMs": 159.5
+    },
+    {
+      "variant": "x86-docker-node26",
+      "iteration": 3,
+      "nonce": "1798491423870-3",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1096.703458,
+        "duration": 198.21,
+        "billed": 608,
+        "init": 409.28,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 3c706c66-3216-4435-b5c1-c84eee57f403\tDuration: 198.21 ms\tBilled Duration: 608 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 409.28 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 319.986083,
+        "duration": 3.14,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 4e4b15ed-0cdc-481d-94d3-89b338b1cebe\tDuration: 3.14 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 607.49
+    },
+    {
+      "variant": "x86-docker-bun",
+      "iteration": 3,
+      "nonce": "1798491431761-3",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 660.679416,
+        "duration": 15.07,
+        "billed": 170,
+        "init": 154.6,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: cd0b036a-79ab-41fe-8a47-fa754e16cccd\tDuration: 15.07 ms\tBilled Duration: 170 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB\tInit Duration: 154.60 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 304.346959,
+        "duration": 1.71,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 1ddd8408-8069-4e3d-9ea2-0cd25697c2d6\tDuration: 1.71 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB"
+      },
+      "coldTotalMs": 169.67
+    },
+    {
+      "variant": "x86-zip-node26",
+      "iteration": 3,
+      "nonce": "1798491439131-3",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1020.180709,
+        "duration": 194.24,
+        "billed": 461,
+        "init": 266.49,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 3ef441dc-ce32-4d13-9137-7675e1549861\tDuration: 194.24 ms\tBilled Duration: 461 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 266.49 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 302.058583,
+        "duration": 2.71,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: cc81b3e4-55cc-4004-9ff3-12fbefc59977\tDuration: 2.71 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 460.73
+    },
+    {
+      "variant": "x86-zip-bun",
+      "iteration": 3,
+      "nonce": "1798491442511-3",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1381.578084,
+        "duration": 28.57,
+        "billed": 360,
+        "init": 330.96,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: a8a48fce-32d4-46e5-aa08-f51ed9caa1d3\tDuration: 28.57 ms\tBilled Duration: 360 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB\tInit Duration: 330.96 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 307.526958,
+        "duration": 1.72,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: 1e2bef29-8f97-4dd0-b52d-1d6771f2b45a\tDuration: 1.72 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB"
+      },
+      "coldTotalMs": 359.53
+    },
+    {
+      "variant": "x86-cmr-node26",
+      "iteration": 4,
+      "nonce": "1798491446312-4",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 995.411292,
+        "duration": 194.12,
+        "billed": 505,
+        "init": 310.26,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: ba689478-a451-4d63-865f-f2af43c375a7\tDuration: 194.12 ms\tBilled Duration: 505 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 310.26 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 301.795458,
+        "duration": 2.5,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: c3a76087-a6c3-49fb-a8d8-66a3f048facd\tDuration: 2.50 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 504.38
+    },
+    {
+      "variant": "x86-cmr-bun",
+      "iteration": 4,
+      "nonce": "1798491449703-4",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 654.348209,
+        "duration": 13.75,
+        "billed": 180,
+        "init": 165.58,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 0a6ea463-1935-454d-9073-c3558278723a\tDuration: 13.75 ms\tBilled Duration: 180 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB\tInit Duration: 165.58 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 305.106416,
+        "duration": 1.57,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 78c7411a-8f12-4c44-8925-1af39e1ee987\tDuration: 1.57 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB"
+      },
+      "coldTotalMs": 179.33
+    },
+    {
+      "variant": "x86-docker-node26",
+      "iteration": 4,
+      "nonce": "1798491452804-4",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1750.158875,
+        "duration": 210.09,
+        "billed": 1241,
+        "init": 1030.53,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: f6cedc23-0b69-423e-b32e-e71be6d2c34a\tDuration: 210.09 ms\tBilled Duration: 1241 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 1030.53 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 313.031167,
+        "duration": 2.92,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: b3d18256-63c5-4625-a721-0e135150b4d9\tDuration: 2.92 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 1240.62
+    },
+    {
+      "variant": "x86-docker-bun",
+      "iteration": 4,
+      "nonce": "1798491461331-4",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 656.896375,
+        "duration": 16.79,
+        "billed": 169,
+        "init": 151.98,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: f7b1e081-c7fb-484a-a9b4-eacbb4f60233\tDuration: 16.79 ms\tBilled Duration: 169 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB\tInit Duration: 151.98 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 324.53275,
+        "duration": 1.56,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 87f8a14f-ed65-49cf-a810-b2567e836b6e\tDuration: 1.56 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB"
+      },
+      "coldTotalMs": 168.76999999999998
+    },
+    {
+      "variant": "x86-zip-node26",
+      "iteration": 4,
+      "nonce": "1798491468762-4",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1019.079292,
+        "duration": 196.78,
+        "billed": 453,
+        "init": 256.17,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 3cc5f8af-b3c3-442a-af9f-7c8cb9d1a7c9\tDuration: 196.78 ms\tBilled Duration: 453 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 256.17 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 319.872416,
+        "duration": 2.74,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 0d8ee9b9-f3b1-4773-8bc9-1a6fad5bb214\tDuration: 2.74 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 452.95000000000005
+    },
+    {
+      "variant": "x86-zip-bun",
+      "iteration": 4,
+      "nonce": "1798491472197-4",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1458.275792,
+        "duration": 14.7,
+        "billed": 392,
+        "init": 377.01,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: ba915050-8a85-4396-b71a-aeb7621cf073\tDuration: 14.70 ms\tBilled Duration: 392 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB\tInit Duration: 377.01 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 300.031958,
+        "duration": 1.97,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: 3460351b-3d57-409b-b49b-39e419c1e4c6\tDuration: 1.97 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB"
+      },
+      "coldTotalMs": 391.71
+    },
+    {
+      "variant": "x86-cmr-node26",
+      "iteration": 5,
+      "nonce": "1798491476072-5",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1198.610208,
+        "duration": 197.13,
+        "billed": 742,
+        "init": 544.31,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: e7217768-b118-433b-8e08-552e42146222\tDuration: 197.13 ms\tBilled Duration: 742 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 544.31 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 309.544333,
+        "duration": 2.96,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 78361259-5244-4095-b4fa-b13dbd1034c9\tDuration: 2.96 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 741.4399999999999
+    },
+    {
+      "variant": "x86-cmr-bun",
+      "iteration": 5,
+      "nonce": "1798491479712-5",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 930.095208,
+        "duration": 31.41,
+        "billed": 443,
+        "init": 410.67,
+        "restore": null,
+        "maxMem": 45,
+        "report": "REPORT RequestId: 8f2ea087-d831-4bd1-9d0a-abe1b24a0327\tDuration: 31.41 ms\tBilled Duration: 443 ms\tMemory Size: 1024 MB\tMax Memory Used: 45 MB\tInit Duration: 410.67 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 308.186917,
+        "duration": 1.51,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 45,
+        "report": "REPORT RequestId: b31e0729-441a-4615-9866-5fb5671e1a6b\tDuration: 1.51 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 45 MB"
+      },
+      "coldTotalMs": 442.08000000000004
+    },
+    {
+      "variant": "x86-docker-node26",
+      "iteration": 5,
+      "nonce": "1798491483161-5",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1355.088167,
+        "duration": 193.82,
+        "billed": 664,
+        "init": 469.55,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 0371160a-76bf-49db-8769-0077767b38ee\tDuration: 193.82 ms\tBilled Duration: 664 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 469.55 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 308.108667,
+        "duration": 2.94,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: c9669cc7-b298-4d5a-8c95-e0ab162be34c\tDuration: 2.94 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 663.37
+    },
+    {
+      "variant": "x86-docker-bun",
+      "iteration": 5,
+      "nonce": "1798491491277-5",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 635.196041,
+        "duration": 12.98,
+        "billed": 166,
+        "init": 152.88,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 1c7636b2-4ac3-4af3-9590-a58065daaa80\tDuration: 12.98 ms\tBilled Duration: 166 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB\tInit Duration: 152.88 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 304.968541,
+        "duration": 2.05,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: b95267f3-47c1-42ed-b0c4-1d68cfee439a\tDuration: 2.05 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB"
+      },
+      "coldTotalMs": 165.85999999999999
+    },
+    {
+      "variant": "x86-zip-node26",
+      "iteration": 5,
+      "nonce": "1798491498638-5",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1038.792958,
+        "duration": 189.22,
+        "billed": 515,
+        "init": 325.3,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: dba5b33b-08dd-442d-8058-a305187a5cbf\tDuration: 189.22 ms\tBilled Duration: 515 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 325.30 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 319.571625,
+        "duration": 3.1,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 589062cc-033c-45a4-8c4b-68af426c7fd4\tDuration: 3.10 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 514.52
+    },
+    {
+      "variant": "x86-zip-bun",
+      "iteration": 5,
+      "nonce": "1798491502062-5",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1589.703625,
+        "duration": 16.27,
+        "billed": 407,
+        "init": 390.15,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: eb89e2de-7a07-4abe-848a-a79b81885600\tDuration: 16.27 ms\tBilled Duration: 407 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB\tInit Duration: 390.15 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 337.444542,
+        "duration": 1.76,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: 61f2ab94-1a63-4484-bd65-f54e819052e4\tDuration: 1.76 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB"
+      },
+      "coldTotalMs": 406.41999999999996
+    },
+    {
+      "variant": "x86-cmr-node26",
+      "iteration": 6,
+      "nonce": "1798491506099-6",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1063.996708,
+        "duration": 190.45,
+        "billed": 571,
+        "init": 380.54,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 96ec67d8-96c9-4601-93c1-6f5caa980d77\tDuration: 190.45 ms\tBilled Duration: 571 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 380.54 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 307.906541,
+        "duration": 3.03,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 4f8193e8-2e45-4901-af27-4f5fec6ecb34\tDuration: 3.03 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 570.99
+    },
+    {
+      "variant": "x86-cmr-bun",
+      "iteration": 6,
+      "nonce": "1798491509616-6",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 717.979166,
+        "duration": 13.42,
+        "billed": 241,
+        "init": 227.06,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 61c321c5-d4f6-45b2-b816-4fd0f406bf08\tDuration: 13.42 ms\tBilled Duration: 241 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB\tInit Duration: 227.06 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 309.521958,
+        "duration": 1.8,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 1ed5cb8f-9b09-448d-954c-6196aa688e17\tDuration: 1.80 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB"
+      },
+      "coldTotalMs": 240.48
+    },
+    {
+      "variant": "x86-docker-node26",
+      "iteration": 6,
+      "nonce": "1798491512765-6",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1323.922083,
+        "duration": 209.56,
+        "billed": 835,
+        "init": 624.95,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: d579df9a-1693-48ba-b3d3-fb7c165e3fe9\tDuration: 209.56 ms\tBilled Duration: 835 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 624.95 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 301.539292,
+        "duration": 3.03,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 757caa03-029f-45b2-bd39-ad4194fb3d9e\tDuration: 3.03 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 834.51
+    },
+    {
+      "variant": "x86-docker-bun",
+      "iteration": 6,
+      "nonce": "1798491520748-6",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 749.264292,
+        "duration": 14.01,
+        "billed": 192,
+        "init": 177.6,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: ac220fa5-e292-4cc6-8bfa-eb7e610f47e5\tDuration: 14.01 ms\tBilled Duration: 192 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB\tInit Duration: 177.60 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 302.551375,
+        "duration": 1.84,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 06dc5f86-5cc4-4e96-9f8c-a94935f6f84c\tDuration: 1.84 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB"
+      },
+      "coldTotalMs": 191.60999999999999
+    },
+    {
+      "variant": "x86-zip-node26",
+      "iteration": 6,
+      "nonce": "1798491528190-6",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1051.482625,
+        "duration": 180.75,
+        "billed": 500,
+        "init": 318.91,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 5a853291-5b97-4d02-99db-9cc137c6afa4\tDuration: 180.75 ms\tBilled Duration: 500 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 318.91 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 337.7225,
+        "duration": 3.05,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: b287fcb8-1d70-4cf3-8396-80320390d969\tDuration: 3.05 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 499.66
+    },
+    {
+      "variant": "x86-zip-bun",
+      "iteration": 6,
+      "nonce": "1798491531624-6",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1361.098375,
+        "duration": 17.79,
+        "billed": 357,
+        "init": 338.53,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: 7d34f83a-7681-4d1e-a3d5-d468af77da86\tDuration: 17.79 ms\tBilled Duration: 357 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB\tInit Duration: 338.53 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 319.277209,
+        "duration": 1.7,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: 03b5a965-7847-44df-b367-8dd9217f1b0a\tDuration: 1.70 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB"
+      },
+      "coldTotalMs": 356.32
+    },
+    {
+      "variant": "x86-cmr-node26",
+      "iteration": 7,
+      "nonce": "1798491535428-7",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1115.881584,
+        "duration": 195.84,
+        "billed": 612,
+        "init": 415.34,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: e7499e53-6768-4144-83cc-8f33f22405b1\tDuration: 195.84 ms\tBilled Duration: 612 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 415.34 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 316.864416,
+        "duration": 2.78,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 13c9356b-2c1f-4f7f-af49-7a607c840e22\tDuration: 2.78 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 611.18
+    },
+    {
+      "variant": "x86-cmr-bun",
+      "iteration": 7,
+      "nonce": "1798491538964-7",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 665.574166,
+        "duration": 13.01,
+        "billed": 172,
+        "init": 158.93,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 4831c75c-2693-4538-aa55-4c0309cd13c9\tDuration: 13.01 ms\tBilled Duration: 172 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB\tInit Duration: 158.93 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 312.629959,
+        "duration": 1.66,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: e1d94893-61da-4941-932f-c3f3f17705ec\tDuration: 1.66 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB"
+      },
+      "coldTotalMs": 171.94
+    },
+    {
+      "variant": "x86-docker-node26",
+      "iteration": 7,
+      "nonce": "1798491542034-7",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1087.665833,
+        "duration": 194.98,
+        "billed": 613,
+        "init": 417.25,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 28247d97-4dbd-405f-88d2-c294b270f2e7\tDuration: 194.98 ms\tBilled Duration: 613 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 417.25 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 311.347375,
+        "duration": 3.62,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 38e16698-016a-468f-b4a2-219a74d0acdf\tDuration: 3.62 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 612.23
+    },
+    {
+      "variant": "x86-docker-bun",
+      "iteration": 7,
+      "nonce": "1798491549925-7",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 650.6475,
+        "duration": 12.18,
+        "billed": 173,
+        "init": 159.94,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 32322521-9bcf-4f94-957c-2fc2910527c9\tDuration: 12.18 ms\tBilled Duration: 173 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB\tInit Duration: 159.94 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 340.852625,
+        "duration": 1.59,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 38954246-6d32-4824-8716-63de8c907799\tDuration: 1.59 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB"
+      },
+      "coldTotalMs": 172.12
+    },
+    {
+      "variant": "x86-zip-node26",
+      "iteration": 7,
+      "nonce": "1798491557330-7",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1069.009209,
+        "duration": 192.76,
+        "billed": 471,
+        "init": 277.71,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 29865c59-e1a7-4393-8b35-0df0e9e4085d\tDuration: 192.76 ms\tBilled Duration: 471 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 277.71 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 345.04575,
+        "duration": 2.65,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: fe465534-dd70-4e3b-9b44-508998fe73a1\tDuration: 2.65 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 470.46999999999997
+    },
+    {
+      "variant": "x86-zip-bun",
+      "iteration": 7,
+      "nonce": "1798491560887-7",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1418.895875,
+        "duration": 25.83,
+        "billed": 360,
+        "init": 333.57,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: ab6f299f-f0ca-4785-831a-a11782828ce8\tDuration: 25.83 ms\tBilled Duration: 360 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB\tInit Duration: 333.57 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 344.376833,
+        "duration": 1.47,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: 0689237c-1c50-4aff-9b6f-c5a553063c8d\tDuration: 1.47 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB"
+      },
+      "coldTotalMs": 359.4
+    },
+    {
+      "variant": "x86-cmr-node26",
+      "iteration": 8,
+      "nonce": "1798491564763-8",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1127.791042,
+        "duration": 193.85,
+        "billed": 626,
+        "init": 431.91,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 2540bd3b-5ac1-4244-a7f0-b24b9f443125\tDuration: 193.85 ms\tBilled Duration: 626 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 431.91 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 309.214,
+        "duration": 4.21,
+        "billed": 5,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 12ec865e-d812-4834-830c-3715c14c9f5c\tDuration: 4.21 ms\tBilled Duration: 5 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 625.76
+    },
+    {
+      "variant": "x86-cmr-bun",
+      "iteration": 8,
+      "nonce": "1798491568418-8",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 656.642167,
+        "duration": 12.46,
+        "billed": 158,
+        "init": 145.38,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 3d457a6d-b42e-4121-bf73-91ae9b36310a\tDuration: 12.46 ms\tBilled Duration: 158 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB\tInit Duration: 145.38 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 316.386459,
+        "duration": 1.38,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: fc892f89-0c31-47f3-a424-41e043c9c4b0\tDuration: 1.38 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB"
+      },
+      "coldTotalMs": 157.84
+    },
+    {
+      "variant": "x86-docker-node26",
+      "iteration": 8,
+      "nonce": "1798491571594-8",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1127.239834,
+        "duration": 194.44,
+        "billed": 618,
+        "init": 423.29,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: e244fa2c-6bbd-412b-9214-f282d2a868f4\tDuration: 194.44 ms\tBilled Duration: 618 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 423.29 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 316.903792,
+        "duration": 2.82,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 46ec9d43-3ae5-439c-bd41-ae566f73676e\tDuration: 2.82 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 617.73
+    },
+    {
+      "variant": "x86-docker-bun",
+      "iteration": 8,
+      "nonce": "1798491579492-8",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 659.642959,
+        "duration": 13.9,
+        "billed": 182,
+        "init": 167.25,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 92fa2fd7-bd43-4dd2-97e2-42605f82c875\tDuration: 13.90 ms\tBilled Duration: 182 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB\tInit Duration: 167.25 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 309.234167,
+        "duration": 1.78,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 84267a78-472c-4eb4-b8e5-84ca43c8754d\tDuration: 1.78 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB"
+      },
+      "coldTotalMs": 181.15
+    },
+    {
+      "variant": "x86-zip-node26",
+      "iteration": 8,
+      "nonce": "1798491586919-8",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1091.31125,
+        "duration": 182.61,
+        "billed": 499,
+        "init": 316.2,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: b41303ca-4250-4247-9ec6-cc15bf80cc95\tDuration: 182.61 ms\tBilled Duration: 499 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 316.20 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 351.767833,
+        "duration": 3.02,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 36913c28-deec-45ea-9594-0538b622f52c\tDuration: 3.02 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 498.81
+    },
+    {
+      "variant": "x86-zip-bun",
+      "iteration": 8,
+      "nonce": "1798491590398-8",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1259.372584,
+        "duration": 23.06,
+        "billed": 375,
+        "init": 351.47,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: e3577153-6a24-47b6-9377-dc84433077a9\tDuration: 23.06 ms\tBilled Duration: 375 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB\tInit Duration: 351.47 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 306.3045,
+        "duration": 1.43,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: 63ae37bf-dc64-41a5-a209-c47993d8c7c0\tDuration: 1.43 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB"
+      },
+      "coldTotalMs": 374.53000000000003
+    },
+    {
+      "variant": "x86-cmr-node26",
+      "iteration": 9,
+      "nonce": "1798491594014-9",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1122.391333,
+        "duration": 185,
+        "billed": 572,
+        "init": 386.26,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 637055ac-0704-4dc0-8408-b3603dac5cf9\tDuration: 185.00 ms\tBilled Duration: 572 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 386.26 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 311.172125,
+        "duration": 2.88,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: f8f5d559-7f9e-4813-8b5c-f36e429de6dc\tDuration: 2.88 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 571.26
+    },
+    {
+      "variant": "x86-cmr-bun",
+      "iteration": 9,
+      "nonce": "1798491597596-9",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 675.454208,
+        "duration": 12.25,
+        "billed": 195,
+        "init": 181.76,
+        "restore": null,
+        "maxMem": 45,
+        "report": "REPORT RequestId: c987e921-0462-4b6b-a874-406adda1a81a\tDuration: 12.25 ms\tBilled Duration: 195 ms\tMemory Size: 1024 MB\tMax Memory Used: 45 MB\tInit Duration: 181.76 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 311.386291,
+        "duration": 1.93,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 45,
+        "report": "REPORT RequestId: 99bfb918-3d88-42ec-8e36-e6e38d958e2c\tDuration: 1.93 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 45 MB"
+      },
+      "coldTotalMs": 194.01
+    },
+    {
+      "variant": "x86-docker-node26",
+      "iteration": 9,
+      "nonce": "1798491600703-9",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1279.69075,
+        "duration": 194.97,
+        "billed": 603,
+        "init": 407.55,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: bff41d17-5d89-4acf-bcb8-5bf6ead08719\tDuration: 194.97 ms\tBilled Duration: 603 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 407.55 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 319.893709,
+        "duration": 2.9,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 942746bb-a0b6-44eb-9175-d64862e15fc9\tDuration: 2.90 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 602.52
+    },
+    {
+      "variant": "x86-docker-bun",
+      "iteration": 9,
+      "nonce": "1798491608810-9",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 656.05425,
+        "duration": 12.51,
+        "billed": 176,
+        "init": 163.42,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 8e85c37d-09f2-4b3b-8807-3378cc85a888\tDuration: 12.51 ms\tBilled Duration: 176 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB\tInit Duration: 163.42 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 304.803125,
+        "duration": 1.62,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 59e4572e-9dfe-49f8-87b4-caf74b3a1f31\tDuration: 1.62 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB"
+      },
+      "coldTotalMs": 175.92999999999998
+    },
+    {
+      "variant": "x86-zip-node26",
+      "iteration": 9,
+      "nonce": "1798491616178-9",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1056.626625,
+        "duration": 185.42,
+        "billed": 518,
+        "init": 331.82,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 47c033ed-4a8d-415c-9ddf-74e38f9f74ad\tDuration: 185.42 ms\tBilled Duration: 518 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 331.82 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 326.635417,
+        "duration": 3.16,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 1d8a9542-5d4e-49c9-928e-8df8dd84bc58\tDuration: 3.16 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 517.24
+    },
+    {
+      "variant": "x86-zip-bun",
+      "iteration": 9,
+      "nonce": "1798491619639-9",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1441.72525,
+        "duration": 16.18,
+        "billed": 388,
+        "init": 371.69,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: f4989f56-8e4c-4d66-8c6f-d686b877c7a0\tDuration: 16.18 ms\tBilled Duration: 388 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB\tInit Duration: 371.69 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 346.277292,
+        "duration": 1.84,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: b3e8a111-5d18-4b10-8d59-baaa79c285cc\tDuration: 1.84 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB"
+      },
+      "coldTotalMs": 387.87
+    },
+    {
+      "variant": "x86-cmr-node26",
+      "iteration": 10,
+      "nonce": "1798491623528-10",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1065.568208,
+        "duration": 194.32,
+        "billed": 559,
+        "init": 364.15,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 2b7197a6-636f-4878-b11d-d29a74d42101\tDuration: 194.32 ms\tBilled Duration: 559 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 364.15 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 312.04275,
+        "duration": 3.11,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 22319615-7edb-4b76-a536-0681d751d43e\tDuration: 3.11 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 558.47
+    },
+    {
+      "variant": "x86-cmr-bun",
+      "iteration": 10,
+      "nonce": "1798491627082-10",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 698.786791,
+        "duration": 12.71,
+        "billed": 244,
+        "init": 230.57,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 4a11b6fb-9a2e-4aff-9190-dc2968c62d3c\tDuration: 12.71 ms\tBilled Duration: 244 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB\tInit Duration: 230.57 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 307.824875,
+        "duration": 1.71,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: ccba8e2b-09d8-4e69-ae97-e8973a04af13\tDuration: 1.71 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB"
+      },
+      "coldTotalMs": 243.28
+    },
+    {
+      "variant": "x86-docker-node26",
+      "iteration": 10,
+      "nonce": "1798491630266-10",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1140.417209,
+        "duration": 190.65,
+        "billed": 657,
+        "init": 465.81,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 75330fbb-26e0-4208-b6aa-35b82ad5b004\tDuration: 190.65 ms\tBilled Duration: 657 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 465.81 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 310.595291,
+        "duration": 2.78,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 59c78e8e-21e7-4551-92bb-c3ab971ea2c8\tDuration: 2.78 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 656.46
+    },
+    {
+      "variant": "x86-docker-bun",
+      "iteration": 10,
+      "nonce": "1798491638184-10",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 684.421834,
+        "duration": 11.85,
+        "billed": 171,
+        "init": 158.36,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: b3acd939-1e8b-4c02-99c2-d3ff5ff829ab\tDuration: 11.85 ms\tBilled Duration: 171 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB\tInit Duration: 158.36 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 320.114459,
+        "duration": 1.57,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 19ee5dcf-bb20-4227-b76c-ef447066aa0e\tDuration: 1.57 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB"
+      },
+      "coldTotalMs": 170.21
+    },
+    {
+      "variant": "x86-zip-node26",
+      "iteration": 10,
+      "nonce": "1798491645607-10",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1037.950583,
+        "duration": 180.57,
+        "billed": 513,
+        "init": 332.06,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 33615efd-1700-40b2-8b19-b2f85c3a4300\tDuration: 180.57 ms\tBilled Duration: 513 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 332.06 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 346.6485,
+        "duration": 2.9,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 5429ed66-368a-413b-9d4d-4649f8f87af7\tDuration: 2.90 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 512.63
+    },
+    {
+      "variant": "x86-zip-bun",
+      "iteration": 10,
+      "nonce": "1798491649095-10",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1504.349125,
+        "duration": 23.35,
+        "billed": 377,
+        "init": 353.26,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: bb0d969b-3d29-4899-9fa0-864960c883d4\tDuration: 23.35 ms\tBilled Duration: 377 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB\tInit Duration: 353.26 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 317.859208,
+        "duration": 1.69,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: 62e41ffa-7176-4c5a-9f1e-316f68ba6b06\tDuration: 1.69 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB"
+      },
+      "coldTotalMs": 376.61
+    },
+    {
+      "variant": "x86-cmr-node26",
+      "iteration": 11,
+      "nonce": "1798491653044-11",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1354.274542,
+        "duration": 210.89,
+        "billed": 704,
+        "init": 492.31,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 8b08e5da-68df-4e01-b9e7-1ea07c2edff8\tDuration: 210.89 ms\tBilled Duration: 704 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 492.31 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 321.407333,
+        "duration": 2.95,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: eae12f2a-0742-4d20-9385-82ba2401ae08\tDuration: 2.95 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 703.2
+    },
+    {
+      "variant": "x86-cmr-bun",
+      "iteration": 11,
+      "nonce": "1798491656805-11",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 645.42775,
+        "duration": 13.2,
+        "billed": 169,
+        "init": 155.59,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: aa8bfdb3-f433-4035-b787-2d91bf6c2eb9\tDuration: 13.20 ms\tBilled Duration: 169 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB\tInit Duration: 155.59 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 333.521209,
+        "duration": 1.7,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 1724c2d2-cb24-4134-9524-9135e3ad9105\tDuration: 1.70 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB"
+      },
+      "coldTotalMs": 168.79
+    },
+    {
+      "variant": "x86-docker-node26",
+      "iteration": 11,
+      "nonce": "1798491659935-11",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1750.313208,
+        "duration": 217.37,
+        "billed": 1279,
+        "init": 1061.52,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: afd78feb-74ae-4661-9d9b-6f0ad80ad382\tDuration: 217.37 ms\tBilled Duration: 1279 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 1061.52 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 368.462958,
+        "duration": 2.93,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 131776e5-e41a-4eae-afe7-7803edb41055\tDuration: 2.93 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 1278.8899999999999
+    },
+    {
+      "variant": "x86-docker-bun",
+      "iteration": 11,
+      "nonce": "1798491668473-11",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 630.287542,
+        "duration": 12.23,
+        "billed": 169,
+        "init": 155.87,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: bed7afb4-48ba-4c5e-9cb0-b36a0fc7cbd6\tDuration: 12.23 ms\tBilled Duration: 169 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB\tInit Duration: 155.87 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 311.717958,
+        "duration": 1.63,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 46eeb527-7be2-44da-aaf3-e1a86e0ac5ff\tDuration: 1.63 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB"
+      },
+      "coldTotalMs": 168.1
+    },
+    {
+      "variant": "x86-zip-node26",
+      "iteration": 11,
+      "nonce": "1798491675928-11",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1076.96575,
+        "duration": 184.44,
+        "billed": 505,
+        "init": 320,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: b4067f6e-6ca8-4397-8372-182eb0cfa30e\tDuration: 184.44 ms\tBilled Duration: 505 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 320.00 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 307.5275,
+        "duration": 3.25,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: eed8938c-c0f1-45b3-9d7e-023409cfeb7f\tDuration: 3.25 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 504.44
+    },
+    {
+      "variant": "x86-zip-bun",
+      "iteration": 11,
+      "nonce": "1798491679370-11",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1493.25825,
+        "duration": 15.8,
+        "billed": 374,
+        "init": 358.1,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: b8829daf-cff8-45fc-bebd-c6e0732d2bf1\tDuration: 15.80 ms\tBilled Duration: 374 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB\tInit Duration: 358.10 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 304.435875,
+        "duration": 1.5,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: 9384c017-0373-4771-bb0a-127c2c38bc81\tDuration: 1.50 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB"
+      },
+      "coldTotalMs": 373.90000000000003
+    },
+    {
+      "variant": "x86-cmr-node26",
+      "iteration": 12,
+      "nonce": "1798491683213-12",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1751.81625,
+        "duration": 213.26,
+        "billed": 1279,
+        "init": 1065.03,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: f0bffbe7-83fe-4f38-807c-e504e73a8175\tDuration: 213.26 ms\tBilled Duration: 1279 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 1065.03 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 320.537125,
+        "duration": 3.24,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 5929f6c8-a4f5-46d0-94ff-a8161845e1df\tDuration: 3.24 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 1278.29
+    },
+    {
+      "variant": "x86-cmr-bun",
+      "iteration": 12,
+      "nonce": "1798491687421-12",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 652.764084,
+        "duration": 13.22,
+        "billed": 192,
+        "init": 178.48,
+        "restore": null,
+        "maxMem": 45,
+        "report": "REPORT RequestId: 6eae05d3-6c61-4107-871f-8f97a8f1abac\tDuration: 13.22 ms\tBilled Duration: 192 ms\tMemory Size: 1024 MB\tMax Memory Used: 45 MB\tInit Duration: 178.48 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 305.1335,
+        "duration": 1.57,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 45,
+        "report": "REPORT RequestId: bb991ba8-ef41-44a9-8513-d98f3300d6e8\tDuration: 1.57 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 45 MB"
+      },
+      "coldTotalMs": 191.7
+    },
+    {
+      "variant": "x86-docker-node26",
+      "iteration": 12,
+      "nonce": "1798491690481-12",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1130.416291,
+        "duration": 189.82,
+        "billed": 605,
+        "init": 414.21,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: d0e5f6cf-386f-404a-8cc4-4d5c68938cbf\tDuration: 189.82 ms\tBilled Duration: 605 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 414.21 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 321.81225,
+        "duration": 3.22,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 0bcdd749-9448-4578-a6ed-fcda8ade4629\tDuration: 3.22 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 604.03
+    },
+    {
+      "variant": "x86-docker-bun",
+      "iteration": 12,
+      "nonce": "1798491698332-12",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 811.841833,
+        "duration": 12.69,
+        "billed": 169,
+        "init": 155.37,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 712f2497-ea6e-4adf-b526-4c63fdb0de3d\tDuration: 12.69 ms\tBilled Duration: 169 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB\tInit Duration: 155.37 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 303.772916,
+        "duration": 1.47,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: b6cbc631-643a-46f0-b8c8-d2a04264a848\tDuration: 1.47 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB"
+      },
+      "coldTotalMs": 168.06
+    },
+    {
+      "variant": "x86-zip-node26",
+      "iteration": 12,
+      "nonce": "1798491705853-12",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1079.68025,
+        "duration": 186.33,
+        "billed": 503,
+        "init": 315.91,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 6f43bdba-88b5-43a7-bf0e-4ee6204623c6\tDuration: 186.33 ms\tBilled Duration: 503 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 315.91 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 323.781041,
+        "duration": 2.93,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: ef9fdb04-98a1-468f-8cbf-549161423b2c\tDuration: 2.93 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 502.24
+    },
+    {
+      "variant": "x86-zip-bun",
+      "iteration": 12,
+      "nonce": "1798491709317-12",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1368.081875,
+        "duration": 15.49,
+        "billed": 371,
+        "init": 355.22,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: 9e42b74a-d839-49fe-9dba-4829637e704c\tDuration: 15.49 ms\tBilled Duration: 371 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB\tInit Duration: 355.22 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 322.463917,
+        "duration": 1.63,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: f1981493-58d0-44d7-bf11-cf36003509b9\tDuration: 1.63 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB"
+      },
+      "coldTotalMs": 370.71000000000004
+    },
+    {
+      "variant": "x86-cmr-node26",
+      "iteration": 13,
+      "nonce": "1798491713069-13",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1208.044292,
+        "duration": 188.63,
+        "billed": 747,
+        "init": 558.23,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 00ba8d9c-095f-45e6-97ba-a1b529e37cd6\tDuration: 188.63 ms\tBilled Duration: 747 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 558.23 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 321.369959,
+        "duration": 2.82,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 4b57541e-fefa-4f9e-b382-74704c02e1fe\tDuration: 2.82 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 746.86
+    },
+    {
+      "variant": "x86-cmr-bun",
+      "iteration": 13,
+      "nonce": "1798491716683-13",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 662.010542,
+        "duration": 12.59,
+        "billed": 175,
+        "init": 161.95,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: bc2287c7-c7d2-4f90-aa37-d11ed1798421\tDuration: 12.59 ms\tBilled Duration: 175 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB\tInit Duration: 161.95 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 314.45925,
+        "duration": 1.5,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 57dc9f6f-8caf-489a-947f-1da16e74c2c8\tDuration: 1.50 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB"
+      },
+      "coldTotalMs": 174.54
+    },
+    {
+      "variant": "x86-docker-node26",
+      "iteration": 13,
+      "nonce": "1798491719772-13",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1275.708292,
+        "duration": 201.71,
+        "billed": 773,
+        "init": 570.3,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: bd4c3def-8be6-4d6d-83f0-7db15eab26b4\tDuration: 201.71 ms\tBilled Duration: 773 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 570.30 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 327.905209,
+        "duration": 2.82,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: baf9959a-98c2-487c-88db-46050ee61a28\tDuration: 2.82 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 772.01
+    },
+    {
+      "variant": "x86-docker-bun",
+      "iteration": 13,
+      "nonce": "1798491727767-13",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 644.6355,
+        "duration": 22.55,
+        "billed": 172,
+        "init": 148.59,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: c91ec364-1392-47dc-a438-0a759ffe4887\tDuration: 22.55 ms\tBilled Duration: 172 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB\tInit Duration: 148.59 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 305.655916,
+        "duration": 1.68,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: a56fce20-75e2-40cf-8e52-6d736936105e\tDuration: 1.68 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB"
+      },
+      "coldTotalMs": 171.14000000000001
+    },
+    {
+      "variant": "x86-zip-node26",
+      "iteration": 13,
+      "nonce": "1798491735135-13",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1034.664292,
+        "duration": 192.21,
+        "billed": 514,
+        "init": 321.65,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 23d3cb02-e0d4-4f19-87e5-db75acf82f2f\tDuration: 192.21 ms\tBilled Duration: 514 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 321.65 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 312.925459,
+        "duration": 2.95,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 7fd894a9-f3f7-4bac-b169-1d848f54df25\tDuration: 2.95 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 513.86
+    },
+    {
+      "variant": "x86-zip-bun",
+      "iteration": 13,
+      "nonce": "1798491738510-13",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1472.85575,
+        "duration": 23.21,
+        "billed": 385,
+        "init": 361.11,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: b855bba3-86bb-4f7d-afde-ad0d6a2a2340\tDuration: 23.21 ms\tBilled Duration: 385 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB\tInit Duration: 361.11 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 317.287792,
+        "duration": 2.03,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: 9bd4cb1e-6b50-49c3-b8bd-38d44c211104\tDuration: 2.03 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB"
+      },
+      "coldTotalMs": 384.32
+    },
+    {
+      "variant": "x86-cmr-node26",
+      "iteration": 14,
+      "nonce": "1798491742395-14",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1142.313542,
+        "duration": 200.03,
+        "billed": 645,
+        "init": 444.46,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: f256b081-a0b6-43e7-98b8-98cd87c49a43\tDuration: 200.03 ms\tBilled Duration: 645 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 444.46 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 319.613167,
+        "duration": 3.07,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 2a0f5ed8-21f9-45cb-8f62-c988ebee130e\tDuration: 3.07 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 644.49
+    },
+    {
+      "variant": "x86-cmr-bun",
+      "iteration": 14,
+      "nonce": "1798491745967-14",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 686.218584,
+        "duration": 13.23,
+        "billed": 178,
+        "init": 164.21,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: f1e493ec-5714-468f-b903-101235de6169\tDuration: 13.23 ms\tBilled Duration: 178 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB\tInit Duration: 164.21 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 319.687833,
+        "duration": 1.85,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 642d6d81-768f-451a-bc90-90d2f528e050\tDuration: 1.85 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB"
+      },
+      "coldTotalMs": 177.44
+    },
+    {
+      "variant": "x86-docker-node26",
+      "iteration": 14,
+      "nonce": "1798491749123-14",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1825.129,
+        "duration": 194.12,
+        "billed": 1177,
+        "init": 982.35,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: a624c4e7-d896-48d0-96ae-0c35342be856\tDuration: 194.12 ms\tBilled Duration: 1177 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 982.35 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 313.526916,
+        "duration": 2.95,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 9d70b8a1-3f11-4e9a-8804-0cd83330cbf5\tDuration: 2.95 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 1176.47
+    },
+    {
+      "variant": "x86-docker-bun",
+      "iteration": 14,
+      "nonce": "1798491757662-14",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 660.750917,
+        "duration": 14.21,
+        "billed": 182,
+        "init": 167.39,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: c0b5a44f-71d3-4f22-9b8c-981310e1a34f\tDuration: 14.21 ms\tBilled Duration: 182 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB\tInit Duration: 167.39 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 331.908583,
+        "duration": 1.98,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 46,
+        "report": "REPORT RequestId: 9b1bfcda-44e2-448c-b385-56293f8f919e\tDuration: 1.98 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 46 MB"
+      },
+      "coldTotalMs": 181.6
+    },
+    {
+      "variant": "x86-zip-node26",
+      "iteration": 14,
+      "nonce": "1798491765056-14",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1069.903292,
+        "duration": 189,
+        "billed": 509,
+        "init": 319.28,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: d00485e3-34e1-401b-b098-cc9b9db8b175\tDuration: 189.00 ms\tBilled Duration: 509 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 319.28 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 318.047916,
+        "duration": 2.86,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: b90186d1-04e3-45de-bb62-f018c5db0641\tDuration: 2.86 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 508.28
+    },
+    {
+      "variant": "x86-zip-bun",
+      "iteration": 14,
+      "nonce": "1798491768497-14",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1464.79225,
+        "duration": 16.33,
+        "billed": 391,
+        "init": 374.34,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: 24cbca5b-6c4c-4507-bf42-cd91baa49b3e\tDuration: 16.33 ms\tBilled Duration: 391 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB\tInit Duration: 374.34 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 320.033416,
+        "duration": 1.91,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: 2e0b5a87-02c9-462b-be1f-d14d8bd51d09\tDuration: 1.91 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB"
+      },
+      "coldTotalMs": 390.66999999999996
+    },
+    {
+      "variant": "x86-cmr-node26",
+      "iteration": 15,
+      "nonce": "1798491772381-15",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1139.450167,
+        "duration": 199.8,
+        "billed": 639,
+        "init": 438.76,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: bbafa59d-a30a-44c0-b470-53715181cbef\tDuration: 199.80 ms\tBilled Duration: 639 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 438.76 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 303.880541,
+        "duration": 2.93,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 5a39842a-bcd1-491f-be4a-cf70035e11d5\tDuration: 2.93 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 638.56
+    },
+    {
+      "variant": "x86-cmr-bun",
+      "iteration": 15,
+      "nonce": "1798491775949-15",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 629.2295,
+        "duration": 11.5,
+        "billed": 166,
+        "init": 153.6,
+        "restore": null,
+        "maxMem": 45,
+        "report": "REPORT RequestId: eb351a66-dc07-4a5c-b4e2-78baa7c4027e\tDuration: 11.50 ms\tBilled Duration: 166 ms\tMemory Size: 1024 MB\tMax Memory Used: 45 MB\tInit Duration: 153.60 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 323.433208,
+        "duration": 1.66,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 45,
+        "report": "REPORT RequestId: 7be49e04-fadb-455c-8b53-6de55a7cee0a\tDuration: 1.66 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 45 MB"
+      },
+      "coldTotalMs": 165.1
+    },
+    {
+      "variant": "x86-docker-node26",
+      "iteration": 15,
+      "nonce": "1798491779058-15",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1047.591125,
+        "duration": 198.87,
+        "billed": 589,
+        "init": 389.49,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: d671f6d2-d530-4aad-a2a1-45333ec076ab\tDuration: 198.87 ms\tBilled Duration: 589 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 389.49 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 307.674667,
+        "duration": 2.98,
+        "billed": 3,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: dea08dd2-d62f-4c51-8857-57d13f1c3be5\tDuration: 2.98 ms\tBilled Duration: 3 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 588.36
+    },
+    {
+      "variant": "x86-docker-bun",
+      "iteration": 15,
+      "nonce": "1798491786897-15",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 686.679292,
+        "duration": 14.42,
+        "billed": 188,
+        "init": 173.16,
+        "restore": null,
+        "maxMem": 47,
+        "report": "REPORT RequestId: 0ddcc1e6-1662-4536-ad80-e2baf2d843cb\tDuration: 14.42 ms\tBilled Duration: 188 ms\tMemory Size: 1024 MB\tMax Memory Used: 47 MB\tInit Duration: 173.16 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 310.791875,
+        "duration": 1.67,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 47,
+        "report": "REPORT RequestId: a80ba158-6025-4a94-855e-57350dadd185\tDuration: 1.67 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 47 MB"
+      },
+      "coldTotalMs": 187.57999999999998
+    },
+    {
+      "variant": "x86-zip-node26",
+      "iteration": 15,
+      "nonce": "1798491794329-15",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1084.6345,
+        "duration": 194.05,
+        "billed": 535,
+        "init": 340.67,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 8be7d7f0-67ba-48c2-87f8-ba3d69c4c735\tDuration: 194.05 ms\tBilled Duration: 535 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB\tInit Duration: 340.67 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 304.367417,
+        "duration": 3.04,
+        "billed": 4,
+        "init": null,
+        "restore": null,
+        "maxMem": 112,
+        "report": "REPORT RequestId: 3c482a28-dc5b-4f6c-bd47-b82a07e2a968\tDuration: 3.04 ms\tBilled Duration: 4 ms\tMemory Size: 1024 MB\tMax Memory Used: 112 MB"
+      },
+      "coldTotalMs": 534.72
+    },
+    {
+      "variant": "x86-zip-bun",
+      "iteration": 15,
+      "nonce": "1798491797779-15",
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 1460.565459,
+        "duration": 15.21,
+        "billed": 374,
+        "init": 358.09,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: aaabab4b-604d-43c5-94c2-d37a2415673f\tDuration: 15.21 ms\tBilled Duration: 374 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB\tInit Duration: 358.09 ms"
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "wallMs": 310.497416,
+        "duration": 1.68,
+        "billed": 2,
+        "init": null,
+        "restore": null,
+        "maxMem": 50,
+        "report": "REPORT RequestId: f621589b-a65a-4624-9f73-b89fd6a1ff22\tDuration: 1.68 ms\tBilled Duration: 2 ms\tMemory Size: 1024 MB\tMax Memory Used: 50 MB"
+      },
+      "coldTotalMs": 373.29999999999995
+    }
+  ]
+}
