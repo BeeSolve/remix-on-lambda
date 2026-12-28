@@ -1,0 +1,51 @@
+{
+  "name": "remix-on-lambda",
+  "version": "0.0.0",
+  "description": "Run Remix 3 on AWS Lambda customer-managed runtimes for Node.js and Bun, with a CDK construct",
+  "keywords": [
+    "aws",
+    "bun",
+    "cdk",
+    "lambda",
+    "nodejs",
+    "remix"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Ivan Barlog",
+    "email": "ivan.barlog@beesolve.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BeeSolve/remix-on-lambda.git"
+  },
+  "files": [
+    "dist",
+    "docs/how-to",
+    "DOCS.md"
+  ],
+  "type": "module",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "test": "bun test",
+    "lint": "oxlint .",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "check": "oxfmt --check && oxlint .",
+    "version": "changeset version"
+  },
+  "devDependencies": {
+    "@beesolve/lint-config": "1.0.3",
+    "@changesets/cli": "^3.1.0",
+    "@types/bun": "^1.4.5",
+    "@types/node": "^26.6.12",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "typescript": "^7.0.2"
+  },
+  "packageManager": "bun@1.5.0"
+}

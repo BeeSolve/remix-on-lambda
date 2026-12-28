@@ -1,0 +1,73 @@
+# ADR: Node.js 26 and Bun as customer-managed runtimes for Remix 3
+
+## Status
+
+Accepted (initial)
+
+## Context
+
+`remix-on-lambda` ships Lambda customer-managed runtimes (CMR) that contain the Remix 3 `node_modules`
+and a JavaScript runtime, so users only deploy their own code. Two runtimes are offered: Node.js 26 and Bun.
+Everything must run on arm64. This ADR records the arm64 measurements behind the runtime choice.
+
+The measurements come from the `research` branch of this repository (`results/arm64/`, scripts in
+`scripts/arm64/`). That branch is a spike and is never merged.
+
+## Method
+
+- Region eu-central-1, arm64, 1024 MB, 30 s timeout. Remix 3.5.0, Node.js 26.15.1, Bun 1.5.0.
+- The same small Remix app (router, one HTML route, one JSON health route) runs in six variants:
+  CMR, container image and zip, each for Node and Bun.
+- 15 forced cold starts per variant (environment variable change), one cold and one warm invoke each,
+  variants interleaved. Init and invoke durations are taken from the REPORT log line.
+- Container and zip variants separate the effect of the runtime (Node or Bun) from the effect of
+  the packaging (CMR).
+
+## Results
+
+Median in ms.
+
+| Variant                         | Init | First invoke | Cold total | p90 total | Warm | Max memory MB |
+| ------------------------------- | ---- | ------------ | ---------- | --------- | ---- | ------------- |
+| Bun CMR                         | 154  | 11           | 165        | 315       | 1.7  | 45            |
+| Bun container                   | 152  | 12           | 164        | 337       | 1.7  | 45            |
+| Bun zip                         | 271  | 20           | 287        | 346       | 1.6  | 49            |
+| Node zip (managed `nodejs26.x`) | 265  | 191          | 453        | 535       | 3.1  | 113           |
+| Node container                  | 338  | 192          | 496        | 1148      | 3.0  | 113           |
+| Node CMR                        | 337  | 200          | 550        | 622       | 3.1  | 113           |
+
+Findings:
+
+- Bun is about 3.3x faster than Node on cold start with the CMR (165 against 550 ms) and uses 40 percent of the memory.
+  The Bun CMR matches the Bun container image. The Bun zip is slower because the artifact is 94 MB.
+- The Node first invoke (about 190 ms) is Remix module loading and the TypeScript transform
+  (`remix/node-tsx`). Bun runs TypeScript natively.
+- The Node CMR is about 100 ms slower than the managed Node zip. Its Init matches the container image,
+  so the cost looks like image-based startup, not the runtime client.
+- The CMR replaces a deployment artifact of 17.5 MB (Node zip) or 94 MB (Bun zip) with a 3 KB zip, and a Remix
+  upgrade becomes an alias move instead of a redeploy of every function.
+- An earlier x86_64 spike showed the same ordering (Bun CMR 222 ms, Node CMR 627 ms, Bun 1.4.5). It is not
+  directly comparable: a different Bun version, a single run and a different packaging of `node_modules`.
+- Limits of the data: one region, one memory size, forced cold starts (not first-after-publish), one small app.
+
+## Decision
+
+1. Publish both runtimes, `remix-node` and `remix-bun`, built for arm64 only.
+2. The CDK construct takes `runtime: "node" | "bun"`. **Node is the default**, because Remix targets Node
+   and Node is the lower-risk choice. Bun is documented as the option for cold-start-sensitive workloads.
+3. The Node runtime preloads `remix/node-tsx` through `NODE_OPTIONS`, so TypeScript handlers work
+   without a build step. A build-step option that precompiles to JavaScript is worth measuring later,
+   because the transform is the largest part of the Node first invoke.
+4. Track the latest Bun. Pin Node to the 26 line and take its latest patch and minor.
+5. Remix needs Bun 1.4.3 or newer.
+
+## Consequences
+
+- Users choose between lower cold start (Bun) and the default platform for Remix (Node).
+- The Node CMR is not a cold start win over the managed zip. Its benefits are artifact size and upgrade handling.
+- The benchmark tooling stays on the `research` branch and is not part of the package.
+
+## Open questions
+
+- Does precompiling the Node handler to JavaScript close the first-invoke gap?
+- Results at 512 MB and 2048 MB, and for first-after-publish cold starts.
