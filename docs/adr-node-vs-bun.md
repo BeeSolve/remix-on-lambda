@@ -40,8 +40,8 @@ Findings:
 
 - Bun is about 3.3x faster than Node on cold start with the CMR (165 against 550 ms) and uses 40 percent of the memory.
   The Bun CMR matches the Bun container image. The Bun zip is slower because the artifact is 94 MB.
-- The Node first invoke (about 190 ms) is Remix module loading and the TypeScript transform
-  (`remix/node-tsx`). Bun runs TypeScript natively.
+- The Node first invoke (about 190 ms) in the spike includes the TypeScript and JSX transform of the app source
+  (`remix/node-tsx`). Bun transpiles natively and fast.
 - The Node CMR is about 100 ms slower than the managed Node zip. Its Init matches the container image,
   so the cost looks like image-based startup, not the runtime client.
 - The CMR replaces a deployment artifact of 17.5 MB (Node zip) or 94 MB (Bun zip) with a 3 KB zip, and a Remix
@@ -72,9 +72,11 @@ The numbers are here to show what the architecture choice is worth.
 1. Publish both runtimes, `remix-node` and `remix-bun`, built for arm64 only.
 2. The CDK construct takes `runtime: "node" | "bun"`. **Node is the default**, because Remix targets Node
    and Node is the lower-risk choice. Bun is documented as the option for cold-start-sensitive workloads.
-3. The Node runtime preloads `remix/node-tsx` through `NODE_OPTIONS`, so TypeScript handlers work
-   without a build step. A build-step option that precompiles to JavaScript is worth measuring later,
-   because the transform is the largest part of the Node first invoke.
+3. The construct bundles the user's entry file to JavaScript with `bun build` (JSX included), keeping `remix` and
+   its subpaths external. Remix ships compiled JavaScript, so the Node runtime does not preload
+   `remix/node-tsx`. The spike preloaded it because it ran TypeScript source at runtime, which is
+   the likely source of most of the Node first invoke (about 190 ms) measured above. That number
+   has to be measured again with a bundled handler.
 4. Track the latest Bun. Pin Node to the 26 line and take its latest patch and minor.
 5. Remix needs Bun 1.4.3 or newer.
 
@@ -86,5 +88,5 @@ The numbers are here to show what the architecture choice is worth.
 
 ## Open questions
 
-- Does precompiling the Node handler to JavaScript close the first-invoke gap?
+- How much of the Node first-invoke time disappears with a bundled handler and no `node-tsx` (not yet measured on Lambda; locally the bundled example renders without it)?
 - Results at 512 MB and 2048 MB, and for first-after-publish cold starts.

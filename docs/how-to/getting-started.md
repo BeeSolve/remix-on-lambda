@@ -45,12 +45,12 @@ The getters throw `NotInHandlerContextError` outside of a request.
 import { resolve } from "node:path";
 
 import { App, Stack } from "aws-cdk-lib";
-import { RemixOnLambda } from "remix-on-lambda";
+import { Remix } from "remix-on-lambda";
 
 const app = new App();
 const stack = new Stack(app, "MyApp", { env: { region: "eu-central-1" } });
 
-new RemixOnLambda(stack, "Remix", {
+new Remix(stack, "Remix", {
   runtime: "node", // or "bun"
   entry: `${resolve(import.meta.dirname, "../app/lambda")}.ts`,
   assetsDirectory: resolve(import.meta.dirname, "../public"),
@@ -66,8 +66,12 @@ new RemixOnLambda(stack, "Remix", {
 CloudFront does not forward the viewer `Host` header to a Function URL, so `request.url` would use the Function URL host. Set `origin` to the public URL (it becomes `ORIGIN`), or pass `distributionProps.domainNames` and it is derived from the first name:
 
 ```ts
-new RemixOnLambda(stack, "Remix", { entry, origin: "https://example.com" });
+new Remix(stack, "Remix", { entry, origin: "https://example.com" });
 ```
+
+### Keep the function active
+
+Lambda marks a function that has not been invoked for about 14 days as inactive, and waking it can take a long time. The construct creates a `LambdaKeepActive` warmer that invokes the function every few days, and `createHandler` ignores those pings. To share one warmer between several constructs, pass `warmer`.
 
 ## 3. Streaming
 
@@ -78,7 +82,7 @@ export const handler = createHandler(router, { streaming: true });
 ```
 
 ```ts
-new RemixOnLambda(stack, "Remix", { entry, streaming: true });
+new Remix(stack, "Remix", { entry, streaming: true });
 ```
 
 `streaming` sets the Function URL invoke mode (`RESPONSE_STREAM` or `BUFFERED`). The two must match, otherwise responses are empty or malformed.
@@ -92,7 +96,7 @@ bun command/publishRuntime.ts node --region eu-central-1 --package-version 0.0.0
 ```
 
 ```ts
-new RemixOnLambda(stack, "Remix", {
+new Remix(stack, "Remix", {
   entry,
   remixRuntime: {
     runtimeArn: "arn:aws:lambda:eu-central-1:123456789012:runtime/my-remix-node",
