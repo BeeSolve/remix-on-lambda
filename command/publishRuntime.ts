@@ -61,6 +61,8 @@ export async function publishRuntime(props: PublishRuntimeProps): Promise<Publis
     build: props.build,
   });
 
+  // First, so a reserved or deleted runtime name fails before anything is pushed.
+  const runtimeArn = ensureRuntime({ region: props.region, runtimeName });
   const accountId = aws({
     region: props.region,
     args: ["sts", "get-caller-identity", "--query", "Account", "--output", "text"],
@@ -73,7 +75,6 @@ export async function publishRuntime(props: PublishRuntimeProps): Promise<Publis
     await buildRuntime({ kind: props.kind, tag: imageUri, push: true });
   }
 
-  const runtimeArn = ensureRuntime({ region: props.region, runtimeName });
   ensureVersion({
     region: props.region,
     runtimeName,
