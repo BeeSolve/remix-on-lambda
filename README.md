@@ -76,6 +76,8 @@ Cleanup order, implemented in `scripts/cleanup.sh`: functions, runtime aliases, 
 
 ## Deployed resources (eu-central-1, account 488952773846)
 
+Cleaned up on 2026-12-28: all resources below were deleted and verified gone (runtimes `remix-node26` and `remix-bun` remain in `PENDING_DELETION`, and their names stay reserved for 7 days). The list records what the spike created.
+
 - `arn:aws:lambda:eu-central-1:488952773846:function:remix-cmr-node26`
 - `arn:aws:lambda:eu-central-1:488952773846:function:remix-cmr-bun`
 - `arn:aws:lambda:eu-central-1:488952773846:function:remix-docker-node26`

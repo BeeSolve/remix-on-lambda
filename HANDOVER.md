@@ -71,7 +71,7 @@ Findings:
 - The sandbox had no Docker. Images were built and pushed with `crane` (scripts/build-runtimes.sh). The system AWS CLI 2.38 lacks CMR commands, so AWS CLI 2.44.8 was installed locally into .tools/bin (gitignored). A local agent with Docker and a newer CLI may not need these workarounds.
 - Lockfile rule: never edit bun.lock (or any lockfile) by hand. Regenerate with `bun install` using the pinned Bun version. If unrelated changes appear, investigate and report rather than trimming manually.
 - results/ contains the AWS account ID 488952773846.
-- Spike resources are still deployed and NOT cleaned up: functions, runtimes remix-node26 and remix-bun, ECR repos remix-node26-runtime, remix-bun-runtime, remix-docker-baseline, and IAM role remix-spike-lambda-role. scripts/cleanup.sh removes them after confirmation. Deleted runtime names stay reserved for 7 days.
+- Spike resources were cleaned up on 2026-12-28 (eu-central-1, account 488952773846): the four functions and their log groups, runtimes remix-node26 and remix-bun (all versions and aliases; both now PENDING_DELETION), ECR repos remix-node26-runtime, remix-bun-runtime, remix-docker-baseline, and IAM role remix-spike-lambda-role. Deleted runtime names stay reserved for 7 days (the API reports PendingDeletionAt 2027-01-27), so the same runtime names cannot be recreated until then; use different names or restore-runtime.
 - One early build mistakenly created two ECR repos in us-east-1. They were deleted and the scripts now pin eu-central-1.
 - Publishing from the cloud agent: use git over HTTPS. `gh` GraphQL commands fail, so use `gh api`. PRs cannot be created against an empty repo (no base branch).
 
