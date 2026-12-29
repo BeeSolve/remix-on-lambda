@@ -3,6 +3,6 @@
   "private": true,
   "description": "Dependencies baked into the Remix customer-managed runtimes. Not user code.",
   "dependencies": {
-    "remix": "3.5.0"
+    "remix": "3.4.0"
   }
 }
