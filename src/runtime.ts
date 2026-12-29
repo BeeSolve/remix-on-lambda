@@ -1,3 +1,6 @@
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+
 import { asHttpV2Handler, asResponseStreamHandler } from "@beesolve/lambda-fetch-api";
 import { protectFetch } from "@beesolve/lambda-function-url-protection/runtime";
 import { keptActive, keptActiveStreaming } from "@beesolve/lambda-keep-active/runtime";
@@ -78,9 +81,27 @@ export function createHandler(
   router: Fetchable,
   options?: BufferedHandlerOptions | StreamingHandlerOptions,
 ): BufferedHandler | StreamingHandler {
-  const fetch = protect({ fetch: (request) => router.fetch(request) });
+  const fetch = protect({
+    fetch: async (request) => withImplicitContentType(await router.fetch(request)),
+  });
   if (options?.streaming === true) return keptActiveStreaming(asResponseStreamHandler(fetch));
   return keptActive(asHttpV2Handler(fetch));
+}
+
+/**
+ * The Fetch spec puts the implicit Content-Type of a string body (`text/plain;charset=UTF-8`) into
+ * `response.headers`. Bun applies it only when it serializes the body, so the Lambda adapter, which
+ * copies `response.headers`, sends no Content-Type and Lambda labels the response `application/json`.
+ * On Bun, a response with a body and without Content-Type is therefore read once to recover the type.
+ * Set Content-Type on streamed responses, otherwise this reads the whole stream first.
+ */
+export async function withImplicitContentType(response: Response): Promise<Response> {
+  if (process.versions["bun"] == null) return response;
+  if (response.body == null || response.headers.has("content-type")) return response;
+  const blob = await response.blob();
+  const headers = new Headers(response.headers);
+  if (blob.type !== "") headers.set("content-type", blob.type);
+  return new Response(blob, { status: response.status, statusText: response.statusText, headers });
 }
 
 function protect(props: { readonly fetch: (request: Request) => Promise<Response> }) {
@@ -111,3 +132,29 @@ function withViewerOrigin(props: { readonly fetch: (request: Request) => Promise
 }
 
 const hostPattern = /^[a-z0-9]([a-z0-9.-]*[a-z0-9])?(:\d{1,5})?$/i;
+
+/**
+ * Where `node_modules` is, relative to the working directory: next to the task directory on the
+ * runtimes (`/var/node_modules`), in the project directory everywhere else. Use it to mount the
+ * packages of the Remix asset server.
+ */
+export const nodeModulesDirectory =
+  process.env.LAMBDA_TASK_ROOT == null ? "node_modules" : "../node_modules";
+
+/**
+ * Client entry ID for `clientEntry()` from `remix/component`, for components whose browser module is
+ * compiled by the Remix asset server. Use it instead of `import.meta.url`, which points at the bundled
+ * handler after the construct bundles the server code. `path` is relative to the working directory,
+ * which is the project directory locally and the task directory on Lambda, so the file must also be
+ * listed in `include`.
+ *
+ * ```ts
+ * export const Counter = clientEntry(clientEntryId("app/ui/public/counter.tsx#Counter"), Counter);
+ * ```
+ */
+export function clientEntryId(path: string): string {
+  const hashIndex = path.lastIndexOf("#");
+  const file = hashIndex === -1 ? path : path.slice(0, hashIndex);
+  const exportName = hashIndex === -1 ? "" : path.slice(hashIndex);
+  return `${pathToFileURL(join(process.cwd(), file)).href}${exportName}`;
+}

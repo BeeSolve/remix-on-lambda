@@ -10,6 +10,8 @@ import type {
 import type { BufferedHandler } from "../src/runtime";
 import {
   NotInHandlerContextError,
+  clientEntryId,
+  withImplicitContentType,
   createHandler,
   getAwsContext,
   getAwsV2Event,
@@ -264,5 +266,54 @@ describe("createHandler with streaming", () => {
     expect(metadata).toMatchObject({ statusCode: 200 });
     expect(chunks.join("")).toContain("<h1>/albums</h1>");
     expect(chunks.at(-1)).toBe("<end>");
+  });
+});
+
+describe("clientEntryId", () => {
+  it("builds a file URL from the working directory and keeps the export name", () => {
+    expect(clientEntryId("app/ui/public/counter.tsx#Counter")).toBe(
+      `file://${process.cwd()}/app/ui/public/counter.tsx#Counter`,
+    );
+    expect(clientEntryId("app/ui/public/counter.tsx")).toBe(
+      `file://${process.cwd()}/app/ui/public/counter.tsx`,
+    );
+  });
+});
+
+describe("withImplicitContentType", () => {
+  it("adds the implicit Content-Type of a string body that Bun leaves out of the headers", async () => {
+    const response = await withImplicitContentType(
+      new Response("Not Found", { status: 404, statusText: "Not Found", headers: { "x-a": "1" } }),
+    );
+    expect(response.status).toBe(404);
+    expect(response.statusText).toBe("Not Found");
+    expect(response.headers.get("content-type")?.toLowerCase()).toBe("text/plain;charset=utf-8");
+    expect(response.headers.get("x-a")).toBe("1");
+    expect(await response.text()).toBe("Not Found");
+  });
+
+  it("keeps an explicit Content-Type and an empty body as they are", async () => {
+    const css = new Response("body{}", { headers: { "content-type": "text/css" } });
+    expect(await withImplicitContentType(css)).toBe(css);
+    const empty = new Response(null, { status: 204 });
+    expect(await withImplicitContentType(empty)).toBe(empty);
+  });
+
+  it("passes a stream without Content-Type through unchanged in content", async () => {
+    const stream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode("chunk"));
+        controller.close();
+      },
+    });
+    const response = await withImplicitContentType(new Response(stream));
+    expect(response.headers.has("content-type")).toBe(false);
+    expect(await response.text()).toBe("chunk");
+  });
+
+  it("sends the type through the Lambda handler", async () => {
+    const handler = createHandler({ fetch: async () => new Response("plain", { status: 404 }) });
+    const result = await respond({ handler, event: functionUrlEvent({ path: "/missing" }) });
+    expect(String(result.headers?.["content-type"]).toLowerCase()).toBe("text/plain;charset=utf-8");
   });
 });
