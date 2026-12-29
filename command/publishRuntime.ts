@@ -18,7 +18,7 @@
 
 import { writeFileSync } from "node:fs";
 
-import { buildRuntime, remixVersion } from "./buildRuntime";
+import { buildRuntime, expectedEngineVersion, remixVersion } from "./buildRuntime";
 import {
   compareVersionNames,
   movingAliasesFor,
@@ -54,6 +54,13 @@ export async function publishRuntime(props: PublishRuntimeProps): Promise<Publis
   const localTag = `remix-on-lambda-${props.kind}:local`;
   await buildRuntime({ kind: props.kind, tag: localTag, push: false });
   const engineVersion = readEngineVersion({ kind: props.kind, tag: localTag });
+  const expected = expectedEngineVersion({ kind: props.kind });
+  if (engineVersion !== expected) {
+    throw new Error(
+      `The ${props.kind} image contains ${engineVersion} but the repository pins ${expected}. ` +
+        "For Node.js the AWS base image has probably not been updated yet; try again later.",
+    );
+  }
   const versionName = versionNameFor({
     remixVersion: remix,
     kind: props.kind,

@@ -1,0 +1,81 @@
+name: Check versions
+
+# Daily: compares the pinned Bun, Node.js and Remix versions with the latest upstream releases and
+# opens a pull request that updates the pins. Merging it triggers the publish-runtimes workflow.
+# Bun and Node.js updates and Remix patch updates are marked `safe`. A Remix minor or major update
+# needs a human to read the Remix changelog first, see docs/adr-runtime-versioning.md.
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Resolve latest versions
+        id: resolve
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          bun command/resolveVersions.ts > resolved.json
+          cat resolved.json
+          {
+            echo "any=$(jq -r '[.changed.bun, .changed.node, .changed.remix] | any' resolved.json)"
+            echo "bun=$(jq -r '.latest.bun' resolved.json)"
+            echo "node=$(jq -r '.latest.node' resolved.json)"
+            echo "remix=$(jq -r '.latest.remix' resolved.json)"
+            echo "remix_changed=$(jq -r '.changed.remix' resolved.json)"
+            echo "remix_change=$(jq -r '.remixChange' resolved.json)"
+            echo "safe=$(jq -r '.safe' resolved.json)"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Update the pinned versions
+        if: steps.resolve.outputs.any == 'true'
+        run: |
+          echo "${{ steps.resolve.outputs.bun }}" > .bun-version
+          echo "${{ steps.resolve.outputs.node }}" > .node-version
+          if [ "${{ steps.resolve.outputs.remix_changed }}" = "true" ]; then
+            bun add --cwd runtimes/deps --exact "remix@${{ steps.resolve.outputs.remix }}"
+          fi
+          rm resolved.json
+
+      - name: Open pull request
+        if: steps.resolve.outputs.any == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: versions/update
+          commit-message: "feat: update runtimes (Bun ${{ steps.resolve.outputs.bun }}, Node.js ${{ steps.resolve.outputs.node }}, Remix ${{ steps.resolve.outputs.remix }})"
+          title: "feat: update runtimes (Bun ${{ steps.resolve.outputs.bun }}, Node.js ${{ steps.resolve.outputs.node }}, Remix ${{ steps.resolve.outputs.remix }})"
+          labels: ${{ steps.resolve.outputs.safe == 'true' && 'runtime-update' || 'runtime-update,needs-review' }}
+          body: |
+            Updates the pinned versions of the runtimes.
+
+            | | Version |
+            | --- | --- |
+            | Bun | `${{ steps.resolve.outputs.bun }}` |
+            | Node.js | `${{ steps.resolve.outputs.node }}` |
+            | Remix | `${{ steps.resolve.outputs.remix }}` (${{ steps.resolve.outputs.remix_change }}) |
+
+            Safe to merge without review: **${{ steps.resolve.outputs.safe }}**.
+            A Remix minor or major update is not safe: read the Remix changelog before merging.
+
+            Merging this pull request runs the publish-runtimes workflow. For Node.js the AWS base image
+            must already contain the pinned version, otherwise the publish step fails and can be rerun later.
+          add-paths: |
+            .bun-version
+            .node-version
+            runtimes/deps/package.json
+            runtimes/deps/bun.lock

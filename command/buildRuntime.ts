@@ -73,6 +73,13 @@ export function remixVersion(): string {
   return version;
 }
 
+export function expectedEngineVersion(props: { readonly kind: RuntimeKind }): string {
+  return readFileSync(
+    join(root, props.kind === "bun" ? ".bun-version" : ".node-version"),
+    "utf8",
+  ).trim();
+}
+
 export function bunVersion(): string {
   return readFileSync(join(root, ".bun-version"), "utf8").trim();
 }
