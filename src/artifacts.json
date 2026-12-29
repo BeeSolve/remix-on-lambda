@@ -1,3 +1,54 @@
 {
-  "regions": {}
+  "regions": {
+    "eu-central-1": {
+      "node": {
+        "runtimeArn": "arn:aws:lambda:eu-central-1:403247376652:runtime/remix-node",
+        "runtimeAlias": "3.5"
+      },
+      "bun": {
+        "runtimeArn": "arn:aws:lambda:eu-central-1:403247376652:runtime/remix-bun",
+        "runtimeAlias": "3.5"
+      }
+    },
+    "eu-north-1": {
+      "node": {
+        "runtimeArn": "arn:aws:lambda:eu-north-1:403247376652:runtime/remix-node",
+        "runtimeAlias": "3.5"
+      },
+      "bun": {
+        "runtimeArn": "arn:aws:lambda:eu-north-1:403247376652:runtime/remix-bun",
+        "runtimeAlias": "3.5"
+      }
+    },
+    "eu-west-1": {
+      "node": {
+        "runtimeArn": "arn:aws:lambda:eu-west-1:403247376652:runtime/remix-node",
+        "runtimeAlias": "3.5"
+      },
+      "bun": {
+        "runtimeArn": "arn:aws:lambda:eu-west-1:403247376652:runtime/remix-bun",
+        "runtimeAlias": "3.5"
+      }
+    },
+    "us-east-1": {
+      "node": {
+        "runtimeArn": "arn:aws:lambda:us-east-1:403247376652:runtime/remix-node",
+        "runtimeAlias": "3.5"
+      },
+      "bun": {
+        "runtimeArn": "arn:aws:lambda:us-east-1:403247376652:runtime/remix-bun",
+        "runtimeAlias": "3.5"
+      }
+    },
+    "us-west-2": {
+      "node": {
+        "runtimeArn": "arn:aws:lambda:us-west-2:403247376652:runtime/remix-node",
+        "runtimeAlias": "3.5"
+      },
+      "bun": {
+        "runtimeArn": "arn:aws:lambda:us-west-2:403247376652:runtime/remix-bun",
+        "runtimeAlias": "3.5"
+      }
+    }
+  }
 }
