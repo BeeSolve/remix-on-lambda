@@ -1,6 +1,6 @@
 {
   "name": "remix-on-lambda",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Run Remix 3 on AWS Lambda customer-managed runtimes for Node.js and Bun, with a CDK construct",
   "keywords": [
     "aws",
