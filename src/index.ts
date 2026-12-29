@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { StagedBucketDeployment } from "@beesolve/cdk-constructs";
 import { protectedFunctionUrlOrigin } from "@beesolve/lambda-function-url-protection";
@@ -8,7 +9,10 @@ import { CfnOutput, Duration, RemovalPolicy, Stack, Token } from "aws-cdk-lib";
 import type { DistributionProps, IResponseHeadersPolicy } from "aws-cdk-lib/aws-cloudfront";
 import {
   AllowedMethods,
+  CacheCookieBehavior,
+  CacheHeaderBehavior,
   CachePolicy,
+  CacheQueryStringBehavior,
   Function as CloudfrontFunction,
   Distribution,
   FunctionCode,
@@ -75,6 +79,26 @@ export interface RemixProps {
    * @default - no static files
    */
   readonly assetsDirectory?: string;
+
+  /**
+   * Files and directories to copy next to the bundled handler, relative to the working directory of
+   * the CDK app. They keep their relative path. Use it for the browser source that the Remix asset
+   * server (`remix/assets`) compiles on request, for example `["app/routes.ts", "app/ui/public"]`.
+   * Packages from the runtime are available through `nodeModulesDirectory` of `remix-on-lambda/runtime`.
+   *
+   * @default - only the bundled handler
+   */
+  readonly include?: Array<string>;
+
+  /**
+   * CloudFront path pattern of the Remix asset server, for example `/assets/*`. Requests for it go
+   * to the function and CloudFront caches the responses for as long as the asset server allows.
+   * Fingerprinted assets are `immutable`, so the function compiles each of them only once per
+   * cache location. It takes precedence over `assetsDirectory` for the same path.
+   *
+   * @default - no asset server path
+   */
+  readonly assetServerPath?: string;
 
   /**
    * Stream responses. Use it together with `createHandler(router, { streaming: true })`.
@@ -157,7 +181,12 @@ export class Remix extends Construct {
       runtime: customRuntime,
       architecture: Architecture.ARM_64,
       handler: "lambda.handler",
-      code: bundleEntry({ entry: props.entry, kind, buildArgs: props.buildArgs }),
+      code: bundleEntry({
+        entry: props.entry,
+        kind,
+        buildArgs: props.buildArgs,
+        include: props.include,
+      }),
     });
     this.handler.with(resolveRuntimeConfig({ scope: this, kind, props }));
 
@@ -183,37 +212,60 @@ export class Remix extends Construct {
     // Content-Type, so a missing asset is a clean 404 and the bucket stays private.
     const s3Origin = S3BucketOrigin.withOriginAccessControl(this.assetsBucket);
 
+    const functionOrigin = protectedFunctionUrlOrigin({
+      handler: this.handler,
+      invokeMode,
+      allowedOrigins: [],
+    });
+    const viewerHost = {
+      eventType: FunctionEventType.VIEWER_REQUEST,
+      function: new CloudfrontFunction(this, "ViewerHost", {
+        runtime: FunctionRuntime.JS_2_0,
+        code: FunctionCode.fromInline(`function handler(event) {
+  var request = event.request;
+  request.headers['${viewerHostHeader}'] = { value: request.headers.host.value };
+  return request;
+}`),
+      }),
+    };
+
     this.distribution = new Distribution(this, "Distribution", {
       comment: `${this.node.path} Remix distribution.`,
       defaultBehavior: {
-        origin: protectedFunctionUrlOrigin({
-          handler: this.handler,
-          invokeMode,
-          allowedOrigins: [],
-        }),
+        origin: functionOrigin,
         viewerProtocolPolicy: ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
         originRequestPolicy: OriginRequestPolicy.ALL_VIEWER_EXCEPT_HOST_HEADER,
         allowedMethods: AllowedMethods.ALLOW_ALL,
         cachePolicy: CachePolicy.CACHING_DISABLED,
         responseHeadersPolicy: props.responseHeadersPolicy,
         // The Function URL only sees its own host. The handler rebuilds request.url from this header.
-        functionAssociations: [
-          {
-            eventType: FunctionEventType.VIEWER_REQUEST,
-            function: new CloudfrontFunction(this, "ViewerHost", {
-              runtime: FunctionRuntime.JS_2_0,
-              code: FunctionCode.fromInline(`function handler(event) {
-  var request = event.request;
-  request.headers['${viewerHostHeader}'] = { value: request.headers.host.value };
-  return request;
-}`),
-            }),
-          },
-        ],
+        functionAssociations: [viewerHost],
       },
       priceClass: PriceClass.PRICE_CLASS_100,
       ...props.distributionProps,
     });
+
+    if (props.assetServerPath != null) {
+      this.distribution.addBehavior(props.assetServerPath, functionOrigin, {
+        viewerProtocolPolicy: ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
+        allowedMethods: AllowedMethods.ALLOW_GET_HEAD,
+        originRequestPolicy: OriginRequestPolicy.ALL_VIEWER_EXCEPT_HOST_HEADER,
+        // Honors the Cache-Control header of the asset server: `immutable` for fingerprinted assets,
+        // `no-cache` otherwise.
+        cachePolicy: new CachePolicy(this, "AssetServerCache", {
+          minTtl: Duration.seconds(0),
+          defaultTtl: Duration.seconds(0),
+          maxTtl: Duration.days(365),
+          cookieBehavior: CacheCookieBehavior.none(),
+          headerBehavior: CacheHeaderBehavior.none(),
+          queryStringBehavior: CacheQueryStringBehavior.all(),
+          enableAcceptEncodingGzip: true,
+          enableAcceptEncodingBrotli: true,
+        }),
+        responseHeadersPolicy: props.responseHeadersPolicy,
+        functionAssociations: [viewerHost],
+      });
+    }
 
     if (props.assetsDirectory != null) {
       this.addAssets({ directory: resolve(props.assetsDirectory), s3Origin, props });
@@ -256,24 +308,27 @@ function bundleEntry(props: {
   readonly entry: string;
   readonly kind: "node" | "bun";
   readonly buildArgs?: Array<string>;
+  readonly include?: Array<string>;
 }): Code {
   const outputDir = join(dirname(resolve(props.entry)), ".remix-on-lambda", props.kind);
   return Code.fromCustomCommand(outputDir, [
     "bun",
-    "build",
+    bundleScript(),
+    "--entry",
     resolve(props.entry),
-    "--outfile",
-    join(outputDir, "lambda.mjs"),
+    "--outdir",
+    outputDir,
     "--target",
     props.kind === "bun" ? "bun" : "node",
-    "--format",
-    "esm",
-    "--external",
-    "remix",
-    "--external",
-    "remix/*",
-    ...(props.buildArgs ?? []),
+    ...(props.include ?? []).flatMap((path) => ["--include", path]),
+    ...(props.buildArgs == null || props.buildArgs.length === 0 ? [] : ["--", ...props.buildArgs]),
   ]);
+}
+
+/** `bundle.js` next to the built package, `bundle.ts` when running from the sources. */
+function bundleScript(): string {
+  const built = fileURLToPath(new URL("./bundle.js", import.meta.url));
+  return existsSync(built) ? built : fileURLToPath(new URL("./bundle.ts", import.meta.url));
 }
 
 function resolveRuntimeConfig(props: {

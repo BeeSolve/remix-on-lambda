@@ -13,7 +13,11 @@ const dist = join(root, "dist");
 rmSync(dist, { recursive: true, force: true });
 
 const bundle = await Bun.build({
-  entrypoints: [join(root, "src/index.ts"), join(root, "src/runtime.ts")],
+  entrypoints: [
+    join(root, "src/index.ts"),
+    join(root, "src/runtime.ts"),
+    join(root, "src/bundle.ts"),
+  ],
   outdir: dist,
   target: "node",
   format: "esm",

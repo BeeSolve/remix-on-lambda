@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { App, Stack } from "aws-cdk-lib";
@@ -103,6 +104,33 @@ describe("Remix", () => {
         },
       },
     });
+  });
+
+  it("sends the asset server path to the function and caches it by the origin headers", () => {
+    const template = synth({ assetServerPath: "/assets/*" });
+    template.hasResourceProperties("AWS::CloudFront::Distribution", {
+      DistributionConfig: {
+        CacheBehaviors: Match.arrayWith([
+          Match.objectLike({
+            PathPattern: "/assets/*",
+            AllowedMethods: ["GET", "HEAD"],
+            FunctionAssociations: [Match.objectLike({ EventType: "viewer-request" })],
+          }),
+        ]),
+      },
+    });
+    template.hasResourceProperties("AWS::CloudFront::CachePolicy", {
+      CachePolicyConfig: Match.objectLike({ MinTTL: 0, DefaultTTL: 0, MaxTTL: 31536000 }),
+    });
+  });
+
+  it("copies included files next to the handler", () => {
+    synth({ include: ["tests/fixtures/public/robots.txt"] });
+    const copied = resolve(
+      import.meta.dirname,
+      "fixtures/.remix-on-lambda/node/tests/fixtures/public/robots.txt",
+    );
+    expect(existsSync(copied)).toBe(true);
   });
 
   it("registers the function with LambdaKeepActive", () => {
