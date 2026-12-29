@@ -12,13 +12,12 @@
         "@types/aws-lambda": "^8.10.166",
       },
       "devDependencies": {
-        "@beesolve/lint-config": "^1.1.0",
+        "@beesolve/lint-config": "1.1.0",
         "@changesets/cli": "^3.1.0",
         "@types/bun": "^1.4.5",
         "@types/node": "^26.6.12",
         "aws-cdk-lib": "^2.280.0",
         "constructs": "^10.8.1",
-        "oxlint-plugin-eslint": "1.100.0",
         "typescript": "^7.0.2",
       },
       "peerDependencies": {
