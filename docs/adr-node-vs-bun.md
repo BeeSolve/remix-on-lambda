@@ -40,13 +40,30 @@ Findings:
 
 - Bun is about 3.3x faster than Node on cold start with the CMR (165 against 550 ms) and uses 40 percent of the memory.
   The Bun CMR matches the Bun container image. The Bun zip is slower because the artifact is 94 MB.
-- The Node first invoke (about 190 ms) in the spike includes the TypeScript and JSX transform of the app source
-  (`remix/node-tsx`). Bun transpiles natively and fast.
+- The Node first invoke (about 200 ms) is not the TypeScript transform: it stays at about 200 ms with a bundled
+  handler and without `node-tsx` (see "Bundled handler" below). The cause is not known yet.
 - The Node CMR is about 100 ms slower than the managed Node zip. Its Init matches the container image,
   so the cost looks like image-based startup, not the runtime client.
 - The CMR replaces a deployment artifact of 17.5 MB (Node zip) or 94 MB (Bun zip) with a 3 KB zip, and a Remix
   upgrade becomes an alias move instead of a redeploy of every function.
 - Limits of the data: one region, one memory size, forced cold starts (not first-after-publish), one small app.
+
+### Bundled handler
+
+The construct bundles the user's entry to JavaScript, so the runtimes no longer preload `remix/node-tsx`.
+The same app, bundled, on the published runtimes (CMR, arm64, 1024 MB, 15 forced cold starts, median in ms):
+
+| Variant                                               | Init | First invoke | Cold total | p90 total | Max memory MB |
+| ----------------------------------------------------- | ---- | ------------ | ---------- | --------- | ------------- |
+| Bun, bundled                                          | 131  | 14           | 145        | 227       | 49            |
+| Node, bundled, no `node-tsx`                          | 268  | 200          | 468        | 576       | 97            |
+| Node, bundled, with `node-tsx`                        | 315  | 181          | 496        | 689       | 110           |
+| Node, TypeScript source with `node-tsx` (first table) | 337  | 200          | 550        | n/a       | 113           |
+
+- Bundling and dropping `node-tsx` saves about 70 ms of Init on Node (337 to 268) and about 15 percent of the cold total.
+  The `node-tsx` loader itself costs about 30 ms, which is within the spread of the runs.
+- The Node first invoke stays at about 200 ms. Bun needs 14 ms for the same request.
+- Bun bundled is about 3.2 times faster than Node bundled on cold start.
 
 ### x86_64 comparison
 
@@ -74,9 +91,8 @@ The numbers are here to show what the architecture choice is worth.
    and Node is the lower-risk choice. Bun is documented as the option for cold-start-sensitive workloads.
 3. The construct bundles the user's entry file to JavaScript with `bun build` (JSX included), keeping `remix` and
    its subpaths external. Remix ships compiled JavaScript, so the Node runtime does not preload
-   `remix/node-tsx`. The spike preloaded it because it ran TypeScript source at runtime, which is
-   the likely source of most of the Node first invoke (about 190 ms) measured above. That number
-   has to be measured again with a bundled handler.
+   `remix/node-tsx`. Measured with this setup (see "Bundled handler" above), bundling and dropping `node-tsx`
+   saves about 70 ms of Init on Node and leaves the first invoke unchanged.
 4. Track the latest Bun. Pin Node to the 26 line and take its latest patch and minor.
 5. Remix needs Bun 1.4.3 or newer.
 
@@ -88,5 +104,5 @@ The numbers are here to show what the architecture choice is worth.
 
 ## Open questions
 
-- How much of the Node first-invoke time disappears with a bundled handler and no `node-tsx` (not yet measured on Lambda; locally the bundled example renders without it)?
+- What makes up the 200 ms Node first invoke with a bundled handler: module loading of `remix/*` on the first request, V8 compilation, or the render path? A CPU profile of the first request would show it.
 - Results at 512 MB and 2048 MB, and for first-after-publish cold starts.
