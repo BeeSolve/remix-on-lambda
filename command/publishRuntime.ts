@@ -5,7 +5,7 @@
  *
  * Usage:
  *   bun command/publishRuntime.ts <node|bun> --region <region> --phase <candidate|promote>
- *     [--build <n>] [--name <runtime>] [--public] [--out <result.json>]
+ *     [--build <n> (default: runtimes/<kind>/BUILD)] [--name <runtime>] [--public] [--out <result.json>]
  *
  * candidate: builds the image, pushes it, creates the runtime version and points the `candidate`
  *   alias at it. Run the smoke test against that alias.
@@ -18,7 +18,8 @@
  * lambda:PutResourcePolicy permissions.
  */
 
-import { writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 
 import { aws, awsTry, run } from "./awsCli";
 import { buildRuntime, expectedEngineVersion, remixVersion } from "./buildRuntime";
@@ -113,7 +114,7 @@ if (import.meta.main) {
     kind,
     region,
     phase,
-    build: Number(option({ args: rest, name: "build" }) ?? "0"),
+    build: Number(option({ args: rest, name: "build" }) ?? buildNumber({ kind })),
     isPublic: rest.includes("--public"),
     runtimeName: option({ args: rest, name: "name" }),
   });
@@ -173,6 +174,19 @@ async function publishCandidate(props: {
     versionName,
   });
   return { runtimeArn, versionName };
+}
+
+/**
+ * Build number of a runtime image, from `runtimes/<kind>/BUILD`. Bump it whenever the image changes
+ * without a change of the Remix or engine version, otherwise the version name stays the same and the
+ * existing image is reused.
+ */
+export function buildNumber(props: { readonly kind: RuntimeKind }): string {
+  const file = join(resolve(import.meta.dirname, ".."), "runtimes", props.kind, "BUILD");
+  if (!existsSync(file)) return "0";
+  const value = readFileSync(file, "utf8").trim();
+  if (!/^\d+$/.test(value)) throw new Error(`${file} must contain a non-negative integer.`);
+  return value;
 }
 
 function option(props: {

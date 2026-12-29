@@ -34,6 +34,9 @@ export async function buildRuntime(props: {
     installNodeModules({ stage });
     cpSync(join(root, "runtimes", props.kind, "Dockerfile"), join(stage, "Dockerfile"));
     if (props.kind === "bun") await stageBun({ stage });
+    if (props.kind === "node") {
+      cpSync(join(root, "runtimes", "node", "exec-wrapper.sh"), join(stage, "exec-wrapper.sh"));
+    }
     run({
       command: [
         "docker",
