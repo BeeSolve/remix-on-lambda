@@ -43,6 +43,7 @@ import type { Artifacts } from "./artifacts";
 import { viewerHostHeader } from "./viewerHost";
 
 const customRuntime = new Runtime("custom", RuntimeFamily.OTHER);
+const staticCacheControlValue = "public, max-age=0, must-revalidate";
 
 export interface RemixRuntimeProps {
   /**
@@ -74,7 +75,9 @@ export interface RemixProps {
 
   /**
    * Directory with static files. Every file and directory in it is uploaded to S3 and served by
-   * CloudFront at the same path. Remix still serves other requests.
+   * CloudFront at the same path. Remix still serves other requests. The file names carry no
+   * fingerprint, so browsers get `Cache-Control: public, max-age=0, must-revalidate` and revalidate
+   * each file with its ETag. Fingerprint long-lived files through the Remix asset server instead.
    *
    * @default - no static files
    */
@@ -282,6 +285,21 @@ export class Remix extends Construct {
     if (!existsSync(props.directory) || !statSync(props.directory).isDirectory()) {
       throw new Error(`assetsDirectory "${props.directory}" is not a directory.`);
     }
+    // S3 sends no Cache-Control, which leaves browsers to guess how long a file stays fresh. A
+    // file can change under the same name, so browsers revalidate it on every use.
+    const staticCacheControl = {
+      eventType: FunctionEventType.VIEWER_RESPONSE,
+      function: new CloudfrontFunction(this, "StaticCacheControl", {
+        runtime: FunctionRuntime.JS_2_0,
+        code: FunctionCode.fromInline(`function handler(event) {
+  var headers = event.response.headers;
+  if (!headers['cache-control']) {
+    headers['cache-control'] = { value: '${staticCacheControlValue}' };
+  }
+  return event.response;
+}`),
+      }),
+    };
     for (const pattern of pathPatterns({ directory: props.directory })) {
       this.distribution.addBehavior(pattern, props.s3Origin, {
         viewerProtocolPolicy: ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
@@ -289,6 +307,7 @@ export class Remix extends Construct {
         originRequestPolicy: OriginRequestPolicy.USER_AGENT_REFERER_HEADERS,
         cachePolicy: CachePolicy.CACHING_OPTIMIZED,
         responseHeadersPolicy: props.props.responseHeadersPolicy,
+        functionAssociations: [staticCacheControl],
       });
     }
     // The handler switches to the new build only after the assets are uploaded, and files of

@@ -28,10 +28,12 @@ export function EntryForm(handle: Handle<EntryFormProps>) {
           const form = event.currentTarget;
           posting = true;
           void handle.update();
-          const posted = await event.finished.then(
-            () => true,
-            () => false,
-          );
+          let posted = true;
+          try {
+            await event.finished;
+          } catch {
+            posted = false;
+          }
           if (signal.aborted) return;
           posting = false;
           if (posted) {

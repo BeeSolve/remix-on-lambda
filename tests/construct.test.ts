@@ -152,6 +152,23 @@ describe("Remix", () => {
     template.resourceCountIs("AWS::S3::Bucket", 1);
   });
 
+  it("makes browsers revalidate static files that S3 sends without Cache-Control", () => {
+    const template = synth({ assetsDirectory });
+    template.hasResourceProperties("AWS::CloudFront::Function", {
+      FunctionCode: Match.stringLikeRegexp("public, max-age=0, must-revalidate"),
+    });
+    template.hasResourceProperties("AWS::CloudFront::Distribution", {
+      DistributionConfig: {
+        CacheBehaviors: Match.arrayWith([
+          Match.objectLike({
+            PathPattern: "/robots.txt",
+            FunctionAssociations: [Match.objectLike({ EventType: "viewer-response" })],
+          }),
+        ]),
+      },
+    });
+  });
+
   it("rejects an assets directory that does not exist", () => {
     expect(() => synth({ assetsDirectory: resolve(assetsDirectory, "missing") })).toThrow(
       "is not a directory",
