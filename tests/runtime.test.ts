@@ -147,6 +147,69 @@ describe("createHandler", () => {
     expect(calls).toEqual([]);
   });
 
+  it("rebuilds request.url from the viewer host header", async () => {
+    const urls: Array<string> = [];
+    const handler = createHandler({
+      fetch: async (request) => {
+        urls.push(`${request.method} ${request.url} ${await request.text()}`);
+        return new Response("ok");
+      },
+    });
+    const event = functionUrlEvent({ path: "/entries", method: "POST" });
+    event.headers["x-viewer-host"] = "d111.cloudfront.net";
+    event.body = "text=hello";
+    await respond({ handler, event });
+    expect(urls).toEqual(["POST https://d111.cloudfront.net/entries text=hello"]);
+  });
+
+  it("ignores a malformed viewer host header", async () => {
+    const urls: Array<string> = [];
+    const handler = createHandler({
+      fetch: async (request) => {
+        urls.push(request.url);
+        return new Response("ok");
+      },
+    });
+    const event = functionUrlEvent({ path: "/" });
+    event.headers["x-viewer-host"] = "evil.example/path?x=1";
+    await respond({ handler, event });
+    expect(urls[0]).toStartWith("https://abc.lambda-url.eu-central-1.on.aws/");
+  });
+
+  it("does not trust the viewer host without the origin token", async () => {
+    process.env.REMIX_ON_LAMBDA_CUSTOM_ORIGIN = "true";
+    const urls: Array<string> = [];
+    const handler = createHandler({
+      fetch: async (request) => {
+        urls.push(request.url);
+        return new Response("ok");
+      },
+    });
+    const event = functionUrlEvent({ path: "/", token: false });
+    event.headers["x-viewer-host"] = "evil.example.com";
+    await respond({ handler, event });
+    expect(urls[0]).toStartWith("https://abc.lambda-url.eu-central-1.on.aws/");
+  });
+
+  it("lets an explicit ORIGIN win over the viewer host", async () => {
+    process.env.ORIGIN = "https://example.com";
+    try {
+      const urls: Array<string> = [];
+      const handler = createHandler({
+        fetch: async (request) => {
+          urls.push(request.url);
+          return new Response("ok");
+        },
+      });
+      const event = functionUrlEvent({ path: "/x" });
+      event.headers["x-viewer-host"] = "d111.cloudfront.net";
+      await respond({ handler, event });
+      expect(urls).toEqual(["https://example.com/x"]);
+    } finally {
+      delete process.env.ORIGIN;
+    }
+  });
+
   it("throws outside of an invocation", () => {
     expect(() => getAwsContext()).toThrow(NotInHandlerContextError);
   });

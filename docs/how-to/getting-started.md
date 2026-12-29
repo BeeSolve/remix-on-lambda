@@ -63,7 +63,7 @@ new Remix(stack, "Remix", {
 
 ### Custom domain
 
-CloudFront does not forward the viewer `Host` header to a Function URL, so `request.url` would use the Function URL host. Set `origin` to the public URL (it becomes `ORIGIN`), or pass `distributionProps.domainNames` and it is derived from the first name:
+A Function URL only sees its own host. A CloudFront Function copies the viewer `Host` header into `x-viewer-host`, and `createHandler` rebuilds `request.url` from it, so origin checks (for example the Remix CSRF middleware) and absolute URLs use the CloudFront or custom domain. To pin the public origin instead, set `origin` (it becomes `ORIGIN` and takes precedence), or pass `distributionProps.domainNames` and it is derived from the first name:
 
 ```ts
 new Remix(stack, "Remix", { entry, origin: "https://example.com" });

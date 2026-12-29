@@ -91,6 +91,20 @@ describe("Remix", () => {
     });
   });
 
+  it("passes the viewer host to the handler through a CloudFront Function", () => {
+    const template = synth();
+    template.hasResourceProperties("AWS::CloudFront::Function", {
+      FunctionCode: Match.stringLikeRegexp("x-viewer-host"),
+    });
+    template.hasResourceProperties("AWS::CloudFront::Distribution", {
+      DistributionConfig: {
+        DefaultCacheBehavior: {
+          FunctionAssociations: [Match.objectLike({ EventType: "viewer-request" })],
+        },
+      },
+    });
+  });
+
   it("registers the function with LambdaKeepActive", () => {
     synth().hasResourceProperties("AWS::Lambda::Function", {
       Tags: Match.arrayWith([{ Key: "keepActive", Value: "true" }]),

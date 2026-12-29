@@ -2,6 +2,8 @@ import { asHttpV2Handler, asResponseStreamHandler } from "@beesolve/lambda-fetch
 import { protectFetch } from "@beesolve/lambda-function-url-protection/runtime";
 import { keptActive, keptActiveStreaming } from "@beesolve/lambda-keep-active/runtime";
 
+import { viewerHostHeader } from "./viewerHost";
+
 export {
   NotInHandlerContextError,
   getAwsContext,
@@ -83,5 +85,29 @@ export function createHandler(
 
 function protect(props: { readonly fetch: (request: Request) => Promise<Response> }) {
   if (process.env.REMIX_ON_LAMBDA_CUSTOM_ORIGIN === "true") return props.fetch;
-  return protectFetch(props.fetch);
+  // The viewer host is only trusted after the origin token proved that CloudFront sent the request.
+  return protectFetch(withViewerOrigin({ fetch: props.fetch }));
 }
+
+/**
+ * A Function URL only sees its own host, so `request.url` would not match the origin of the browser,
+ * which breaks origin checks such as the Remix CSRF middleware and absolute URLs. The construct adds a
+ * CloudFront Function that sets the viewer host header, and this rebuilds `request.url` from it. An
+ * explicit `ORIGIN` environment variable wins and is already applied to `request.url`.
+ */
+function withViewerOrigin(props: { readonly fetch: (request: Request) => Promise<Response> }) {
+  return (request: Request): Promise<Response> => {
+    const explicitOrigin = process.env.ORIGIN;
+    if (explicitOrigin != null && explicitOrigin !== "") return props.fetch(request);
+
+    const host = request.headers.get(viewerHostHeader);
+    if (host == null || !hostPattern.test(host)) return props.fetch(request);
+
+    const url = new URL(request.url);
+    url.protocol = "https:";
+    url.host = host;
+    return props.fetch(new Request(url, request));
+  };
+}
+
+const hostPattern = /^[a-z0-9]([a-z0-9.-]*[a-z0-9])?(:\d{1,5})?$/i;

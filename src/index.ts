@@ -9,7 +9,11 @@ import type { DistributionProps, IResponseHeadersPolicy } from "aws-cdk-lib/aws-
 import {
   AllowedMethods,
   CachePolicy,
+  Function as CloudfrontFunction,
   Distribution,
+  FunctionCode,
+  FunctionEventType,
+  FunctionRuntime,
   OriginRequestPolicy,
   PriceClass,
   ViewerProtocolPolicy,
@@ -32,6 +36,7 @@ import { Construct } from "constructs";
 
 import { publishedArtifacts, resolveRuntime } from "./artifacts";
 import type { Artifacts } from "./artifacts";
+import { viewerHostHeader } from "./viewerHost";
 
 const customRuntime = new Runtime("custom", RuntimeFamily.OTHER);
 
@@ -81,7 +86,8 @@ export interface RemixProps {
   /**
    * Public origin of the app, for example `https://example.com`. Sets `ORIGIN`, which is used to
    * build `request.url`. It is derived from `distributionProps.domainNames` when you do not set it.
-   * Without it, `request.url` uses the Function URL host.
+   * Without it, `createHandler` builds `request.url` from the `Host` header of the viewer, which a
+   * CloudFront Function copies into `x-viewer-host`, so origin checks work on the CloudFront domain too.
    */
   readonly origin?: string;
 
@@ -190,6 +196,20 @@ export class Remix extends Construct {
         allowedMethods: AllowedMethods.ALLOW_ALL,
         cachePolicy: CachePolicy.CACHING_DISABLED,
         responseHeadersPolicy: props.responseHeadersPolicy,
+        // The Function URL only sees its own host. The handler rebuilds request.url from this header.
+        functionAssociations: [
+          {
+            eventType: FunctionEventType.VIEWER_REQUEST,
+            function: new CloudfrontFunction(this, "ViewerHost", {
+              runtime: FunctionRuntime.JS_2_0,
+              code: FunctionCode.fromInline(`function handler(event) {
+  var request = event.request;
+  request.headers['${viewerHostHeader}'] = { value: request.headers.host.value };
+  return request;
+}`),
+            }),
+          },
+        ],
       },
       priceClass: PriceClass.PRICE_CLASS_100,
       ...props.distributionProps,
