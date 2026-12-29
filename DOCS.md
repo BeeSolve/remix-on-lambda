@@ -8,9 +8,10 @@
 
 ## How-To Guides
 
-| Guide                                               | Description                                                                          |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| [Getting Started](./docs/how-to/getting-started.md) | Write the handler, deploy with `Remix`, choose a runtime, stream, serve static files |
+| Guide                                                                    | Description                                                                          |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| [Getting Started](./docs/how-to/getting-started.md)                      | Write the handler, deploy with `Remix`, choose a runtime, stream, serve static files |
+| [Sessions, forms and a database](./docs/how-to/sessions-and-database.md) | Cookie sessions, CSRF protection, forms and DynamoDB, with the guestbook example     |
 
 ## Working Examples
 

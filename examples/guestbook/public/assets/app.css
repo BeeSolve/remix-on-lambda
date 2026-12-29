@@ -1,0 +1,12 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 40rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+form {
+  margin: 1rem 0;
+}
+.flash {
+  color: #b00020;
+}

@@ -23,10 +23,16 @@ jobs:
         run: bun run build
 
       - name: Install example app dependencies
-        run: bun install --frozen-lockfile --cwd examples/basic
+        run: |
+          bun install --frozen-lockfile --cwd examples/basic
+          bun install --frozen-lockfile --cwd examples/guestbook
 
       - name: Format, lint and type check
         run: bun run check
 
       - name: Unit tests
         run: bun test
+
+      - name: Example tests
+        run: bun test
+        working-directory: examples/guestbook
