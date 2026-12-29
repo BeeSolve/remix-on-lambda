@@ -8,7 +8,7 @@
   },
   "dependencies": {
     "remix": "3.5.0",
-    "remix-on-lambda": "workspace:^"
+    "remix-on-lambda": "file:../.."
   },
   "devDependencies": {
     "aws-cdk": "^2.1149.0",
