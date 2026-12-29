@@ -9,8 +9,8 @@ in front, serves static files from S3 and calls the app through a protected Func
 - Event and context of the invocation are available inside the router with `getAwsEvent()` and `getAwsContext()`.
 - Optional response streaming.
 
-Status: in development. Published runtimes are not available yet, so for now publish your own with
-`bun command/publishRuntime.ts` (see [getting started](./docs/how-to/getting-started.md)).
+Runtimes are published for `eu-north-1`, `eu-central-1`, `eu-west-1`, `us-east-1` and `us-west-2`. In other regions publish
+your own with `bun command/publishRuntime.ts` (see [getting started](./docs/how-to/getting-started.md)).
 
 ```ts
 // app/lambda.ts

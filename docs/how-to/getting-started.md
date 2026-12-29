@@ -89,7 +89,7 @@ new Remix(stack, "Remix", { entry, streaming: true });
 
 ## Using your own runtime
 
-Until runtimes are published for your region, or to run a runtime you built yourself:
+Runtimes are published for `eu-north-1`, `eu-central-1`, `eu-west-1`, `us-east-1` and `us-west-2`. In any other region, or to run a runtime you built yourself:
 
 ```bash
 bun command/publishRuntime.ts node --region eu-central-1 --phase candidate --name my-remix-node
