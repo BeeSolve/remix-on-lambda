@@ -1,15 +1,17 @@
 #!/usr/bin/env bun
 /**
- * Builds a runtime image and publishes it as a Lambda customer-managed runtime (CMR).
- * Idempotent: an existing image tag, runtime version and alias are reused or updated.
+ * Publishes a runtime image as a Lambda customer-managed runtime (CMR) in two phases. Both are
+ * idempotent: an existing image tag, runtime version and alias are reused or updated.
  *
  * Usage:
- *   bun command/publishRuntime.ts <node|bun> --region <region> --package-version <x.y.z>
+ *   bun command/publishRuntime.ts <node|bun> --region <region> --phase <candidate|promote>
  *     [--build <n>] [--name <runtime>] [--public] [--out <result.json>]
  *
- * Aliases: `pkg-<package version>` is set once and never moves. `<x.y.z>`, `<x.y>`, `<x>` and
- * `latest` (of the Remix version) move to the new version unless they already point to a newer one.
- * --public lets every AWS account use the runtime.
+ * candidate: builds the image, pushes it, creates the runtime version and points the `candidate`
+ *   alias at it. Run the smoke test against that alias.
+ * promote: moves `<x.y.z>`, `<x.y>`, `<x>` and `latest` (of the Remix version) to the version the
+ *   `candidate` alias points to, unless they already point to a newer one. --public lets every
+ *   AWS account use the runtime.
  *
  * Needs Docker with buildx on an arm64 host (the image is run once to read the engine version),
  * the AWS CLI with the lambda-core commands, and credentials with ECR, lambda-core and
@@ -18,11 +20,12 @@
 
 import { writeFileSync } from "node:fs";
 
+import { aws, awsTry, run } from "./awsCli";
 import { buildRuntime, expectedEngineVersion, remixVersion } from "./buildRuntime";
 import {
+  candidateAlias,
   compareVersionNames,
   movingAliasesFor,
-  packageAliasFor,
   runtimeNameFor,
   versionNameFor,
 } from "./runtimeVersions";
@@ -31,18 +34,20 @@ import type { RuntimeKind } from "./runtimeVersions";
 export interface PublishRuntimeResult {
   readonly region: string;
   readonly kind: RuntimeKind;
+  readonly phase: "candidate" | "promote";
+  readonly runtimeName: string;
   readonly runtimeArn: string;
   readonly versionName: string;
-  readonly packageAlias: string;
   readonly movingAliases: Array<string>;
+  /** Alias the construct uses by default: `<x.y>` of the Remix version. */
+  readonly defaultAlias: string;
   readonly remixVersion: string;
-  readonly engineVersion: string;
 }
 
 export interface PublishRuntimeProps {
   readonly kind: RuntimeKind;
   readonly region: string;
-  readonly packageVersion: string;
+  readonly phase: "candidate" | "promote";
   readonly build: number;
   readonly isPublic: boolean;
   readonly runtimeName?: string;
@@ -51,6 +56,79 @@ export interface PublishRuntimeProps {
 export async function publishRuntime(props: PublishRuntimeProps): Promise<PublishRuntimeResult> {
   const runtimeName = props.runtimeName ?? runtimeNameFor({ kind: props.kind });
   const remix = remixVersion();
+  const movingAliases = movingAliasesFor({ remixVersion: remix });
+  const common = { region: props.region, kind: props.kind, runtimeName, remixVersion: remix };
+
+  if (props.phase === "candidate") {
+    const candidate = await publishCandidate({ ...props, runtimeName, remix });
+    return {
+      ...common,
+      phase: "candidate",
+      runtimeArn: candidate.runtimeArn,
+      versionName: candidate.versionName,
+      movingAliases,
+      defaultAlias: movingAliases[1] ?? remix,
+    };
+  }
+
+  const runtimeArn = ensureRuntime({ region: props.region, runtimeName });
+  const versionName = aliasVersion({
+    region: props.region,
+    runtimeName,
+    alias: candidateAlias,
+  });
+  if (versionName == null) {
+    throw new Error(`Alias ${candidateAlias} does not exist. Run the candidate phase first.`);
+  }
+  for (const alias of movingAliases) {
+    const current = aliasVersion({ region: props.region, runtimeName, alias });
+    if (current != null && compareVersionNames({ left: current, right: versionName }) > 0) continue;
+    setAlias({ region: props.region, runtimeName, alias, versionName });
+  }
+  if (props.isPublic) makePublic({ region: props.region, runtimeArn });
+  return {
+    ...common,
+    phase: "promote",
+    runtimeArn,
+    versionName,
+    movingAliases,
+    defaultAlias: movingAliases[1] ?? remix,
+  };
+}
+
+if (import.meta.main) {
+  const [kind, ...rest] = process.argv.slice(2);
+  if (kind !== "node" && kind !== "bun") {
+    throw new Error(
+      "Usage: bun command/publishRuntime.ts <node|bun> --region <region> --phase <candidate|promote>",
+    );
+  }
+  const region = option({ args: rest, name: "region" }) ?? process.env.AWS_REGION;
+  const phase = option({ args: rest, name: "phase" });
+  if (region == null) throw new Error("Missing --region.");
+  if (phase !== "candidate" && phase !== "promote") {
+    throw new Error("--phase must be candidate or promote.");
+  }
+  const result = await publishRuntime({
+    kind,
+    region,
+    phase,
+    build: Number(option({ args: rest, name: "build" }) ?? "0"),
+    isPublic: rest.includes("--public"),
+    runtimeName: option({ args: rest, name: "name" }),
+  });
+  const out = option({ args: rest, name: "out" });
+  if (out != null) writeFileSync(out, `${JSON.stringify(result, null, 2)}\n`);
+  console.log(`${phase}: ${result.runtimeArn} version ${result.versionName} in ${region}`);
+}
+
+async function publishCandidate(props: {
+  readonly kind: RuntimeKind;
+  readonly region: string;
+  readonly build: number;
+  readonly runtimeName: string;
+  readonly remix: string;
+}): Promise<{ readonly runtimeArn: string; readonly versionName: string }> {
   const localTag = `remix-on-lambda-${props.kind}:local`;
   await buildRuntime({ kind: props.kind, tag: localTag, push: false });
   const engineVersion = readEngineVersion({ kind: props.kind, tag: localTag });
@@ -62,78 +140,39 @@ export async function publishRuntime(props: PublishRuntimeProps): Promise<Publis
     );
   }
   const versionName = versionNameFor({
-    remixVersion: remix,
+    remixVersion: props.remix,
     kind: props.kind,
     engineVersion,
     build: props.build,
   });
 
   // First, so a reserved or deleted runtime name fails before anything is pushed.
-  const runtimeArn = ensureRuntime({ region: props.region, runtimeName });
+  const runtimeArn = ensureRuntime({ region: props.region, runtimeName: props.runtimeName });
   const accountId = aws({
     region: props.region,
     args: ["sts", "get-caller-identity", "--query", "Account", "--output", "text"],
   });
   const registry = `${accountId}.dkr.ecr.${props.region}.amazonaws.com`;
-  const imageUri = `${registry}/${runtimeName}:${versionName}`;
-  ensureRepository({ region: props.region, repositoryName: runtimeName });
-  if (!imageExists({ region: props.region, repositoryName: runtimeName, tag: versionName })) {
+  const imageUri = `${registry}/${props.runtimeName}:${versionName}`;
+  ensureRepository({ region: props.region, repositoryName: props.runtimeName });
+  if (!imageExists({ region: props.region, repositoryName: props.runtimeName, tag: versionName })) {
     dockerLogin({ region: props.region, registry });
     await buildRuntime({ kind: props.kind, tag: imageUri, push: true });
   }
-
   ensureVersion({
     region: props.region,
-    runtimeName,
+    runtimeName: props.runtimeName,
     versionName,
     imageUri,
-    releaseNotes: `Remix ${remix}, ${props.kind === "bun" ? "Bun" : "Node.js"} ${engineVersion}`,
+    releaseNotes: `Remix ${props.remix}, ${props.kind === "bun" ? "Bun" : "Node.js"} ${engineVersion}`,
   });
-
-  const packageAlias = packageAliasFor({ packageVersion: props.packageVersion });
-  setAlias({ region: props.region, runtimeName, alias: packageAlias, versionName });
-  const movingAliases = movingAliasesFor({ remixVersion: remix });
-  for (const alias of movingAliases) {
-    const current = aliasVersion({ region: props.region, runtimeName, alias });
-    if (current != null && compareVersionNames({ left: current, right: versionName }) > 0) continue;
-    setAlias({ region: props.region, runtimeName, alias, versionName });
-  }
-  if (props.isPublic) makePublic({ region: props.region, runtimeArn });
-
-  return {
+  setAlias({
     region: props.region,
-    kind: props.kind,
-    runtimeArn,
+    runtimeName: props.runtimeName,
+    alias: candidateAlias,
     versionName,
-    packageAlias,
-    movingAliases,
-    remixVersion: remix,
-    engineVersion,
-  };
-}
-
-if (import.meta.main) {
-  const [kind, ...rest] = process.argv.slice(2);
-  if (kind !== "node" && kind !== "bun") {
-    throw new Error(
-      "Usage: bun command/publishRuntime.ts <node|bun> --region <region> --package-version <x.y.z>",
-    );
-  }
-  const region = option({ args: rest, name: "region" }) ?? process.env.AWS_REGION;
-  const packageVersion = option({ args: rest, name: "package-version" });
-  if (region == null) throw new Error("Missing --region.");
-  if (packageVersion == null) throw new Error("Missing --package-version.");
-  const result = await publishRuntime({
-    kind,
-    region,
-    packageVersion,
-    build: Number(option({ args: rest, name: "build" }) ?? "0"),
-    isPublic: rest.includes("--public"),
-    runtimeName: option({ args: rest, name: "name" }),
   });
-  const out = option({ args: rest, name: "out" });
-  if (out != null) writeFileSync(out, `${JSON.stringify(result, null, 2)}\n`);
-  console.log(`Published ${result.runtimeArn} version ${result.versionName} in ${region}`);
+  return { runtimeArn, versionName };
 }
 
 function option(props: {
@@ -414,29 +453,4 @@ function makePublic(props: { readonly region: string; readonly runtimeArn: strin
       }),
     ],
   });
-}
-
-function aws(props: { readonly region: string; readonly args: ReadonlyArray<string> }): string {
-  return run({ command: ["aws", ...props.args, "--region", props.region, "--no-cli-pager"] });
-}
-
-function awsTry(props: {
-  readonly region: string;
-  readonly args: ReadonlyArray<string>;
-}): string | undefined {
-  const result = Bun.spawnSync(["aws", ...props.args, "--region", props.region, "--no-cli-pager"], {
-    stdin: "ignore",
-  });
-  if (result.exitCode !== 0) return undefined;
-  return result.stdout.toString().trim();
-}
-
-function run(props: { readonly command: ReadonlyArray<string>; readonly input?: string }): string {
-  const result = Bun.spawnSync([...props.command], {
-    stdin: props.input == null ? "ignore" : new TextEncoder().encode(props.input),
-  });
-  if (result.exitCode === 0) return result.stdout.toString().trim();
-  throw new Error(
-    `Command failed (${result.exitCode}): ${props.command.slice(0, 4).join(" ")}\n${result.stderr.toString().trim()}`,
-  );
 }

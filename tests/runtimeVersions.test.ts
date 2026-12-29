@@ -3,7 +3,6 @@ import { describe, expect, it } from "bun:test";
 import {
   compareVersionNames,
   movingAliasesFor,
-  packageAliasFor,
   runtimeNameFor,
   versionNameFor,
 } from "../command/runtimeVersions";
@@ -30,7 +29,6 @@ describe("runtimeVersions", () => {
 
   it("derives the moving aliases from the Remix version", () => {
     expect(movingAliasesFor({ remixVersion: "3.5.2" })).toEqual(["3.5.2", "3.5", "3", "latest"]);
-    expect(packageAliasFor({ packageVersion: "1.2.3" })).toBe("pkg-1.2.3");
   });
 
   it("orders versions by Remix, then engine, then build", () => {

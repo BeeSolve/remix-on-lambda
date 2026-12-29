@@ -1,0 +1,127 @@
+name: Publish runtimes
+
+# Builds the Node.js and Bun runtime images for arm64 and publishes them as public customer-managed
+# runtimes in every region. Per region and runtime: publish the version under the `candidate` alias,
+# run the smoke test against it, and only then move the `<x.y.z>`, `<x.y>`, `<x>` and `latest`
+# aliases. Setup of the AWS role: docs/aws-oidc-setup-publish.md.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".bun-version"
+      - ".node-version"
+      - "runtimes/**"
+      - "command/**"
+  workflow_dispatch:
+
+concurrency:
+  group: publish-runtimes
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # arm64 runner: the image is run once to read the engine version.
+    runs-on: ubuntu-24.04-arm
+    permissions:
+      id-token: write
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [node, bun]
+        region: [eu-central-1, eu-north-1, eu-west-1, us-east-1, us-west-2]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Install the latest AWS CLI
+        run: |
+          curl -sSf https://awscli.amazonaws.com/awscli-exe-linux-aarch64.zip -o awscliv2.zip
+          unzip -q awscliv2.zip
+          sudo ./aws/install --update
+
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_PUBLISH_ROLE_ARN }}
+          aws-region: ${{ matrix.region }}
+
+      - name: Publish candidate
+        run: bun command/publishRuntime.ts ${{ matrix.kind }} --region ${{ matrix.region }} --phase candidate
+
+      - name: Smoke test the candidate
+        run: |
+          ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+          bun command/smokeRuntime.ts ${{ matrix.kind }} \
+            --region ${{ matrix.region }} \
+            --alias candidate \
+            --role "arn:aws:iam::${ACCOUNT_ID}:role/RemixSmokeRole"
+
+      - name: Promote
+        run: |
+          mkdir -p results
+          bun command/publishRuntime.ts ${{ matrix.kind }} \
+            --region ${{ matrix.region }} --phase promote --public \
+            --out results/${{ matrix.region }}-${{ matrix.kind }}.json
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: result-${{ matrix.region }}-${{ matrix.kind }}
+          path: results/*.json
+          if-no-files-found: error
+
+  artifacts:
+    needs: publish
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: result-*
+          merge-multiple: true
+          path: results
+
+      - name: Write src/artifacts.json
+        run: bun command/writeArtifacts.ts results/*.json
+
+      # The file holds the runtime ARNs and the `<x.y>` alias, which moves with patch releases. It changes
+      # only for a new Remix minor or a new region, and that needs a package release.
+      - name: Add a changeset when the artifacts changed
+        run: |
+          if ! git diff --quiet src/artifacts.json; then
+            cat > .changeset/published-runtimes.md <<'MD'
+          ---
+          "remix-on-lambda": minor
+          ---
+
+          Use the newly published runtimes: `src/artifacts.json` has new runtime ARNs or a new default alias.
+          MD
+          fi
+
+      - name: Open pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: artifacts/update
+          commit-message: "feat: publish runtimes"
+          title: "feat: update published runtime artifacts"
+          body: |
+            The runtimes were published and the smoke test passed in every region.
+            This updates `src/artifacts.json`, which the `Remix` construct reads to find the runtime ARN and alias.
+            Merging it lets the Release workflow open the Version Packages pull request.
+          add-paths: |
+            src/artifacts.json
+            .changeset/published-runtimes.md

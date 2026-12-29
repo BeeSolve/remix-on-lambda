@@ -92,8 +92,11 @@ new Remix(stack, "Remix", { entry, streaming: true });
 Until runtimes are published for your region, or to run a runtime you built yourself:
 
 ```bash
-bun command/publishRuntime.ts node --region eu-central-1 --package-version 0.0.0 --name my-remix-node
+bun command/publishRuntime.ts node --region eu-central-1 --phase candidate --name my-remix-node
+bun command/publishRuntime.ts node --region eu-central-1 --phase promote --name my-remix-node
 ```
+
+The first command publishes the version under the `candidate` alias. The second moves the `3.5.0`, `3.5`, `3` and `latest` aliases to it.
 
 ```ts
 new Remix(stack, "Remix", {

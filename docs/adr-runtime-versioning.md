@@ -19,8 +19,7 @@ surprising existing functions.
 2. Version name: `<remix>-<engine><engine version>-<build>`, for example `3.5.0-bun1.5.0-0`. `build`
    counts rebuilds of the same Remix and engine versions.
 3. Aliases per runtime:
-   - `pkg-<package version>`: set once, never moved. The release integration test and each package
-     version's `artifacts.json` use it.
+   - `candidate`: every new version is published under it first. The smoke test runs against it.
    - `<x.y.z>`, `<x.y>`, `<x>` and `latest` of the Remix version: move to the newest version, never to an older one.
      The construct default is `<x.y>`.
 4. What the daily job upgrades:
@@ -30,13 +29,14 @@ surprising existing functions.
    - Remix minor: published under a new `<x.y>` alias. The previous `<x.y>` stays. The construct default
      moves only with a new package release, after a human reads the Remix changelog.
    - Remix major: manual.
-5. A moving alias moves only after the integration test passes against the new version.
-6. Package version: normal semver with changesets. A runtime-only update that moves the default
-   alias is a patch release, a new Remix minor is a minor release, and a construct API break is a major release.
+5. A moving alias moves only after the smoke test passes against the `candidate` alias in that region.
+6. The package pins the runtime ARN and the `<x.y>` alias per region in `src/artifacts.json`. Because `<x.y>`
+   moves with patch releases, the file changes only for a new Remix minor or a new region. Runtime-only updates
+   need no package release. A change of `artifacts.json` is a minor release, a construct API break is a major release.
 7. Published runtime versions are never deleted, because functions reference them.
 
 ## Consequences
 
 - Functions on `<x.y>` get Remix patches, Bun and Node updates on their next cold start without a redeploy.
-- A broken engine update can reach those functions. The integration test gate and pinning to `<x.y.z>` or `pkg-*` limit the damage.
+- A broken engine update can reach those functions. The smoke test gate and pinning to `<x.y.z>` limit the damage.
 - The default alias of an installed package version never jumps to a new Remix minor.

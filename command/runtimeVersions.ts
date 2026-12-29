@@ -31,11 +31,8 @@ export function movingAliasesFor(props: { readonly remixVersion: string }): Arra
   return [props.remixVersion, `${major}.${minor}`, `${major}`, "latest"];
 }
 
-/** Alias that is set once for a package version and never moves. */
-export function packageAliasFor(props: { readonly packageVersion: string }): string {
-  assertSemver({ version: props.packageVersion });
-  return `pkg-${props.packageVersion}`;
-}
+/** Alias a new runtime version is published under first. The smoke test runs against it. */
+export const candidateAlias = "candidate";
 
 /** Negative when `left` is older than `right`, positive when newer, 0 when equal or unparsable. */
 export function compareVersionNames(props: {
