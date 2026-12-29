@@ -1,5 +1,11 @@
 # remix-on-lambda
 
+## 0.2.0
+
+### Minor Changes
+
+- 5ea15f4: Use the newly published runtimes: `src/artifacts.json` has new runtime ARNs or a new default alias.
+
 ## 0.1.0
 
 ### Minor Changes
