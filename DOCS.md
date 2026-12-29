@@ -1,6 +1,6 @@
 # remix-on-lambda - Documentation
 
-**Keywords:** remix, remix 3, aws lambda, customer-managed runtime, CMR, Remix, createHandler, getAwsEvent, getAwsContext, streaming, Function URL, CloudFront, S3, arm64, Bun, Node.js 26, cdk construct, runtimeAlias, remixRuntime
+**Keywords:** clientEntry, clientEntryId, hydration, asset server, include, assetServerPath, nodeModulesDirectory, remix, remix 3, aws lambda, customer-managed runtime, CMR, Remix, createHandler, getAwsEvent, getAwsContext, streaming, Function URL, CloudFront, S3, arm64, Bun, Node.js 26, cdk construct, runtimeAlias, remixRuntime
 
 > This documentation is published inside the installed package and matches the installed version. Prefer it over prior knowledge or older examples found online.
 

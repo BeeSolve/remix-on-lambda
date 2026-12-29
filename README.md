@@ -33,8 +33,9 @@ new Remix(stack, "Remix", {
 
 - [Getting started](./docs/how-to/getting-started.md)
 - [Sessions, forms and a database](./docs/how-to/sessions-and-database.md)
+- [Browser interactivity (hydration)](./docs/how-to/browser-interactivity.md)
 - [ADR: Node.js 26 and Bun as runtimes](./docs/adr-node-vs-bun.md)
 - [ADR: Runtime versions and aliases](./docs/adr-runtime-versioning.md)
-- [Example: basic](./examples/basic) and [example: guestbook](./examples/guestbook) (sessions, forms, DynamoDB)
+- [Example: basic](./examples/basic) and [example: guestbook](./examples/guestbook) (sessions, forms, DynamoDB, hydration)
 
 The Bun runtime client is adapted from [BeeSolve/lambda-bun-runtime](https://github.com/BeeSolve/lambda-bun-runtime) (MIT), see [runtimes/bun/NOTICE.md](./runtimes/bun/NOTICE.md).

@@ -1,4 +1,6 @@
+import type { ScriptEntry } from "remix/assets";
 import type { Handle, RemixNode } from "remix/component";
+import { ImportMap } from "remix/component/server";
 import { createCookie } from "remix/cookie";
 import { csrf, getCsrfToken } from "remix/middleware/csrf";
 import { formData } from "remix/middleware/form-data";
@@ -9,10 +11,12 @@ import { createController, createRouter } from "remix/router";
 import type { RouterContext } from "remix/router";
 import { createCookieSessionStorage } from "remix/session-storage/cookie";
 
+import { assets, getScriptEntry } from "./assets.ts";
 import { addEntry, listEntries } from "./entries.ts";
 import type { Entry } from "./entries.ts";
 import { requireEnv } from "./environment.ts";
 import { routes } from "./routes.ts";
+import { EntryForm } from "./ui/entry-form.ts";
 
 const sessionCookie = createCookie("__session", {
   secrets: [requireEnv({ name: "SESSION_SECRET" })],
@@ -22,7 +26,12 @@ const sessionCookie = createCookie("__session", {
 });
 
 export const router = createRouter({
-  middleware: [formData(), session(sessionCookie, createCookieSessionStorage()), csrf(), render()],
+  middleware: [
+    formData(),
+    session(sessionCookie, createCookieSessionStorage()),
+    csrf(),
+    render({ assets }),
+  ],
 });
 
 export type AppContext = RouterContext<typeof router>;
@@ -33,17 +42,27 @@ declare module "remix" {
   }
 }
 
-function Document(handle: Handle<{ title: string; children?: RemixNode }>) {
-  return () => (
-    <html lang="en">
-      <head>
-        <meta charset="utf-8" />
-        <title>{handle.props.title}</title>
-        <link rel="stylesheet" href="/assets/app.css" />
-      </head>
-      <body>{handle.props.children}</body>
-    </html>
-  );
+function Document(
+  handle: Handle<{ title: string; scriptEntry: ScriptEntry; children?: RemixNode }>,
+) {
+  return () => {
+    const { href, importMap, preloads } = handle.props.scriptEntry;
+    return (
+      <html lang="en">
+        <head>
+          <meta charset="utf-8" />
+          <title>{handle.props.title}</title>
+          <link rel="stylesheet" href="/app.css" />
+          <ImportMap value={importMap} />
+          {preloads.map((preload) => (
+            <link rel="modulepreload" href={preload} />
+          ))}
+          <script type="module" src={href}></script>
+        </head>
+        <body>{handle.props.children}</body>
+      </html>
+    );
+  };
 }
 
 function CsrfField(handle: Handle<{ token: string }>) {
@@ -51,6 +70,7 @@ function CsrfField(handle: Handle<{ token: string }>) {
 }
 
 interface HomePageProps {
+  readonly scriptEntry: ScriptEntry;
   readonly name: string | undefined;
   readonly message: string | undefined;
   readonly entries: Array<Entry>;
@@ -59,9 +79,9 @@ interface HomePageProps {
 
 function HomePage(handle: Handle<HomePageProps>) {
   return () => {
-    const { name, message, entries, csrfToken } = handle.props;
+    const { scriptEntry, name, message, entries, csrfToken } = handle.props;
     return (
-      <Document title="Guestbook">
+      <Document title="Guestbook" scriptEntry={scriptEntry}>
         <main>
           <h1>Guestbook</h1>
           {message != null && <p class="flash">{message}</p>}
@@ -75,13 +95,12 @@ function HomePage(handle: Handle<HomePageProps>) {
             </form>
           ) : (
             <>
-              <form method="post" action={routes.entries.create.href()}>
-                <CsrfField token={csrfToken} />
-                <label>
-                  Message from {name} <input name="text" maxLength={280} required />
-                </label>
-                <button type="submit">Sign</button>
-              </form>
+              <EntryForm
+                action={routes.entries.create.href()}
+                csrfToken={csrfToken}
+                name={name}
+                maxLength={280}
+              />
               <form method="post" action={routes.signOut.href()}>
                 <CsrfField token={csrfToken} />
                 <button type="submit">Not {name}? Sign out</button>
@@ -103,11 +122,15 @@ function HomePage(handle: Handle<HomePageProps>) {
 
 const controller = createController(routes, {
   actions: {
+    async assets(context) {
+      return (await assets.fetch(context.request)) ?? new Response("Not Found", { status: 404 });
+    },
     async home(context) {
       const name = context.session.get("name");
       const message = context.session.get("message");
       return context.render(
         <HomePage
+          scriptEntry={await getScriptEntry()}
           name={typeof name === "string" ? name : undefined}
           message={typeof message === "string" ? message : undefined}
           entries={await listEntries()}

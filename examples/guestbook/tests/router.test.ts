@@ -71,6 +71,29 @@ describe("guestbook", () => {
     expect(html).toContain("Your name");
   });
 
+  it("loads the browser runtime and hydrates the entry form", async () => {
+    const visitor = client();
+    const first = await visitor.get("/");
+    await visitor.post({ path: "/sign-in", fields: { _csrf: csrfToken(first.html), name: "Ada" } });
+    const { html } = await visitor.get("/");
+
+    expect(html).toContain('type="importmap"');
+    const script = /<script type="module" src="(\/assets\/app\/ui\/public\/entry\.@[^"]+)"/.exec(
+      html,
+    );
+    const component = /"moduleUrl":"(\/assets\/app\/ui\/public\/entry-form\.@[^"]+)"/.exec(html);
+    expect(script?.[1]).toBeDefined();
+    expect(component?.[1]).toBeDefined();
+    expect(html).toContain("<small>0/280</small>");
+
+    for (const url of [script?.[1], component?.[1]]) {
+      const asset = await fetchApp(new Request(`${origin}${url}`));
+      expect(asset.status).toBe(200);
+      expect(asset.headers.get("content-type")).toContain("javascript");
+      expect(asset.headers.get("cache-control")).toContain("immutable");
+    }
+  });
+
   it("signs in, stores an entry and shows it", async () => {
     const visitor = client();
     const first = await visitor.get("/");

@@ -27,6 +27,10 @@ const remix = new Remix(stack, "Remix", {
   runtime: process.env.REMIX_RUNTIME === "bun" ? "bun" : "node",
   entry: `${resolve(import.meta.dirname, "../app/lambda")}.ts`,
   assetsDirectory: resolve(import.meta.dirname, "../public"),
+  // The Remix asset server compiles these browser modules on request and serves them at /assets/*.
+  // It reads the JSX settings (`jsxImportSource`) from tsconfig.json, so that file is needed too.
+  include: ["tsconfig.json", "app/routes.ts", "app/ui/public"],
+  assetServerPath: "/assets/*",
   remixRuntime: runtimeArn == null ? undefined : { runtimeArn, runtimeAlias: "3.5" },
   lambdaProps: {
     environment: {
