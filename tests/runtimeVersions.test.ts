@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
 
+import { buildNumber } from "../command/publishRuntime";
 import {
   compareVersionNames,
   movingAliasesFor,
@@ -44,5 +45,12 @@ describe("runtimeVersions", () => {
 
   it("treats unparsable names as equal so an alias never blocks on them", () => {
     expect(compareVersionNames({ left: "weird", right: "3.5.0-bun1.5.0-0" })).toBe(0);
+  });
+});
+
+describe("buildNumber", () => {
+  it("reads the build number of each runtime from its BUILD file", () => {
+    expect(buildNumber({ kind: "node" })).toMatch(/^\d+$/);
+    expect(buildNumber({ kind: "bun" })).toMatch(/^\d+$/);
   });
 });
