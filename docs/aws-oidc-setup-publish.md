@@ -48,7 +48,15 @@ aws iam attach-role-policy --role-name RemixSmokeRole \
 
 Only workflows running on `main` of this repository can assume the publish role.
 
+New repositories use GitHub's immutable subject claim, which contains the owner and repository IDs
+(`repo:BeeSolve@<owner id>/remix-on-lambda@<repository id>:ref:refs/heads/main`). A trust policy with the plain
+`repo:BeeSolve/remix-on-lambda` form is rejected with "Not authorized to perform sts:AssumeRoleWithWebIdentity".
+Read the prefix from the repository, and match it exactly. It also keeps a renamed or re-created repository from
+matching the role.
+
 ```bash
+SUB_PREFIX=$(gh api repos/BeeSolve/remix-on-lambda/actions/oidc/customization/sub --jq .sub_claim_prefix)
+
 cat > trust.json <<EOT
 {
   "Version": "2012-10-17",
@@ -62,7 +70,7 @@ cat > trust.json <<EOT
       "Condition": {
         "StringEquals": {
           "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-          "token.actions.githubusercontent.com:sub": "repo:BeeSolve/remix-on-lambda:ref:refs/heads/main"
+          "token.actions.githubusercontent.com:sub": "${SUB_PREFIX}:ref:refs/heads/main"
         }
       }
     }
