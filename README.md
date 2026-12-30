@@ -94,7 +94,7 @@ The examples depend on the package with `file:../..`. Run `bun run build` before
 Integration tests deploy real stacks into your AWS account and destroy them afterwards:
 
 ```bash
-bun run integ:deploy-test-destroy   # needs AWS credentials, takes about 30 minutes
+bun run integ:deploy-test-destroy   # needs AWS credentials, takes up to an hour
 bun run integ:cleanup               # removes stacks left behind by a failed run
 ```
 
