@@ -24,7 +24,7 @@ concurrency:
 jobs:
   integ:
     runs-on: ubuntu-26.04
-    timeout-minutes: 60
+    timeout-minutes: 120
     permissions:
       id-token: write
       contents: read

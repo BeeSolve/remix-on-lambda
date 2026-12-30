@@ -43,7 +43,7 @@ jobs:
         run: bun test
         working-directory: examples/guestbook
 
-  # Full AWS integration suite (deploy -> e2e -> destroy). This takes ~30 minutes,
+  # Full AWS integration suite (deploy -> e2e -> destroy). This takes up to an hour,
   # so it is opt-in: it only runs when the PR carries the `run-integ` label. Apply
   # the label to trigger a run (the `labeled` event re-evaluates this workflow);
   # remove it to skip. Small changes can rely on `verify` alone. Integration also

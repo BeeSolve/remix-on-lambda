@@ -4,6 +4,10 @@ import { join, resolve } from "node:path";
 export const infraDirectory = resolve(import.meta.dirname, "../../examples/infra");
 export const outputsFile = join(infraDirectory, "outputs.json");
 
+/**
+ * One stack at a time: every stack creates two CloudFront Functions, and deploying five stacks in
+ * parallel exceeds the CloudFront rate limit for `CreateFunction`.
+ */
 export function cdkDeploy(props: { readonly timestamp: string }): void {
   const result = spawnSync(
     "bunx",
@@ -12,7 +16,7 @@ export function cdkDeploy(props: { readonly timestamp: string }): void {
       "deploy",
       "--all",
       "--concurrency",
-      "5",
+      "1",
       "--require-approval",
       "never",
       "--outputs-file",

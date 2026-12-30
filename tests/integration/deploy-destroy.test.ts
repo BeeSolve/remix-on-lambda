@@ -25,7 +25,7 @@ if (runInteg) {
         urls[name] = stack.DistributionUrl;
       }
     },
-    30 * 60 * 1000,
+    50 * 60 * 1000,
   );
 
   afterAll(
