@@ -8,11 +8,12 @@
 
 ## How-To Guides
 
-| Guide                                                                    | Description                                                                                         |
-| ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
-| [Getting Started](./docs/how-to/getting-started.md)                      | Write the handler, deploy with `Remix`, choose a runtime, stream, serve static files, custom domain |
-| [Sessions, forms and a database](./docs/how-to/sessions-and-database.md) | Cookie sessions, CSRF protection, forms and DynamoDB, with the guestbook example                    |
-| [Browser interactivity](./docs/how-to/browser-interactivity.md)          | Hydrate components with the Remix asset server, and how its modules are cached across deploys       |
+| Guide                                                                    | Description                                                                                    |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| [Getting Started](./docs/how-to/getting-started.md)                      | Write the handler, deploy with `Remix`, choose a runtime, stream, serve static files           |
+| [Sessions, forms and a database](./docs/how-to/sessions-and-database.md) | Cookie sessions, CSRF protection, forms and DynamoDB, with the guestbook example               |
+| [Browser interactivity](./docs/how-to/browser-interactivity.md)          | Hydrate components with the Remix asset server, and how its modules are cached across deploys  |
+| [Custom domain](./docs/how-to/custom-domain.md)                          | Certificate in us-east-1, app in another region with `crossRegionReferences`, Route 53 records |
 
 ## Working Examples
 
