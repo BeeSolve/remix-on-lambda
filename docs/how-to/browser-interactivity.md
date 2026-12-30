@@ -66,6 +66,36 @@ export const EntryForm = clientEntry(
 
 Pass the asset server to the render middleware with `render({ assets })`, and render the entry script, import map and preloads from `assets.getScriptEntry()` in the document, as described in the Remix guide on loading browser scripts.
 
+## Forms in hydrated components
+
+Once `run()` starts in the browser, Remix submits forms as client navigations: it posts the form, follows the redirect and reconciles the new page into the current one. A hydrated component that the new page renders in the same place stays mounted and keeps its state, so a text input keeps what the user typed after a successful post.
+
+Listen for `rmx:navigation` on the form, wait for `event.finished`, and reset the form yourself. The same handler can show a pending state:
+
+```tsx
+<form
+  method="post"
+  action={action}
+  mix={on("rmx:navigation", async (event, signal) => {
+    const form = event.currentTarget;
+    posting = true;
+    void handle.update();
+    let posted = true;
+    try {
+      await event.finished;
+    } catch {
+      posted = false;
+    }
+    if (signal.aborted) return;
+    posting = false;
+    if (posted) form.reset();
+    void handle.update();
+  })}
+>
+```
+
+`event.finished` rejects when the submission fails, so the input keeps its value and the user can try again. Reset any local state derived from the inputs too, such as a character count. The guestbook's [entry form](https://github.com/BeeSolve/remix-on-lambda/blob/main/examples/guestbook/app/ui/public/entry-form.tsx) is the full component.
+
 ## Static files
 
 Plain static files without compilation, such as the stylesheet or images, still go to `assetsDirectory` and are served from S3. Do not put them under `assetServerPath`.

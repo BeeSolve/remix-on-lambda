@@ -134,6 +134,19 @@ describe("guestbook", () => {
     expect(response.status).toBe(403);
   });
 
+  it("sets the session cookie only for HTTPS and hides it from scripts", async () => {
+    const visitor = client();
+    const first = await visitor.get("/");
+    const signedIn = await visitor.post({
+      path: "/sign-in",
+      fields: { _csrf: csrfToken(first.html), name: "Ada" },
+    });
+    const setCookie = signedIn.headers.get("set-cookie") ?? "";
+    expect(setCookie).toContain("Secure");
+    expect(setCookie).toContain("HttpOnly");
+    expect(setCookie).toContain("SameSite=Lax");
+  });
+
   it("forgets the name after sign out", async () => {
     const visitor = client();
     const first = await visitor.get("/");

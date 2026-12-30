@@ -21,6 +21,8 @@ import { EntryForm } from "./ui/entry-form.ts";
 const sessionCookie = createCookie("__session", {
   secrets: [requireEnv({ name: "SESSION_SECRET" })],
   httpOnly: true,
+  // CloudFront serves the app over HTTPS only, so the cookie never needs to travel over HTTP.
+  secure: true,
   sameSite: "lax",
   maxAge: 60 * 60 * 24 * 7,
 });
