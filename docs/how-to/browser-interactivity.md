@@ -45,7 +45,7 @@ Lambda sets no `NODE_ENV`, so set the production options explicitly. `fingerprin
 `clientEntry(import.meta.url, Component)` does not work after bundling, because `import.meta.url` is the URL of the bundle. Keep the browser module free of server imports and mark it as a client entry on the server side:
 
 ```tsx
-// app/ui/public/entry-form.tsx — compiled for the browser
+// app/ui/public/entry-form.tsx - compiled for the browser
 export function EntryForm(handle: Handle<EntryFormProps>) {
   /* ... */
 }
@@ -53,7 +53,7 @@ export function EntryForm(handle: Handle<EntryFormProps>) {
 
 ```ts
 import { clientEntryId } from "remix-on-lambda/runtime";
-// app/ui/entry-form.ts — server side
+// app/ui/entry-form.ts - server side
 import { clientEntry } from "remix/component";
 
 import { EntryForm as EntryFormComponent } from "./public/entry-form.tsx";

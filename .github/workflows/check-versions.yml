@@ -3,7 +3,7 @@ name: Check versions
 # Daily: compares the pinned Bun, Node.js and Remix versions with the latest upstream releases and
 # opens a pull request that updates the pins. Merging it triggers the publish-runtimes workflow.
 # Bun and Node.js updates and Remix patch updates are marked `safe`. A Remix minor or major update
-# needs a human to read the Remix changelog first, see docs/adr-runtime-versioning.md.
+# needs a human to read the Remix changelog first, see docs/adr/002-runtime-versioning.md.
 
 on:
   schedule:

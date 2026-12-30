@@ -1,8 +1,7 @@
-# ADR: Node.js 26 and Bun as customer-managed runtimes for Remix 3
+# ADR-001: Node.js 26 and Bun as customer-managed runtimes for Remix 3
 
-## Status
-
-Accepted (initial)
+**Date:** 2026-12-29  
+**Status:** Accepted
 
 ## Context
 

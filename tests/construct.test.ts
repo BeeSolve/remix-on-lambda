@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import { existsSync } from "node:fs";
-import { resolve } from "node:path";
+import { existsSync, readdirSync } from "node:fs";
+import { join, resolve } from "node:path";
 
 import { App, Stack } from "aws-cdk-lib";
 import { Match, Template } from "aws-cdk-lib/assertions";
@@ -57,6 +57,30 @@ describe("Remix", () => {
     synth({ runtime: "bun" }).hasResourceProperties("AWS::Lambda::Function", {
       RuntimeConfig: { RuntimeArn: Match.stringLikeRegexp("remix-bun$"), RuntimeAlias: "3.5" },
     });
+  });
+
+  it("bundles with esbuild on the Node runtime", () => {
+    synth({ bundler: "esbuild" }).hasResourceProperties("AWS::Lambda::Function", {
+      RuntimeConfig: { RuntimeArn: runtimeArn, RuntimeAlias: "3.5" },
+    });
+  });
+
+  it("keeps the bundles of constructs with the same entry apart", () => {
+    const app = new App();
+    const stack = new Stack(app, "Test", {
+      env: { account: "123456789012", region: "eu-central-1" },
+    });
+    new Remix(stack, "WithBun", { entry, artifacts, bundler: "bun" });
+    new Remix(stack, "WithEsbuild", { entry, artifacts, bundler: "esbuild" });
+    const keys = Object.values(Template.fromStack(stack).findResources("AWS::Lambda::Function"))
+      .filter((resource) => resource.Properties.Handler === "lambda.handler")
+      .map((resource) => resource.Properties.Code.S3Key);
+    expect(keys).toHaveLength(2);
+    expect(keys[0]).not.toBe(keys[1]);
+  });
+
+  it("rejects esbuild for the Bun runtime", () => {
+    expect(() => synth({ bundler: "esbuild", runtime: "bun" })).toThrow("esbuild");
   });
 
   it("uses a runtime you published yourself", () => {
@@ -135,11 +159,11 @@ describe("Remix", () => {
 
   it("copies included files next to the handler", () => {
     synth({ include: ["tests/fixtures/public/robots.txt"] });
-    const copied = resolve(
-      import.meta.dirname,
-      "fixtures/.remix-on-lambda/node/tests/fixtures/public/robots.txt",
+    const outputs = resolve(import.meta.dirname, "fixtures/.remix-on-lambda");
+    const copied = readdirSync(outputs).some((directory) =>
+      existsSync(join(outputs, directory, "tests/fixtures/public/robots.txt")),
     );
-    expect(existsSync(copied)).toBe(true);
+    expect(copied).toBe(true);
   });
 
   it("registers the function with LambdaKeepActive", () => {
