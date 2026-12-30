@@ -71,7 +71,7 @@
 
     "@aws/lambda-invoke-store": ["@aws/lambda-invoke-store@0.3.0", "", {}, "sha512-sl4Bm6yiMNYrZKkqqDFWN0UfnWhlS8ivKxrYl+6t0gCLrqr8y3B2IqZZbFRkfaVVp7C/baApyh71P+LeE1A2sQ=="],
 
-    "@beesolve/cdk-constructs": ["@beesolve/cdk-constructs@3.1.0", "", { "dependencies": { "@beesolve/helpers": "^1.0.1", "esbuild": "^0.28.2" }, "peerDependencies": { "aws-cdk-lib": "^2.278.0", "constructs": "^10.8.1", "typescript": "^7.0.2" }, "optionalPeers": ["typescript"] }, "sha512-yUVxaE7lwk4V+2uxXScrxa3usDcwliggASCAM6QfygCKDvWcLr3Zd9KxSzDdXNeamp6Jt9KK80mybtYPyNH8aQ=="],
+    "@beesolve/cdk-constructs": ["@beesolve/cdk-constructs@3.2.0", "", { "dependencies": { "@beesolve/helpers": "^1.0.1", "esbuild": "^0.28.2" }, "peerDependencies": { "aws-cdk-lib": "^2.278.0", "constructs": "^10.8.1", "typescript": "^7.0.2" }, "optionalPeers": ["typescript"] }, "sha512-g3eT8v1uzuoOO0f9T6qlGf6PzeliAY/gJT9C7CmpXRS/Nh7KPfmXyTztgvw3p6JPZtuNIyIBWdluGQovMiXqtQ=="],
 
     "@beesolve/helpers": ["@beesolve/helpers@1.0.1", "", { "dependencies": { "valibot": "^1.5.0" }, "peerDependencies": { "typescript": "^7.0.2" }, "optionalPeers": ["typescript"] }, "sha512-BQrBsowWBzxgz0FHkx7RtPSGjUxtw+g4tUVCvPq3G5X1o7YbHIDAAOj+ijVt+mPoY4mbLbkCa1yhDlr4tGK31g=="],
 
@@ -635,7 +635,7 @@
 
     "remix": ["remix@3.5.0", "", { "dependencies": { "@remix-run/assert": "^1.0.1", "@remix-run/assets": "^1.0.5", "@remix-run/async-context-middleware": "^1.0.3", "@remix-run/auth": "^1.0.4", "@remix-run/auth-middleware": "^1.0.4", "@remix-run/bun-hmr": "^0.1.0", "@remix-run/cli": "^1.0.5", "@remix-run/component": "^1.5.0", "@remix-run/component-hmr": "^1.1.0", "@remix-run/compression-middleware": "^1.0.5", "@remix-run/cookie": "^1.0.4", "@remix-run/cop-middleware": "^1.0.3", "@remix-run/cors-middleware": "^1.0.5", "@remix-run/csp-middleware": "^1.0.3", "@remix-run/csrf-middleware": "^1.0.4", "@remix-run/data-schema": "^1.0.2", "@remix-run/data-table": "^1.2.1", "@remix-run/data-table-mysql": "^1.1.2", "@remix-run/data-table-postgres": "^1.0.3", "@remix-run/data-table-sqlite": "^1.1.2", "@remix-run/fetch-proxy": "^1.0.4", "@remix-run/fetch-router": "^1.1.1", "@remix-run/file-storage": "^1.0.3", "@remix-run/file-storage-s3": "^1.1.3", "@remix-run/form-data-middleware": "^1.1.4", "@remix-run/form-data-parser": "^1.1.3", "@remix-run/fs": "^1.0.2", "@remix-run/headers": "^1.1.2", "@remix-run/html-template": "^1.0.1", "@remix-run/lazy-file": "^5.0.9", "@remix-run/logger-middleware": "^1.0.3", "@remix-run/method-override-middleware": "^1.0.3", "@remix-run/mime": "^1.0.1", "@remix-run/multipart-parser": "^1.1.3", "@remix-run/multiple-import-maps-polyfill": "^1.0.2", "@remix-run/node-fetch-server": "^1.2.0", "@remix-run/node-hmr": "^1.1.0", "@remix-run/node-tsx": "^1.0.2", "@remix-run/render-middleware": "^1.1.3", "@remix-run/response": "^1.0.5", "@remix-run/route-pattern": "^1.1.0", "@remix-run/session": "^1.0.2", "@remix-run/session-middleware": "^1.0.5", "@remix-run/session-storage-memcache": "^1.0.2", "@remix-run/session-storage-redis": "^1.0.2", "@remix-run/spa": "^1.0.5", "@remix-run/static-middleware": "^1.0.5", "@remix-run/tar-parser": "^1.0.1", "@remix-run/terminal": "^1.0.0", "@remix-run/test": "^1.2.2" }, "peerDependencies": { "mysql2": "^3.15.3", "pg": "^8.16.3", "playwright": "^1.60.0", "redis": "^5.10.0" }, "optionalPeers": ["mysql2", "pg", "playwright", "redis"], "bin": { "remix": "dist/cli-entry.js" } }, "sha512-UMay8jV7svLM/d1elsHuU0sUR6y1gFApRYAwyTctmWTeilOq1PePbIGS2b7r3H2OPzQ8GqU0X5vPmw2D9CVaLA=="],
 
-    "remix-on-lambda": ["remix-on-lambda@file:../..", { "dependencies": { "@beesolve/cdk-constructs": "^3.1.0", "@beesolve/lambda-fetch-api": "2.2.1", "@beesolve/lambda-function-url-protection": "2.0.0", "@beesolve/lambda-keep-active": "2.3.2", "@types/aws-lambda": "^8.10.166" }, "devDependencies": { "@beesolve/lint-config": "1.1.0", "@changesets/cli": "^3.1.0", "@types/bun": "^1.4.5", "@types/node": "^26.6.12", "aws-cdk-lib": "^2.280.0", "constructs": "^10.8.1", "typescript": "^7.0.2" }, "peerDependencies": { "aws-cdk-lib": "^2.278.0", "constructs": "^10.8.1" } }],
+    "remix-on-lambda": ["remix-on-lambda@file:../..", { "dependencies": { "@beesolve/cdk-constructs": "^3.2.0", "@beesolve/lambda-fetch-api": "2.2.1", "@beesolve/lambda-function-url-protection": "2.0.0", "@beesolve/lambda-keep-active": "2.3.2", "@types/aws-lambda": "^8.10.166" }, "devDependencies": { "@beesolve/lint-config": "1.1.0", "@changesets/cli": "^3.1.0", "@types/bun": "^1.4.5", "@types/node": "^26.6.12", "aws-cdk-lib": "^2.280.0", "constructs": "^10.8.1", "typescript": "^7.0.2" }, "peerDependencies": { "aws-cdk-lib": "^2.278.0", "constructs": "^10.8.1" } }],
 
     "resolve-pkg-maps": ["resolve-pkg-maps@1.0.0", "", {}, "sha512-seS2Tj26TBVOC2NIc2rOe2y2ZO7efxITtLZcGSOnHHNOQ7CkiUBfw0Iw2ck6xkIhPwLhKNLS8BO+hEpngQlqzw=="],
 
@@ -670,6 +670,8 @@
     "@aws-cdk/cloud-assembly-schema/semver": ["semver@7.8.6", "", { "bundled": true, "bin": { "semver": "bin/semver.js" } }, "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw=="],
 
     "@beesolve/cdk-constructs/esbuild": ["esbuild@0.28.2", "", { "optionalDependencies": { "@esbuild/aix-ppc64": "0.28.2", "@esbuild/android-arm": "0.28.2", "@esbuild/android-arm64": "0.28.2", "@esbuild/android-x64": "0.28.2", "@esbuild/darwin-arm64": "0.28.2", "@esbuild/darwin-x64": "0.28.2", "@esbuild/freebsd-arm64": "0.28.2", "@esbuild/freebsd-x64": "0.28.2", "@esbuild/linux-arm": "0.28.2", "@esbuild/linux-arm64": "0.28.2", "@esbuild/linux-ia32": "0.28.2", "@esbuild/linux-loong64": "0.28.2", "@esbuild/linux-mips64el": "0.28.2", "@esbuild/linux-ppc64": "0.28.2", "@esbuild/linux-riscv64": "0.28.2", "@esbuild/linux-s390x": "0.28.2", "@esbuild/linux-x64": "0.28.2", "@esbuild/netbsd-arm64": "0.28.2", "@esbuild/netbsd-x64": "0.28.2", "@esbuild/openbsd-arm64": "0.28.2", "@esbuild/openbsd-x64": "0.28.2", "@esbuild/openharmony-arm64": "0.28.2", "@esbuild/sunos-x64": "0.28.2", "@esbuild/win32-arm64": "0.28.2", "@esbuild/win32-ia32": "0.28.2", "@esbuild/win32-x64": "0.28.2" }, "hasInstallScript": true, "bin": { "esbuild": "bin/esbuild" } }, "sha512-HKVLS8dvII+xoKW9kmqxbRKrnWEXfJJr/FZhhJmiqIB0e053QNYFqOBouTMO/k5sID4MvCiUCvv8b9M4h32wIA=="],
+
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs": ["@beesolve/cdk-constructs@3.1.0", "", { "dependencies": { "@beesolve/helpers": "^1.0.1", "esbuild": "^0.28.2" }, "peerDependencies": { "aws-cdk-lib": "^2.278.0", "constructs": "^10.8.1", "typescript": "^7.0.2" }, "optionalPeers": ["typescript"] }, "sha512-yUVxaE7lwk4V+2uxXScrxa3usDcwliggASCAM6QfygCKDvWcLr3Zd9KxSzDdXNeamp6Jt9KK80mybtYPyNH8aQ=="],
 
     "aws-cdk-lib/@aws-cdk/cloud-assembly-api": ["@aws-cdk/cloud-assembly-api@3.2.0", "", { "dependencies": { "jsonschema": "^1.5.0", "semver": "^7.8.6" }, "peerDependencies": { "@aws-cdk/cloud-assembly-schema": ">=56.3.0" }, "bundled": true }, "sha512-ztrxksfOKf8UkJa08Fa+UJB98BrPOFVodTCF/ShWw9lhJKD5HgvmEYkOiCr3y/LymNCAk6l6yvJojX+VGoEbZg=="],
 
@@ -763,8 +765,62 @@
 
     "@beesolve/cdk-constructs/esbuild/@esbuild/win32-x64": ["@esbuild/win32-x64@0.28.2", "", { "os": "win32", "cpu": "x64" }, "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g=="],
 
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs/esbuild": ["esbuild@0.28.2", "", { "optionalDependencies": { "@esbuild/aix-ppc64": "0.28.2", "@esbuild/android-arm": "0.28.2", "@esbuild/android-arm64": "0.28.2", "@esbuild/android-x64": "0.28.2", "@esbuild/darwin-arm64": "0.28.2", "@esbuild/darwin-x64": "0.28.2", "@esbuild/freebsd-arm64": "0.28.2", "@esbuild/freebsd-x64": "0.28.2", "@esbuild/linux-arm": "0.28.2", "@esbuild/linux-arm64": "0.28.2", "@esbuild/linux-ia32": "0.28.2", "@esbuild/linux-loong64": "0.28.2", "@esbuild/linux-mips64el": "0.28.2", "@esbuild/linux-ppc64": "0.28.2", "@esbuild/linux-riscv64": "0.28.2", "@esbuild/linux-s390x": "0.28.2", "@esbuild/linux-x64": "0.28.2", "@esbuild/netbsd-arm64": "0.28.2", "@esbuild/netbsd-x64": "0.28.2", "@esbuild/openbsd-arm64": "0.28.2", "@esbuild/openbsd-x64": "0.28.2", "@esbuild/openharmony-arm64": "0.28.2", "@esbuild/sunos-x64": "0.28.2", "@esbuild/win32-arm64": "0.28.2", "@esbuild/win32-ia32": "0.28.2", "@esbuild/win32-x64": "0.28.2" }, "hasInstallScript": true, "bin": { "esbuild": "bin/esbuild" } }, "sha512-HKVLS8dvII+xoKW9kmqxbRKrnWEXfJJr/FZhhJmiqIB0e053QNYFqOBouTMO/k5sID4MvCiUCvv8b9M4h32wIA=="],
+
     "aws-cdk-lib/@aws-cdk/cloud-assembly-schema/jsonschema": ["jsonschema@1.5.0", "", { "bundled": true }, "sha512-K+A9hhqbn0f3pJX17Q/7H6yQfD/5OXgdrR5UE12gMXCiN9D5Xq2o5mddV2QEcX/bjla99ASsAAQUyMCCRWAEhw=="],
 
     "aws-cdk-lib/@aws-cdk/cloud-assembly-schema/semver": ["semver@7.8.6", "", { "bundled": true, "bin": { "semver": "bin/semver.js" } }, "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw=="],
+
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs/esbuild/@esbuild/aix-ppc64": ["@esbuild/aix-ppc64@0.28.2", "", { "os": "aix", "cpu": "ppc64" }, "sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ=="],
+
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs/esbuild/@esbuild/android-arm": ["@esbuild/android-arm@0.28.2", "", { "os": "android", "cpu": "arm" }, "sha512-kXXoiPVVGQcnIYGOeaovwOURpniDBpSq4A03qkQ+BMQqtGG6HYap3xne9C1O1yo4TR3qxlCX5IqqmX6fFo2Lqg=="],
+
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs/esbuild/@esbuild/android-arm64": ["@esbuild/android-arm64@0.28.2", "", { "os": "android", "cpu": "arm64" }, "sha512-5YfKeeI8qWfBZIX+u2xZC3Zlb3Os/gLS2sbEKM+I4ZOcsWmHS2WLysCcQZDAFRslDUU5Oiq44gf6PYN1vGwG5A=="],
+
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs/esbuild/@esbuild/android-x64": ["@esbuild/android-x64@0.28.2", "", { "os": "android", "cpu": "x64" }, "sha512-O387ite7SzUyCcy3JQX4P4bLtEA7bLLkx+esve5JHnyYfNTxcVpXZo9jhdB0lTKN44gztELTdU7nS8Nr16Fs1Q=="],
+
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs/esbuild/@esbuild/darwin-arm64": ["@esbuild/darwin-arm64@0.28.2", "", { "os": "darwin", "cpu": "arm64" }, "sha512-n4KqkOQrraxHJcgjM1RvwbigfQKIKJVpM7xp+KsxiyUSrRdIXnt73VhrPAx0fV44hgfmIVKjxMN9J1t5jySVkw=="],
+
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs/esbuild/@esbuild/darwin-x64": ["@esbuild/darwin-x64@0.28.2", "", { "os": "darwin", "cpu": "x64" }, "sha512-uq6suIWYP37qzGddBKPw5QEQPi6HiLGsO7UmkpfyaYNQ3D+rN6w6WfwH+nuqcGXWvawGwxOEroO4YGnFh95azw=="],
+
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs/esbuild/@esbuild/freebsd-arm64": ["@esbuild/freebsd-arm64@0.28.2", "", { "os": "freebsd", "cpu": "arm64" }, "sha512-n+I0BTSRIoy+d6RPKnEVwql5UwBJolytvY4mAOIEJorKlqgPII8ix6slVVrfZ5Tnj7glIZvloylbB/EJPMWEXw=="],
+
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs/esbuild/@esbuild/freebsd-x64": ["@esbuild/freebsd-x64@0.28.2", "", { "os": "freebsd", "cpu": "x64" }, "sha512-78XJTJkvPs0kz2w61301PJjXl4g7q3JqiYMZ/M/yVI73EHBrCRTgkhu9oqG7vPqq+a/yadEW8aD+agKlk5xrmg=="],
+
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs/esbuild/@esbuild/linux-arm": ["@esbuild/linux-arm@0.28.2", "", { "os": "linux", "cpu": "arm" }, "sha512-XlDnu2q5yoqems+xay6wSAcg9DDD7K9RLKZEBOMZm3ckNpJBvOX20tSfby8KfrrhINDyv9V2YVZKY/SpoGJI8w=="],
+
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs/esbuild/@esbuild/linux-arm64": ["@esbuild/linux-arm64@0.28.2", "", { "os": "linux", "cpu": "arm64" }, "sha512-pW4AC0P3it8c7do9MVM4p51FzHzdM/TZrerurgRcHJ2WTa1VQ1CIq18xncfpBJw4ojkiZZrKW2yIBWBP92j6Ug=="],
+
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs/esbuild/@esbuild/linux-ia32": ["@esbuild/linux-ia32@0.28.2", "", { "os": "linux", "cpu": "ia32" }, "sha512-CYbnj78HsIeA+DhgUKgFCfvNsTHFhMMrinUrMZpDXJXKN8T3XViTZ/+wtHeVxEWY8ewSzTFN+nRmSwO2tZaLUQ=="],
+
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs/esbuild/@esbuild/linux-loong64": ["@esbuild/linux-loong64@0.28.2", "", { "os": "linux", "cpu": "none" }, "sha512-buwkd8nsph4R+ajRvw0qM5Hja/TXQow3ptzWO2EbG/cqcIkHloRrdlBtQlshyYGTNFvfkfJ5tpPLVkY4DtsPfQ=="],
+
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs/esbuild/@esbuild/linux-mips64el": ["@esbuild/linux-mips64el@0.28.2", "", { "os": "linux", "cpu": "none" }, "sha512-ZVykbDyk7519VwiNb9Lcj9m8XM6v5V9uKPvrEMkkEedVewf+0itkhahp4HDpgERXhwLRpWFypsGbG/J8s0QjJA=="],
+
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs/esbuild/@esbuild/linux-ppc64": ["@esbuild/linux-ppc64@0.28.2", "", { "os": "linux", "cpu": "ppc64" }, "sha512-CAXl+Dtd9UUuJd8pKKdwh6MLm3MUMiqMPmhZ3tTSXPqfyQ3vDl6R5hZdZ/kYojK4ofXtdfSv1tFq8XzWx3heNQ=="],
+
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs/esbuild/@esbuild/linux-riscv64": ["@esbuild/linux-riscv64@0.28.2", "", { "os": "linux", "cpu": "none" }, "sha512-GeXCej4IQtU1B+QlDV8W/RRvbzI3O/Stss+/bCXv4lZls5WGRtu2a+3JkA3i4qIUlMXpcHebWpF8AkJhATowuA=="],
+
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs/esbuild/@esbuild/linux-s390x": ["@esbuild/linux-s390x@0.28.2", "", { "os": "linux", "cpu": "s390x" }, "sha512-3H1weTYZPxt/WOhByszQZybS9w5lKzUn1FDMsgEChbHWQwHYQQRfBxgCcZvPhjHfKyJjIievvMmEUawJrdY9Dg=="],
+
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs/esbuild/@esbuild/linux-x64": ["@esbuild/linux-x64@0.28.2", "", { "os": "linux", "cpu": "x64" }, "sha512-4xTZr1FUmSoQW4XIWmit3tzQrUTZM+N3P0XV8xROKYF50XfI7xeO90+1bZvNwxIufQ9hDQVRJH5YhgPVF8A/HQ=="],
+
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs/esbuild/@esbuild/netbsd-arm64": ["@esbuild/netbsd-arm64@0.28.2", "", { "os": "none", "cpu": "arm64" }, "sha512-sSATRjPeDBg3pdgHoQfoYBob11Kk1FGa9lui5RIHZCoCkJa9QKlvl3/vKz2usCmYYjs7ymJR/2Nnsqe+Hjt5nw=="],
+
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs/esbuild/@esbuild/netbsd-x64": ["@esbuild/netbsd-x64@0.28.2", "", { "os": "none", "cpu": "x64" }, "sha512-lqnzCV+mM0gIADaKihiCg6ifgfU2L3h5E33rNQBN1Y4MaVGnzryzmvvf7UHxprpQdE8hpqLolJ9Rl+SkIRDpyw=="],
+
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs/esbuild/@esbuild/openbsd-arm64": ["@esbuild/openbsd-arm64@0.28.2", "", { "os": "openbsd", "cpu": "arm64" }, "sha512-AL2qJILH7lNjrDmCQDvdxMfAUIv8KMNZOvrwAQ8i8//ntL9FflhOyMJ8OZSMBb8/AWXe3/5v5S20y3zCoZWKoQ=="],
+
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs/esbuild/@esbuild/openbsd-x64": ["@esbuild/openbsd-x64@0.28.2", "", { "os": "openbsd", "cpu": "x64" }, "sha512-QtiuPytchRyC4rwUKhexJdQKvDuZ6hWloi3igqPQNUJCS1/v9EiO3UTOXR6A3FoMo4fnAKbWJdqaIwhOzh8qEw=="],
+
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs/esbuild/@esbuild/openharmony-arm64": ["@esbuild/openharmony-arm64@0.28.2", "", { "os": "none", "cpu": "arm64" }, "sha512-WkhYDmpTjLvGlScA1rwjRUmhl4k8oXR3cIbtqWmELgU/dFeHHlEllxDvdWcNJV9rbzCexB5vz8gtNewWLgCT7Q=="],
+
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs/esbuild/@esbuild/sunos-x64": ["@esbuild/sunos-x64@0.28.2", "", { "os": "sunos", "cpu": "x64" }, "sha512-GPMSkTOtMnv2U2F8gxe4Io6qmVs+YKyp832Etqqxr0hFngmXQ3rzwytelm3GIn7T4VviRUlf3sOgBOiTdvaf7g=="],
+
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs/esbuild/@esbuild/win32-arm64": ["@esbuild/win32-arm64@0.28.2", "", { "os": "win32", "cpu": "arm64" }, "sha512-PIhhEkE9uPBleRBrQEJpUn7MBnibZzbGzYWPmY3x+YoVg/95zbjB4CxPPOQ8l5tYYM4mMaCthF8/1DIfBQQyWQ=="],
+
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs/esbuild/@esbuild/win32-ia32": ["@esbuild/win32-ia32@0.28.2", "", { "os": "win32", "cpu": "ia32" }, "sha512-YmJbfTlvU7Sdn9BB+4PRES4oB6pxgS37MAONj+hBr/cpXS1aBPKXxNnDbu+QCWPj0o9dgyxeq79g6c5P8KeuYA=="],
+
+    "@beesolve/lambda-keep-active/@beesolve/cdk-constructs/esbuild/@esbuild/win32-x64": ["@esbuild/win32-x64@0.28.2", "", { "os": "win32", "cpu": "x64" }, "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g=="],
   }
 }
