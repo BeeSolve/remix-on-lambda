@@ -1,0 +1,657 @@
+{
+  "region": "eu-central-1",
+  "memoryMb": 1024,
+  "architecture": "arm64",
+  "iterations": 15,
+  "date": "2026-12-29T14:43:49.660Z",
+  "summary": {
+    "gc-default": {
+      "init": {
+        "n": 15,
+        "min": 241.44,
+        "median": 326.33,
+        "p90": 787.516,
+        "max": 858.91
+      },
+      "coldDuration": {
+        "n": 15,
+        "min": 132.57,
+        "median": 196.08,
+        "p90": 198.976,
+        "max": 219.03
+      },
+      "coldTotal": {
+        "n": 15,
+        "min": 387.62,
+        "median": 460.77,
+        "p90": 977.44,
+        "max": 1055.9
+      },
+      "warmDuration": {
+        "n": 15,
+        "min": 2.45,
+        "median": 3.2,
+        "p90": 3.44,
+        "max": 3.55
+      },
+      "maxMem": {
+        "n": 15,
+        "min": 95,
+        "median": 98,
+        "p90": 99,
+        "max": 100
+      },
+      "failures": 0
+    },
+    "gc-removed": {
+      "init": {
+        "n": 15,
+        "min": 174.56,
+        "median": 277.99,
+        "p90": 853.734,
+        "max": 931.48
+      },
+      "coldDuration": {
+        "n": 15,
+        "min": 72.63,
+        "median": 111.48,
+        "p90": 134.266,
+        "max": 140.85
+      },
+      "coldTotal": {
+        "n": 15,
+        "min": 249.94,
+        "median": 358.97,
+        "p90": 988.564,
+        "max": 1057.27
+      },
+      "warmDuration": {
+        "n": 15,
+        "min": 2.49,
+        "median": 3.21,
+        "p90": 3.612,
+        "max": 3.81
+      },
+      "maxMem": {
+        "n": 15,
+        "min": 96,
+        "median": 96,
+        "p90": 98,
+        "max": 98
+      },
+      "failures": 0
+    }
+  },
+  "rows": [
+    {
+      "variant": "gc-default",
+      "iteration": 1,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 137.85,
+        "init": 316.75,
+        "maxMem": 97
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 2.56,
+        "init": null,
+        "maxMem": 97
+      },
+      "coldTotal": 454.6
+    },
+    {
+      "variant": "gc-removed",
+      "iteration": 1,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 138.47,
+        "init": 351.04,
+        "maxMem": 96
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 3.81,
+        "init": null,
+        "maxMem": 96
+      },
+      "coldTotal": 489.51
+    },
+    {
+      "variant": "gc-default",
+      "iteration": 2,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 199.98,
+        "init": 415.47,
+        "maxMem": 100
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 3.29,
+        "init": null,
+        "maxMem": 100
+      },
+      "coldTotal": 615.45
+    },
+    {
+      "variant": "gc-removed",
+      "iteration": 2,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 79.95,
+        "init": 187.31,
+        "maxMem": 98
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 2.58,
+        "init": null,
+        "maxMem": 98
+      },
+      "coldTotal": 267.26
+    },
+    {
+      "variant": "gc-default",
+      "iteration": 3,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 219.03,
+        "init": 391.14,
+        "maxMem": 95
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 3.55,
+        "init": null,
+        "maxMem": 95
+      },
+      "coldTotal": 610.17
+    },
+    {
+      "variant": "gc-removed",
+      "iteration": 3,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 108.78,
+        "init": 236.41,
+        "maxMem": 96
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 3.18,
+        "init": null,
+        "maxMem": 96
+      },
+      "coldTotal": 345.19
+    },
+    {
+      "variant": "gc-default",
+      "iteration": 4,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 193.72,
+        "init": 329.85,
+        "maxMem": 97
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 3.23,
+        "init": null,
+        "maxMem": 97
+      },
+      "coldTotal": 523.57
+    },
+    {
+      "variant": "gc-removed",
+      "iteration": 4,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 125.8,
+        "init": 841.11,
+        "maxMem": 96
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 3.21,
+        "init": null,
+        "maxMem": 96
+      },
+      "coldTotal": 966.91
+    },
+    {
+      "variant": "gc-default",
+      "iteration": 5,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 196.08,
+        "init": 793.88,
+        "maxMem": 97
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 3.2,
+        "init": null,
+        "maxMem": 97
+      },
+      "coldTotal": 989.96
+    },
+    {
+      "variant": "gc-removed",
+      "iteration": 5,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 125.33,
+        "init": 376.55,
+        "maxMem": 97
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 3.35,
+        "init": null,
+        "maxMem": 97
+      },
+      "coldTotal": 501.88
+    },
+    {
+      "variant": "gc-default",
+      "iteration": 6,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 135.81,
+        "init": 306.14,
+        "maxMem": 97
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 2.49,
+        "init": null,
+        "maxMem": 97
+      },
+      "coldTotal": 441.95
+    },
+    {
+      "variant": "gc-removed",
+      "iteration": 6,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 127.96,
+        "init": 323.11,
+        "maxMem": 97
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 3.54,
+        "init": null,
+        "maxMem": 97
+      },
+      "coldTotal": 451.07
+    },
+    {
+      "variant": "gc-default",
+      "iteration": 7,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 180.69,
+        "init": 777.97,
+        "maxMem": 99
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 3.16,
+        "init": null,
+        "maxMem": 99
+      },
+      "coldTotal": 958.6600000000001
+    },
+    {
+      "variant": "gc-removed",
+      "iteration": 7,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 77.3,
+        "init": 174.56,
+        "maxMem": 96
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 2.64,
+        "init": null,
+        "maxMem": 96
+      },
+      "coldTotal": 251.86
+    },
+    {
+      "variant": "gc-default",
+      "iteration": 8,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 196.89,
+        "init": 248.19,
+        "maxMem": 99
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 3.27,
+        "init": null,
+        "maxMem": 99
+      },
+      "coldTotal": 445.08
+    },
+    {
+      "variant": "gc-removed",
+      "iteration": 8,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 80.98,
+        "init": 277.99,
+        "maxMem": 96
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 2.66,
+        "init": null,
+        "maxMem": 96
+      },
+      "coldTotal": 358.97
+    },
+    {
+      "variant": "gc-default",
+      "iteration": 9,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 183.08,
+        "init": 241.44,
+        "maxMem": 97
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 3.1,
+        "init": null,
+        "maxMem": 97
+      },
+      "coldTotal": 424.52
+    },
+    {
+      "variant": "gc-removed",
+      "iteration": 9,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 104.85,
+        "init": 375.98,
+        "maxMem": 96
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 3.17,
+        "init": null,
+        "maxMem": 96
+      },
+      "coldTotal": 480.83000000000004
+    },
+    {
+      "variant": "gc-default",
+      "iteration": 10,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 135.63,
+        "init": 251.99,
+        "maxMem": 98
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 2.45,
+        "init": null,
+        "maxMem": 98
+      },
+      "coldTotal": 387.62
+    },
+    {
+      "variant": "gc-removed",
+      "iteration": 10,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 113.42,
+        "init": 226.29,
+        "maxMem": 98
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 3.35,
+        "init": null,
+        "maxMem": 98
+      },
+      "coldTotal": 339.71
+    },
+    {
+      "variant": "gc-default",
+      "iteration": 11,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 196.99,
+        "init": 858.91,
+        "maxMem": 98
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 3.1,
+        "init": null,
+        "maxMem": 98
+      },
+      "coldTotal": 1055.9
+    },
+    {
+      "variant": "gc-removed",
+      "iteration": 11,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 111.48,
+        "init": 229.43,
+        "maxMem": 96
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 3.32,
+        "init": null,
+        "maxMem": 96
+      },
+      "coldTotal": 340.91
+    },
+    {
+      "variant": "gc-default",
+      "iteration": 12,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 197.47,
+        "init": 263.3,
+        "maxMem": 98
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 3.2,
+        "init": null,
+        "maxMem": 98
+      },
+      "coldTotal": 460.77
+    },
+    {
+      "variant": "gc-removed",
+      "iteration": 12,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 72.63,
+        "init": 177.31,
+        "maxMem": 97
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 2.49,
+        "init": null,
+        "maxMem": 97
+      },
+      "coldTotal": 249.94
+    },
+    {
+      "variant": "gc-default",
+      "iteration": 13,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 132.57,
+        "init": 326.33,
+        "maxMem": 98
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 2.55,
+        "init": null,
+        "maxMem": 98
+      },
+      "coldTotal": 458.9
+    },
+    {
+      "variant": "gc-removed",
+      "iteration": 13,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 125.79,
+        "init": 931.48,
+        "maxMem": 98
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 3.21,
+        "init": null,
+        "maxMem": 98
+      },
+      "coldTotal": 1057.27
+    },
+    {
+      "variant": "gc-default",
+      "iteration": 14,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 196.18,
+        "init": 334.61,
+        "maxMem": 97
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 3.54,
+        "init": null,
+        "maxMem": 97
+      },
+      "coldTotal": 530.79
+    },
+    {
+      "variant": "gc-removed",
+      "iteration": 14,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 109.47,
+        "init": 221.68,
+        "maxMem": 96
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 3.05,
+        "init": null,
+        "maxMem": 96
+      },
+      "coldTotal": 331.15
+    },
+    {
+      "variant": "gc-default",
+      "iteration": 15,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 196.76,
+        "init": 254.46,
+        "maxMem": 98
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 3.23,
+        "init": null,
+        "maxMem": 98
+      },
+      "coldTotal": 451.22
+    },
+    {
+      "variant": "gc-removed",
+      "iteration": 15,
+      "cold": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 140.85,
+        "init": 862.15,
+        "maxMem": 98
+      },
+      "warm": {
+        "statusCode": 200,
+        "functionError": null,
+        "duration": 3.66,
+        "init": null,
+        "maxMem": 98
+      },
+      "coldTotal": 1003
+    }
+  ]
+}
