@@ -1,8 +1,7 @@
-# ADR: Runtime versions and aliases
+# ADR-002: Runtime versions and aliases
 
-## Status
-
-Accepted (initial)
+**Date:** 2026-12-28  
+**Status:** Accepted
 
 ## Context
 

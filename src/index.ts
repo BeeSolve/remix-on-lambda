@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -89,8 +90,17 @@ export interface RemixProps {
   readonly runtime?: "node" | "bun";
 
   /**
+   * Which tool bundles the entry during synth. `"bun"` runs `bun build` and needs Bun installed
+   * where you run `cdk synth`. `"esbuild"` runs esbuild with Node.js, needs the optional peer
+   * dependency `esbuild`, and can only build for the `"node"` runtime.
+   *
+   * @default "bun"
+   */
+  readonly bundler?: "bun" | "esbuild";
+
+  /**
    * Path to the file that exports `handler`, created with `createHandler` from
-   * `remix-on-lambda/runtime`. The construct bundles it with `bun build` during synth.
+   * `remix-on-lambda/runtime`. The construct bundles it during synth, see `bundler`.
    * `remix` and its subpaths are not bundled: the runtime provides them.
    */
   readonly entry: `${string}.ts` | `${string}.tsx` | `${string}.js`;
@@ -154,7 +164,8 @@ export interface RemixProps {
   readonly remixRuntime?: RemixRuntimeProps;
 
   /**
-   * Extra arguments for the `bun build` command that bundles the entry.
+   * Extra arguments for the `bun build` command that bundles the entry. Not available with the
+   * `"esbuild"` bundler.
    */
   readonly buildArgs?: Array<string>;
 
@@ -217,6 +228,7 @@ export class Remix extends Construct {
       code: bundleEntry({
         entry: props.entry,
         kind,
+        bundler: props.bundler ?? "bun",
         buildArgs: props.buildArgs,
         include: props.include,
       }),
@@ -389,13 +401,19 @@ export class Remix extends Construct {
 function bundleEntry(props: {
   readonly entry: string;
   readonly kind: "node" | "bun";
+  readonly bundler: "bun" | "esbuild";
   readonly buildArgs?: Array<string>;
   readonly include?: Array<string>;
 }): Code {
-  const outputDir = join(dirname(resolve(props.entry)), ".remix-on-lambda", props.kind);
+  if (props.bundler === "esbuild" && props.kind !== "node") {
+    throw new Error('The esbuild bundler can only build for the "node" runtime.');
+  }
+  const outputDir = join(dirname(resolve(props.entry)), ".remix-on-lambda", outputName(props));
   return Code.fromCustomCommand(outputDir, [
-    "bun",
+    props.bundler === "esbuild" ? "node" : "bun",
     bundleScript(),
+    "--bundler",
+    props.bundler,
     "--entry",
     resolve(props.entry),
     "--outdir",
@@ -405,6 +423,24 @@ function bundleEntry(props: {
     ...(props.include ?? []).flatMap((path) => ["--include", path]),
     ...(props.buildArgs == null || props.buildArgs.length === 0 ? [] : ["--", ...props.buildArgs]),
   ]);
+}
+
+/**
+ * One directory per bundle. CDK reads the output after synth has built every construct, so
+ * constructs that share a directory would all get the bundle that was written last.
+ */
+function outputName(props: {
+  readonly entry: string;
+  readonly kind: "node" | "bun";
+  readonly bundler: "bun" | "esbuild";
+  readonly buildArgs?: Array<string>;
+  readonly include?: Array<string>;
+}): string {
+  const hash = createHash("sha256")
+    .update(JSON.stringify([resolve(props.entry), props.bundler, props.buildArgs, props.include]))
+    .digest("hex")
+    .slice(0, 12);
+  return `${props.kind}-${hash}`;
 }
 
 /** `bundle.js` next to the built package, `bundle.ts` when running from the sources. */

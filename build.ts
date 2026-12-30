@@ -25,6 +25,7 @@ const bundle = await Bun.build({
     "aws-cdk-lib",
     "aws-cdk-lib/*",
     "constructs",
+    "esbuild",
     "@beesolve/cdk-constructs",
     "@beesolve/lambda-fetch-api",
     "@beesolve/lambda-keep-active",

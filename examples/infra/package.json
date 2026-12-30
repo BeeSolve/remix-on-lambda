@@ -1,0 +1,17 @@
+{
+  "name": "remix-on-lambda-example-infra",
+  "private": true,
+  "description": "CDK stacks that deploy the basic example for every bundler and runtime combination. Used by the integration tests.",
+  "type": "module",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "remix": "3.5.0",
+    "remix-on-lambda": "file:../.."
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "aws-cdk": "^2.1149.0",
+    "aws-cdk-lib": "^2.280.0",
+    "constructs": "^10.8.1"
+  }
+}

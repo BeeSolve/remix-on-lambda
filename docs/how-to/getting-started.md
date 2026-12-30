@@ -2,12 +2,14 @@
 
 ## Requirements
 
-- Bun, installed where you run `cdk synth` and `cdk deploy`. The construct bundles your entry file with `bun build`.
+- A bundler for your entry file, installed where you run `cdk synth` and `cdk deploy`: Bun (default), or esbuild with Node.js (see [Bundler and runtime](#bundler-and-runtime)).
 - `aws-cdk-lib` 2.278.0 or newer and `constructs`.
 - A Remix app. `remix` is not bundled into your function: the runtime provides it. Use the Remix version the runtime was published with, because the bundle imports `remix/*` at runtime.
 
 ```bash
-bun add remix-on-lambda
+npm i remix-on-lambda aws-cdk aws-cdk-lib constructs
+# or
+bun add remix-on-lambda aws-cdk aws-cdk-lib constructs
 ```
 
 ## 1. Write the handler
@@ -75,6 +77,24 @@ new Remix(stack, "Remix", { entry, origin: "https://example.com" });
 ### Keep the function active
 
 Lambda marks a function that has not been invoked for about 14 days as inactive, and waking it can take a long time. The construct creates a `LambdaKeepActive` warmer that invokes the function every few days, and `createHandler` ignores those pings. To share one warmer between several constructs, pass `warmer`.
+
+### Bundler and runtime
+
+The construct bundles your entry file during `cdk synth`. Three combinations are supported and tested:
+
+| Option      | `bundler`         | `runtime` | Needs on the machine that runs `cdk synth` |
+| ----------- | ----------------- | --------- | ------------------------------------------ |
+| 1 (default) | `"bun"` (default) | `"node"`  | Bun                                        |
+| 2           | `"bun"`           | `"bun"`   | Bun                                        |
+| 3           | `"esbuild"`       | `"node"`  | Node.js and `esbuild` (`npm i esbuild`)    |
+
+The bundler only matters during synth. The app runs on the runtime you choose. `buildArgs` are
+`bun build` arguments and cannot be combined with `esbuild`. The Bun runtime is about three times faster on cold start,
+see [ADR-001](https://github.com/BeeSolve/remix-on-lambda/blob/main/docs/adr/001-node-vs-bun.md).
+
+```ts
+new Remix(stack, "Remix", { entry, runtime: "node", bundler: "esbuild" });
+```
 
 ## 3. Streaming
 

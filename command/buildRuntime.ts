@@ -10,7 +10,15 @@
  * linux arm64 glibc.
  */
 
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -154,13 +162,22 @@ async function stageBun(props: { readonly stage: string }): Promise<void> {
   rmSync(join(props.stage, "bun-zip"), { recursive: true, force: true });
   rmSync(zipPath);
   const build = await Bun.build({
-    entrypoints: [join(root, "runtimes", "bun", "runtime.mts")],
+    entrypoints: [bunRuntimeClient()],
     target: "bun",
     outdir: props.stage,
     naming: "runtime.js",
   });
   if (!build.success) throw new Error("Building the Bun runtime client failed.");
   cpSync(join(root, "runtimes", "bun", "bootstrap"), join(props.stage, "bootstrap"));
+}
+
+/** The Lambda Runtime API client of `@beesolve/lambda-bun-runtime`, which ships it as `dist/runtime.mts`. */
+function bunRuntimeClient(): string {
+  const path = join(root, "node_modules", "@beesolve", "lambda-bun-runtime", "dist", "runtime.mts");
+  if (!existsSync(path)) {
+    throw new Error(`${path} is missing. Run "bun install" in the repository root.`);
+  }
+  return path;
 }
 
 async function fetchBytes(props: { readonly url: string }): Promise<Uint8Array> {

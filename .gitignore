@@ -8,3 +8,6 @@ cdk.out
 
 .remix-on-lambda
 cdk.context.json
+
+# Integration test stack outputs
+examples/infra/outputs.json

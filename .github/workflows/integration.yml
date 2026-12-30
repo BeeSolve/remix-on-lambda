@@ -1,0 +1,66 @@
+name: Integration Tests
+
+on:
+  workflow_call:
+    secrets:
+      AWS_INTEG_ROLE_ARN:
+        description: IAM role ARN for OIDC-based integration test access
+        required: true
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "examples/**"
+      - "tests/integration/**"
+      - "src/**"
+      - "scripts/integ-cleanup.sh"
+
+# One group for every ref: all runs deploy into the same AWS account, and integ-cleanup.sh
+# destroys every RemixOnLambdaInteg-* stack, so concurrent runs would tear down each other.
+concurrency:
+  group: integ
+  cancel-in-progress: false
+
+jobs:
+  integ:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      AWS_REGION: eu-central-1
+      CI: true
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_INTEG_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Install root dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build package
+        run: bun run build
+
+      - name: Install example dependencies
+        run: |
+          bun install --frozen-lockfile --cwd examples/basic
+          bun install --frozen-lockfile --cwd examples/infra
+
+      - name: Run integration tests
+        run: bun run integ:deploy-test-destroy
+
+      - name: Cleanup (always)
+        if: always()
+        run: bun run integ:cleanup

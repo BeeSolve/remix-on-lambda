@@ -1,3 +1,4 @@
+import { getAwsV2Event } from "remix-on-lambda/runtime";
 import type { Handle, RemixNode } from "remix/component";
 import { render } from "remix/middleware/render";
 import { createController, createRouter } from "remix/router";
@@ -48,6 +49,15 @@ const controller = createController(routes, {
     },
     health() {
       return Response.json({ ok: true, runtime: runtimeName() });
+    },
+    context() {
+      return Response.json({ requestContext: getAwsV2Event().requestContext });
+    },
+    large() {
+      // About 7 MB, more than a buffered Lambda response can carry.
+      return new Response("x".repeat(7 * 1024 * 1024), {
+        headers: { "content-type": "text/plain; charset=utf-8" },
+      });
     },
   },
 });
