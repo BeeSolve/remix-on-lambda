@@ -58,7 +58,7 @@ new Remix(stack, "Remix", {
 ```
 
 - The function runs on arm64 with 1024 MB and a 10 second timeout. Change it with `lambdaProps`.
-- `assetsDirectory`: every file and directory in it is uploaded to a private S3 bucket and served by CloudFront at the same path (`/assets/*`, `/robots.txt`). Everything else goes to Remix. The bucket is kept when the stack is deleted (CDK default); delete it yourself or set a removal policy through your own aspect.
+- `assetsDirectory`: every file and directory in it is uploaded to a private S3 bucket and served by CloudFront at the same path (`/assets/*`, `/robots.txt`). Everything else goes to Remix. Each deploy invalidates only these paths, and browsers revalidate the files on every use (see [Caching across deploys](./browser-interactivity.md#caching-across-deploys)). The bucket is kept when the stack is deleted (CDK default); delete it yourself or set a removal policy through your own aspect.
 - On the Node.js runtime, `global.gc` is not defined: the runtime starts Node without `--expose-gc`, which takes about a third off the cold start. Set `REMIX_ON_LAMBDA_EXPOSE_GC=true` in the function environment if you need it.
 - The stack needs a concrete `env.region`, because the runtime ARN depends on the region.
 
