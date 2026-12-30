@@ -6,7 +6,7 @@ Times are milliseconds, median / p90.
 
 | Run | Variant | Init | First request | Cold total |
 | --- | --- | --- | --- | --- |
-| `gc-1024.json` (flag removed in the handler process) | gc-default | 326 / 788 | 196 / 199 | 461 / 977 |
+| `gc-1024.json` (flag removed by a wrapper script in the function package) | gc-default | 326 / 788 | 196 / 199 | 461 / 977 |
 | | gc-removed | 278 / 854 | 111 / 134 | 359 / 989 |
 | `gc-image-1024.json` (flag removed by a wrapper in the runtime image) | gc-default | 346 / 732 | 197 / 209 | 553 / 917 |
 | | gc-removed | 246 / 412 | 121 / 133 | 373 / 541 |
