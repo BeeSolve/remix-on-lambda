@@ -64,7 +64,40 @@ new Remix(stack, "Remix", {
 
 ### Custom domain
 
-A Function URL only sees its own host. A CloudFront Function copies the viewer `Host` header into `x-viewer-host`, and `createHandler` rebuilds `request.url` from it, so origin checks (for example the Remix CSRF middleware) and absolute URLs use the CloudFront or custom domain. To pin the public origin instead, set `origin` (it becomes `ORIGIN` and takes precedence), or pass `distributionProps.domainNames` and it is derived from the first name:
+Pass `domain` with the name and a certificate for it. CloudFront only accepts certificates from `us-east-1`, so with a stack in another region, create the certificate in a `us-east-1` stack and enable `crossRegionReferences` on both. With `hostedZone`, the construct also creates A and AAAA alias records for the name:
+
+```ts
+const certificateStack = new Stack(app, "Certificate", {
+  env: { account, region: "us-east-1" },
+  crossRegionReferences: true,
+});
+const certificate = new Certificate(certificateStack, "Certificate", {
+  domainName: "app.example.com",
+  validation: CertificateValidation.fromDns(
+    HostedZone.fromLookup(certificateStack, "Zone", { domainName: "example.com" }),
+  ),
+});
+
+const stack = new Stack(app, "App", {
+  env: { account, region: "eu-central-1" },
+  crossRegionReferences: true,
+});
+new Remix(stack, "Remix", {
+  entry,
+  domain: {
+    name: "app.example.com",
+    certificate, // or its ARN
+    hostedZone: HostedZone.fromLookup(stack, "Zone", { domainName: "example.com" }),
+  },
+});
+```
+
+- `ORIGIN` is set to `https://<name>`, so `request.url` and origin checks use the custom domain. The `*.cloudfront.net` domain keeps working, but the Remix CSRF middleware rejects its form posts because their origin differs.
+- Without `hostedZone`, point the name at the distribution yourself (`remix.distribution.distributionDomainName`).
+- `domain` replaces `distributionProps.domainNames` and `distributionProps.certificate`. Setting both is an error. Use `distributionProps` directly for several names on one distribution.
+- `HostedZone.fromLookup` writes the zone ID and account ID to `cdk.context.json`. Keep that file out of public repositories.
+
+Without a custom domain, a CloudFront Function copies the viewer `Host` header into `x-viewer-host`, because a Function URL only sees its own host. `createHandler` rebuilds `request.url` from it, so origin checks work on the CloudFront domain too. To pin the public origin instead, set `origin` (it becomes `ORIGIN` and takes precedence over `domain`):
 
 ```ts
 new Remix(stack, "Remix", { entry, origin: "https://example.com" });

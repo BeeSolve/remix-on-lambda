@@ -6,6 +6,8 @@ import { StagedBucketDeployment } from "@beesolve/cdk-constructs";
 import { protectedFunctionUrlOrigin } from "@beesolve/lambda-function-url-protection";
 import { LambdaKeepActive } from "@beesolve/lambda-keep-active";
 import { CfnOutput, Duration, RemovalPolicy, Stack, Token } from "aws-cdk-lib";
+import type { ICertificate } from "aws-cdk-lib/aws-certificatemanager";
+import { Certificate } from "aws-cdk-lib/aws-certificatemanager";
 import type { DistributionProps, IResponseHeadersPolicy } from "aws-cdk-lib/aws-cloudfront";
 import {
   AllowedMethods,
@@ -35,6 +37,9 @@ import {
   mixins,
 } from "aws-cdk-lib/aws-lambda";
 import { LogGroup, RetentionDays } from "aws-cdk-lib/aws-logs";
+import type { IHostedZone } from "aws-cdk-lib/aws-route53";
+import { AaaaRecord, ARecord, RecordTarget } from "aws-cdk-lib/aws-route53";
+import { CloudFrontTarget } from "aws-cdk-lib/aws-route53-targets";
 import { BlockPublicAccess, Bucket, HttpMethods } from "aws-cdk-lib/aws-s3";
 import { Construct } from "constructs";
 
@@ -57,6 +62,22 @@ export interface RemixRuntimeProps {
    * @default "latest"
    */
   readonly runtimeAlias?: string;
+}
+
+export interface RemixDomainProps {
+  /** Domain name, for example `app.example.com`. */
+  readonly name: string;
+  /**
+   * Certificate for `name`, or its ARN. CloudFront requires it to be in `us-east-1`, whatever the
+   * region of the stack. Create it in a `us-east-1` stack and pass it with `crossRegionReferences`.
+   */
+  readonly certificate: ICertificate | string;
+  /**
+   * Hosted zone for `name`. When set, A and AAAA alias records point `name` at the distribution.
+   *
+   * @default - no DNS records; point the domain at the distribution yourself
+   */
+  readonly hostedZone?: IHostedZone;
 }
 
 export interface RemixProps {
@@ -113,11 +134,19 @@ export interface RemixProps {
 
   /**
    * Public origin of the app, for example `https://example.com`. Sets `ORIGIN`, which is used to
-   * build `request.url`. It is derived from `distributionProps.domainNames` when you do not set it.
+   * build `request.url`. It is derived from `domain` or `distributionProps.domainNames` when you do
+   * not set it.
    * Without it, `createHandler` builds `request.url` from the `Host` header of the viewer, which a
    * CloudFront Function copies into `x-viewer-host`, so origin checks work on the CloudFront domain too.
    */
   readonly origin?: string;
+
+  /**
+   * Serve the app on a custom domain instead of only the CloudFront domain.
+   *
+   * @default - only the `*.cloudfront.net` domain
+   */
+  readonly domain?: RemixDomainProps;
 
   /**
    * Use a runtime you published yourself instead of the one published for this package version.
@@ -197,7 +226,17 @@ export class Remix extends Construct {
     const warmer = props.warmer ?? new LambdaKeepActive(this, "KeepActive");
     warmer.keepActive(this.handler);
 
-    const origin = props.origin ?? originFromDomainNames(props.distributionProps?.domainNames);
+    if (
+      props.domain != null &&
+      (props.distributionProps?.domainNames != null || props.distributionProps?.certificate != null)
+    ) {
+      throw new Error(
+        "Set either domain or distributionProps.domainNames and distributionProps.certificate.",
+      );
+    }
+    const domainNames =
+      props.domain == null ? props.distributionProps?.domainNames : [props.domain.name];
+    const origin = props.origin ?? originFromDomainNames(domainNames);
     if (origin != null) this.handler.addEnvironment("ORIGIN", origin);
 
     this.assetsBucket = new Bucket(this, "Assets", {
@@ -247,7 +286,22 @@ export class Remix extends Construct {
       },
       priceClass: PriceClass.PRICE_CLASS_100,
       ...props.distributionProps,
+      ...(props.domain == null
+        ? {}
+        : {
+            domainNames: [props.domain.name],
+            certificate: domainCertificate({ scope: this, certificate: props.domain.certificate }),
+          }),
     });
+    if (props.domain?.hostedZone != null) {
+      const record = {
+        zone: props.domain.hostedZone,
+        recordName: props.domain.name,
+        target: RecordTarget.fromAlias(new CloudFrontTarget(this.distribution)),
+      };
+      new ARecord(this, "DomainA", record);
+      new AaaaRecord(this, "DomainAaaa", record);
+    }
 
     if (props.assetServerPath != null) {
       this.distribution.addBehavior(props.assetServerPath, functionOrigin, {
@@ -386,6 +440,18 @@ function resolveRuntimeConfig(props: {
     runtimeArn: published.runtimeArn,
     runtimeAlias: published.runtimeAlias,
   });
+}
+
+/** CloudFront only accepts certificates from `us-east-1`. */
+function domainCertificate(props: {
+  readonly scope: Construct;
+  readonly certificate: ICertificate | string;
+}): ICertificate {
+  if (typeof props.certificate !== "string") return props.certificate;
+  if (!Token.isUnresolved(props.certificate) && props.certificate.split(":")[3] !== "us-east-1") {
+    throw new Error(`CloudFront needs a certificate in us-east-1, got ${props.certificate}.`);
+  }
+  return Certificate.fromCertificateArn(props.scope, "Certificate", props.certificate);
 }
 
 function originFromDomainNames(domainNames: Array<string> | undefined): string | undefined {

@@ -32,15 +32,25 @@ The CloudFront domain is printed as the `CloudFrontDomain` output. Remove the st
 
 These environment variables change what is deployed:
 
-| Variable            | Effect                                                                                |
-| ------------------- | ------------------------------------------------------------------------------------- |
-| `REMIX_RUNTIME=bun` | Use the Bun runtime instead of Node.js.                                               |
-| `STREAMING=true`    | Stream responses (Function URL in `RESPONSE_STREAM` mode).                            |
-| `STACK_NAME`        | Stack name, `RemixOnLambdaGuestbook` by default. Set it to deploy several copies.     |
-| `REMIX_RUNTIME_ARN` | Use a different runtime ARN with alias `3.5`, for example one you published yourself. |
+| Variable            | Effect                                                                                      |
+| ------------------- | ------------------------------------------------------------------------------------------- |
+| `REMIX_RUNTIME=bun` | Use the Bun runtime instead of Node.js.                                                     |
+| `STREAMING=true`    | Stream responses (Function URL in `RESPONSE_STREAM` mode).                                  |
+| `STACK_NAME`        | Stack name, `RemixOnLambdaGuestbook` by default. Set it to deploy several copies.           |
+| `DOMAIN_NAME`       | Serve the app on this custom domain. Adds a `<STACK_NAME>Certificate` stack in `us-east-1`. |
+| `HOSTED_ZONE_NAME`  | Route 53 zone for `DOMAIN_NAME`, `DOMAIN_NAME` by default. It must be in the same account.  |
+| `REMIX_RUNTIME_ARN` | Use a different runtime ARN with alias `3.5`, for example one you published yourself.       |
 
 For example, a second copy on Bun with streaming:
 
 ```sh
 STACK_NAME=RemixOnLambdaGuestbookBunStreaming REMIX_RUNTIME=bun STREAMING=true bun run deploy
 ```
+
+And one on a custom domain in the Route 53 zone `example.com`:
+
+```sh
+DOMAIN_NAME=guestbook.example.com HOSTED_ZONE_NAME=example.com bunx cdk deploy --all --require-approval never
+```
+
+The zone lookup writes `cdk.context.json`, which holds your account and zone IDs. It is ignored by git.

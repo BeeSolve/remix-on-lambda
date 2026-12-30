@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 
 import { App, Stack } from "aws-cdk-lib";
 import { Match, Template } from "aws-cdk-lib/assertions";
+import { HostedZone } from "aws-cdk-lib/aws-route53";
 
 import { Remix } from "../src/index";
 import type { RemixProps } from "../src/index";
@@ -23,12 +24,20 @@ const artifacts = {
   },
 };
 
-function synth(props: Partial<RemixProps> = {}): Template {
+const certificateArn = "arn:aws:acm:us-east-1:123456789012:certificate/abc";
+
+function synth(
+  props: Partial<RemixProps> | ((stack: Stack) => Partial<RemixProps>) = {},
+): Template {
   const app = new App();
   const stack = new Stack(app, "Test", {
     env: { account: "123456789012", region: "eu-central-1" },
   });
-  new Remix(stack, "Remix", { entry, artifacts, ...props });
+  new Remix(stack, "Remix", {
+    entry,
+    artifacts,
+    ...(typeof props === "function" ? props(stack) : props),
+  });
   return Template.fromStack(stack);
 }
 
@@ -183,5 +192,60 @@ describe("Remix", () => {
     expect(() => synth({ assetsDirectory: resolve(assetsDirectory, "missing") })).toThrow(
       "is not a directory",
     );
+  });
+
+  it("serves a custom domain with its certificate and derives ORIGIN from it", () => {
+    const template = synth({ domain: { name: "app.example.com", certificate: certificateArn } });
+    template.hasResourceProperties("AWS::CloudFront::Distribution", {
+      DistributionConfig: {
+        Aliases: ["app.example.com"],
+        ViewerCertificate: Match.objectLike({ AcmCertificateArn: certificateArn }),
+      },
+    });
+    template.hasResourceProperties("AWS::Lambda::Function", {
+      Environment: { Variables: Match.objectLike({ ORIGIN: "https://app.example.com" }) },
+    });
+    template.resourceCountIs("AWS::Route53::RecordSet", 0);
+  });
+
+  it("points A and AAAA records at the distribution when a hosted zone is given", () => {
+    const template = synth((stack) => ({
+      domain: {
+        name: "app.example.com",
+        certificate: certificateArn,
+        hostedZone: HostedZone.fromHostedZoneAttributes(stack, "Zone", {
+          hostedZoneId: "Z123",
+          zoneName: "example.com",
+        }),
+      },
+    }));
+    for (const type of ["A", "AAAA"]) {
+      template.hasResourceProperties("AWS::Route53::RecordSet", {
+        Name: "app.example.com.",
+        Type: type,
+        HostedZoneId: "Z123",
+        AliasTarget: Match.objectLike({ HostedZoneId: Match.anyValue() }),
+      });
+    }
+  });
+
+  it("rejects a certificate outside us-east-1", () => {
+    expect(() =>
+      synth({
+        domain: {
+          name: "app.example.com",
+          certificate: "arn:aws:acm:eu-central-1:123456789012:certificate/abc",
+        },
+      }),
+    ).toThrow("us-east-1");
+  });
+
+  it("rejects a domain together with distributionProps.domainNames", () => {
+    expect(() =>
+      synth({
+        domain: { name: "app.example.com", certificate: certificateArn },
+        distributionProps: { domainNames: ["other.example.com"] },
+      }),
+    ).toThrow("Set either domain");
   });
 });
