@@ -1,5 +1,21 @@
 # remix-on-lambda
 
+## 0.5.0
+
+### Minor Changes
+
+- 70dd627: `Remix` accepts `domain: { name, certificate, hostedZone? }` to serve the app on a custom domain. It sets the distribution's alias and certificate, derives `ORIGIN`, rejects a certificate outside `us-east-1`, and creates A and AAAA alias records when a hosted zone is given.
+
+  A new guide, `docs/how-to/custom-domain.md`, shows the certificate stack in `us-east-1`, the app stack in another region with `crossRegionReferences`, and the deploy.
+
+- b63885b: Add the `bundler` prop. `"esbuild"` bundles the handler with esbuild and Node.js, so `cdk synth` no longer needs Bun on the Node.js runtime (`esbuild` is an optional peer dependency). `"bun"` stays the default. Constructs that share an entry file no longer overwrite each other's bundle: the bundle directory now depends on the runtime, bundler, entry, `include` and `buildArgs`.
+
+### Patch Changes
+
+- b63885b: The Bun runtime image takes its Lambda Runtime API client from the `@beesolve/lambda-bun-runtime` package instead of a copy in the repository.
+- b63885b: Align the README, `DOCS.md` and the getting started guide with `kit-on-lambda`: the three build and runtime options, an architecture diagram, local development and troubleshooting. The architecture decision records moved to `docs/adr`.
+- 6eb1bb9: The browser interactivity guide shows how a hydrated form resets itself after a successful post.
+
 ## 0.4.1
 
 ### Patch Changes
