@@ -5,7 +5,7 @@
     "": {
       "name": "remix-on-lambda",
       "dependencies": {
-        "@beesolve/cdk-constructs": "^3.1.0",
+        "@beesolve/cdk-constructs": "^3.2.0",
         "@beesolve/lambda-fetch-api": "2.2.1",
         "@beesolve/lambda-function-url-protection": "2.0.0",
         "@beesolve/lambda-keep-active": "2.3.2",
@@ -67,7 +67,7 @@
 
     "@aws/lambda-invoke-store": ["@aws/lambda-invoke-store@0.3.0", "", {}, "sha512-sl4Bm6yiMNYrZKkqqDFWN0UfnWhlS8ivKxrYl+6t0gCLrqr8y3B2IqZZbFRkfaVVp7C/baApyh71P+LeE1A2sQ=="],
 
-    "@beesolve/cdk-constructs": ["@beesolve/cdk-constructs@3.1.0", "", { "dependencies": { "@beesolve/helpers": "^1.0.1", "esbuild": "^0.28.2" }, "peerDependencies": { "aws-cdk-lib": "^2.278.0", "constructs": "^10.8.1", "typescript": "^7.0.2" }, "optionalPeers": ["typescript"] }, "sha512-yUVxaE7lwk4V+2uxXScrxa3usDcwliggASCAM6QfygCKDvWcLr3Zd9KxSzDdXNeamp6Jt9KK80mybtYPyNH8aQ=="],
+    "@beesolve/cdk-constructs": ["@beesolve/cdk-constructs@3.2.0", "", { "dependencies": { "@beesolve/helpers": "^1.0.1", "esbuild": "^0.28.2" }, "peerDependencies": { "aws-cdk-lib": "^2.278.0", "constructs": "^10.8.1", "typescript": "^7.0.2" }, "optionalPeers": ["typescript"] }, "sha512-g3eT8v1uzuoOO0f9T6qlGf6PzeliAY/gJT9C7CmpXRS/Nh7KPfmXyTztgvw3p6JPZtuNIyIBWdluGQovMiXqtQ=="],
 
     "@beesolve/helpers": ["@beesolve/helpers@1.0.1", "", { "dependencies": { "valibot": "^1.5.0" }, "peerDependencies": { "typescript": "^7.0.2" }, "optionalPeers": ["typescript"] }, "sha512-BQrBsowWBzxgz0FHkx7RtPSGjUxtw+g4tUVCvPq3G5X1o7YbHIDAAOj+ijVt+mPoY4mbLbkCa1yhDlr4tGK31g=="],
 

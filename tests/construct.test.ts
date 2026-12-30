@@ -169,6 +169,16 @@ describe("Remix", () => {
     });
   });
 
+  it("invalidates only the S3 paths on deploy, never the asset server path", () => {
+    synth({ assetsDirectory }).hasResourceProperties("Custom::BeesolveStagedBucketDeployment", {
+      InvalidationPaths: ["/assets/*", "/robots.txt"],
+    });
+    synth({ assetsDirectory, assetServerPath: "/assets/*" }).hasResourceProperties(
+      "Custom::BeesolveStagedBucketDeployment",
+      { InvalidationPaths: ["/robots.txt"] },
+    );
+  });
+
   it("rejects an assets directory that does not exist", () => {
     expect(() => synth({ assetsDirectory: resolve(assetsDirectory, "missing") })).toThrow(
       "is not a directory",

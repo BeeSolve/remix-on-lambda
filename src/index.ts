@@ -44,6 +44,7 @@ import { viewerHostHeader } from "./viewerHost";
 
 const customRuntime = new Runtime("custom", RuntimeFamily.OTHER);
 const staticCacheControlValue = "public, max-age=0, must-revalidate";
+const maxWildcardInvalidations = 15;
 
 export interface RemixRuntimeProps {
   /**
@@ -300,7 +301,8 @@ export class Remix extends Construct {
 }`),
       }),
     };
-    for (const pattern of pathPatterns({ directory: props.directory })) {
+    const patterns = pathPatterns({ directory: props.directory });
+    for (const pattern of patterns) {
       this.distribution.addBehavior(pattern, props.s3Origin, {
         viewerProtocolPolicy: ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
         allowedMethods: AllowedMethods.ALLOW_GET_HEAD_OPTIONS,
@@ -311,11 +313,18 @@ export class Remix extends Construct {
       });
     }
     // The handler switches to the new build only after the assets are uploaded, and files of
-    // older builds are deleted only after the handler and the distribution are updated.
+    // older builds are deleted only after the handler and the distribution are updated. Only the
+    // S3 paths are invalidated: the asset server's fingerprinted modules never go stale, and
+    // evicting them would make the next visitors compile every module again.
+    const invalidationPaths = staticInvalidationPaths({
+      patterns,
+      assetServerPath: props.props.assetServerPath,
+    });
     const assets = new StagedBucketDeployment(this, "AssetDeployment", {
       destinationBucket: this.assetsBucket,
       sources: [{ directory: props.directory }],
-      distribution: this.distribution,
+      distribution: invalidationPaths.length === 0 ? undefined : this.distribution,
+      invalidationPaths: invalidationPaths.length === 0 ? undefined : invalidationPaths,
       memoryLimit: 1024,
     });
     this.handler.node.addDependency(assets.upload);
@@ -386,6 +395,19 @@ function originFromDomainNames(domainNames: Array<string> | undefined): string |
 }
 
 /** One CloudFront path pattern per top-level entry: `/dir/*` for directories, `/file` for files. */
+/**
+ * CloudFront accepts at most 15 wildcard paths in progress per distribution, so a directory with
+ * more top-level directories than that falls back to invalidating everything.
+ */
+function staticInvalidationPaths(props: {
+  readonly patterns: Array<string>;
+  readonly assetServerPath: string | undefined;
+}): Array<string> {
+  const paths = props.patterns.filter((pattern) => pattern !== props.assetServerPath);
+  const wildcards = paths.filter((path) => path.endsWith("*")).length;
+  return wildcards > maxWildcardInvalidations ? ["/*"] : paths;
+}
+
 function pathPatterns(props: { readonly directory: string }): Array<string> {
   return readdirSync(props.directory)
     .sort()
