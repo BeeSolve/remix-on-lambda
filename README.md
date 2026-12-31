@@ -65,7 +65,15 @@ The runtime is a Lambda customer-managed runtime with the Remix `node_modules` a
 
 ## Runtimes and regions
 
-Runtimes are published for `eu-north-1`, `eu-central-1`, `eu-west-1`, `us-east-1` and `us-west-2`. In other regions publish your own with `bun command/publishRuntime.ts` (see [getting started](./docs/how-to/getting-started.md#using-your-own-runtime)).
+Runtimes are published in these regions:
+
+- `eu-north-1`
+- `eu-central-1`
+- `eu-west-1`
+- `us-east-1`
+- `us-west-2`
+
+Need another region? [Request an additional region](https://github.com/BeeSolve/remix-on-lambda/issues/new?template=region-request.yml). Until it is added, publish your own runtime with `bun command/publishRuntime.ts` (see [getting started](./docs/how-to/getting-started.md#using-your-own-runtime)).
 
 ## Public origin
 
