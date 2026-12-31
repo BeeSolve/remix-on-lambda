@@ -28,5 +28,6 @@ published before the tests can pass.
 ## Consequences
 
 - Stacks deploy one at a time. Each stack creates two CloudFront Functions, and five stacks in parallel exceeded the
-  CloudFront rate limit for `CreateFunction` ("Rate exceeded"). A run takes up to an hour and costs a few cents.
+  CloudFront rate limit for `CreateFunction` ("Rate exceeded"). Stacks are deleted in parallel with `aws cloudformation delete-stack` (see `scripts/integ-cleanup.sh`), because each
+  CloudFront distribution takes minutes to delete. A run takes up to an hour and costs a few cents.
 - `examples/infra/outputs.json` holds ephemeral URLs and is ignored by git.

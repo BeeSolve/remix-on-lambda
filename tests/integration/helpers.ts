@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { join, resolve } from "node:path";
 
 export const infraDirectory = resolve(import.meta.dirname, "../../examples/infra");
+const cleanupScript = resolve(import.meta.dirname, "../../scripts/integ-cleanup.sh");
 export const outputsFile = join(infraDirectory, "outputs.json");
 
 /**
@@ -31,10 +32,7 @@ export function cdkDeploy(props: { readonly timestamp: string }): void {
   if (result.status !== 0) throw new Error("CDK deploy failed.");
 }
 
+/** Deletes the stacks of one run in parallel, see `scripts/integ-cleanup.sh`. */
 export function cdkDestroy(props: { readonly timestamp: string }): void {
-  spawnSync("bunx", ["cdk", "destroy", "--all", "--force"], {
-    cwd: infraDirectory,
-    env: { ...process.env, INTEG_TIMESTAMP: props.timestamp },
-    stdio: "inherit",
-  });
+  spawnSync("bash", [cleanupScript, props.timestamp], { stdio: "inherit" });
 }
